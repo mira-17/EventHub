@@ -1,49 +1,71 @@
 ﻿@{
-    ViewBag.Title = "About Us";
+    ViewBag.Title = "Home - Event Management System";
 }
 
-<main aria-labelledby="title" class="container mt-4">
-    <h2 id="title" class="mb-3">@ViewBag.Title</h2>
-
-    <div class="row">
-        <!-- Left side: The text description -->
+<main>
+    <!-- Hero Section (The big banner at the top) -->
+    <section class="row bg-light p-5 rounded-3 mb-4 align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
         <div class="col-md-8">
-            <p class="lead">Welcome to the Event Management & Registration System.</p>
-            <p>
-                Our platform is designed to make discovering and managing events easier and more organized. Whether you are looking for a concert, a theatre play, or a professional seminar, we connect you directly with the experiences you love.
-            </p>
-
-            <h4 class="mt-4">How It Serves You:</h4>
-            <ul class="list-group list-group-flush mb-4">
-                <li class="list-group-item">
-                    <strong>For Attendees (Users):</strong> Browse events, view details, select seats for paid events, make secure payments, and manage all your registrations and reservations in one place.
-                </li>
-                <li class="list-group-item">
-                    <strong>For Administrators:</strong> Easily create and manage events, track attendee lists, view financial reports, and respond to contact messages through a dedicated dashboard.
-                </li>
-            </ul>
+            <h1 class="display-4 fw-bold">Discover & Manage Amazing Events</h1>
+            <p class="lead mt-3">Find concerts, theatre, cinema, seminars, and workshops all in one place. Register easily and manage your bookings with a single click.</p>
+            <a href="#featured" class="btn btn-primary btn-lg mt-2">Browse Events &raquo;</a>
         </div>
+        <div class="col-md-4 text-center">
+            <!-- A simple emoji icon for decoration -->
+            <div style="font-size: 8rem;">🎟️</div>
+        </div>
+    </section>
 
-        <!-- Right side: A card with your team's info -->
-        <div class="col-md-4">
-            <div class="card bg-light border-0 shadow-sm">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Project Information</h5>
-                    <hr />
-                    <p class="card-text mb-1"><strong>Course:</strong></p>
-                    <p class="card-text text-muted">COM5005 – Web Programming</p>
+    <!-- Categories Section -->
+    <section class="mb-5 text-center">
+        <h2 class="mb-4">Explore Categories</h2>
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+            <span class="badge bg-primary fs-6 p-2 px-3 rounded-pill">Concerts</span>
+            <span class="badge bg-success fs-6 p-2 px-3 rounded-pill">Theatre</span>
+            <span class="badge bg-info text-dark fs-6 p-2 px-3 rounded-pill">Cinema</span>
+            <span class="badge bg-warning text-dark fs-6 p-2 px-3 rounded-pill">Seminars</span>
+            <span class="badge bg-danger fs-6 p-2 px-3 rounded-pill">Workshops</span>
+        </div>
+    </section>
 
-                    <p class="card-text mb-1 mt-3"><strong>Developed By:</strong></p>
-                    <p class="card-text text-muted" style="font-size: 0.9rem;">
-                        Mira Zahra<br>
-                        Hoda Hassane<br>
-                        Yomna Dvaidar<br>
-                        Alla Ben Ghorbel<br>
-                        Rofida Hany<br>
-                        Fouad Abdallah
-                    </p>
+    <!-- Featured Events Section -->
+    <section id="featured" class="row">
+        <h2 class="mb-4">Featured Upcoming Events</h2>
+
+        <!-- Event 1 -->
+        <section class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Tech Innovations Seminar 2026</h5>
+                    <p class="card-text text-muted">Date: Nov 15, 2026 | Venue: Main Hall</p>
+                    <p class="card-text">Join industry experts to discuss the future of AI and Web Development.</p>
+                    <a href="/Events/Details/1" class="btn btn-outline-primary w-100">View Details</a>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
+
+        <!-- Event 2 -->
+        <section class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Rock Music Festival</h5>
+                    <p class="card-text text-muted">Date: Dec 05, 2026 | Venue: City Stadium</p>
+                    <p class="card-text">The biggest rock bands come together for a night to remember.</p>
+                    <a href="/Events/Details/2" class="btn btn-outline-primary w-100">View Details</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event 3 -->
+        <section class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">UI/UX Design Workshop</h5>
+                    <p class="card-text text-muted">Date: Jan 10, 2027 | Venue: Tech Hub</p>
+                    <p class="card-text">A hands-on workshop learning modern design tools and principles.</p>
+                    <a href="/Events/Details/3" class="btn btn-outline-primary w-100">View Details</a>
+                </div>
+            </div>
+        </section>
+    </section>
 </main>
