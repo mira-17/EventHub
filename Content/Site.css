@@ -18,3 +18,47 @@ select,
 textarea {
     max-width: 280px;
 }
+
+
+
+/* ================================================================
+   SHARED LAYOUT STYLES (navbar, footer, brand theme)
+   ================================================================ */
+
+   :root {
+    --brand:       #4f46e5;
+    --brand-dark:  #3730a3;
+    --brand-light: #eef2ff;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #1f2937;
+    background-color: #f9fafb;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.bg-primary { background-color: var(--brand) !important; }
+.text-primary { color: var(--brand) !important; }
+.btn-primary {
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--brand-dark);
+    border-color: var(--brand-dark);
+}
+
+.navbar .nav-link { transition: opacity .2s; }
+.navbar .nav-link:hover { opacity: .85; }
+.navbar-brand { letter-spacing: .3px; }
+
+footer a.link-light:hover { text-decoration: underline !important; }
+
+/* Pushes the footer to the bottom of the page */
+main {
+    flex: 1 0 auto;
+}
