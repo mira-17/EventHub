@@ -1,33 +1,71 @@
 ﻿@{
-    ViewBag.Title = "Home Page";
+    ViewBag.Title = "Home - Event Management System";
 }
 
 <main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="title">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
+    <!-- Hero Section (The big banner at the top) -->
+    <section class="row bg-light p-5 rounded-3 mb-4 align-items-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+        <div class="col-md-8">
+            <h1 class="display-4 fw-bold">Discover & Manage Amazing Events</h1>
+            <p class="lead mt-3">Find concerts, theatre, cinema, seminars, and workshops all in one place. Register easily and manage your bookings with a single click.</p>
+            <a href="#featured" class="btn btn-primary btn-lg mt-2">Browse Events &raquo;</a>
+        </div>
+        <div class="col-md-4 text-center">
+            <!-- A simple emoji icon for decoration -->
+            <div style="font-size: 8rem;">🎟️</div>
+        </div>
     </section>
 
-    <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
-            <p>
-                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                enables a clean separation of concerns and gives you full control over markup
-                for enjoyable, agile development.
-            </p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
+    <!-- Categories Section -->
+    <section class="mb-5 text-center">
+        <h2 class="mb-4">Explore Categories</h2>
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+            <span class="badge bg-primary fs-6 p-2 px-3 rounded-pill">Concerts</span>
+            <span class="badge bg-success fs-6 p-2 px-3 rounded-pill">Theatre</span>
+            <span class="badge bg-info text-dark fs-6 p-2 px-3 rounded-pill">Cinema</span>
+            <span class="badge bg-warning text-dark fs-6 p-2 px-3 rounded-pill">Seminars</span>
+            <span class="badge bg-danger fs-6 p-2 px-3 rounded-pill">Workshops</span>
+        </div>
+    </section>
+
+    <!-- Featured Events Section -->
+    <section id="featured" class="row">
+        <h2 class="mb-4">Featured Upcoming Events</h2>
+
+        <!-- Event 1 -->
+        <section class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Tech Innovations Seminar 2026</h5>
+                    <p class="card-text text-muted">Date: Nov 15, 2026 | Venue: Main Hall</p>
+                    <p class="card-text">Join industry experts to discuss the future of AI and Web Development.</p>
+                    <a href="/Events/Details/1" class="btn btn-outline-primary w-100">View Details</a>
+                </div>
+            </div>
         </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
+
+        <!-- Event 2 -->
+        <section class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Rock Music Festival</h5>
+                    <p class="card-text text-muted">Date: Dec 05, 2026 | Venue: City Stadium</p>
+                    <p class="card-text">The biggest rock bands come together for a night to remember.</p>
+                    <a href="/Events/Details/2" class="btn btn-outline-primary w-100">View Details</a>
+                </div>
+            </div>
         </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
+
+        <!-- Event 3 -->
+        <section class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">UI/UX Design Workshop</h5>
+                    <p class="card-text text-muted">Date: Jan 10, 2027 | Venue: Tech Hub</p>
+                    <p class="card-text">A hands-on workshop learning modern design tools and principles.</p>
+                    <a href="/Events/Details/3" class="btn btn-outline-primary w-100">View Details</a>
+                </div>
+            </div>
         </section>
-    </div>
+    </section>
 </main>
