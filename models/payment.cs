@@ -1,5 +1,6 @@
-using system.componentmodel.dataannotations;
-using system.componentmodel.dataannotations.schema;
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EventHub.Models
 {
@@ -9,11 +10,11 @@ namespace EventHub.Models
         public int payment_id { get; set; }
 
         [Required]
-        [StringLength(50)]
-        public string method { get; set; }
+        public decimal amount { get; set; }
 
         [Required]
-        public decimal amount { get; set; }
+        [StringLength(50)]
+        public string method { get; set; }      // e.g. Credit Card
 
         [Required]
         public DateTime paid_at { get; set; }
@@ -21,6 +22,6 @@ namespace EventHub.Models
         // Foreign key
         public int registration_id { get; set; }
         [ForeignKey("registration_id")]
-        public Registration registration { get; set; }
+        public Registration Registration { get; set; }
     }
 }

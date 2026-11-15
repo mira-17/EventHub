@@ -1,26 +1,30 @@
-using system.componentmodel.dataannotations;
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EventHub.Models
 {
-    public class ContractMessage
+    public class ContactMessage
     {
         [Key]
         public int message_id { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Please enter your name.")]
         [StringLength(100)]
-        [EmailAddress]
+        public string name { get; set; }
+
+        [Required(ErrorMessage = "Please enter your email address.")]
+        [StringLength(100)]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
         public string email { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Please enter a subject.")]
         [StringLength(150)]
         public string subject { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Please enter your message.")]
         public string message { get; set; }
 
-        [Required]
-        public DateTime sent_at { get; set; }
-
+        public DateTime sent_at { get; set; }   // filled in by the controller when saving
     }
 }

@@ -1,111 +1,58 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@{
+    // Name of the open page (Index, About, Contact), used to underline the active menu link like in Task 1
+    var page = ViewContext.RouteData.Values["action"].ToString();
+}
+<html>
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewBag.Title - EventHub</title>
-    
-    @* MVC 5 uses Bundles for Bootstrap by default, but we will link directly to be safe *@
-    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="~/Content/site.css" />
-    
-    @RenderSection("Head", required: false)
+    <title>EventHub | @ViewBag.Title</title>
+    <link href="~/Content/style.css" type="text/css" rel="stylesheet" />
+    <script src="~/Scripts/script.js"></script>
 </head>
-<body class="d-flex flex-column min-vh-100">
-
-    <!-- ================= HEADER / NAVBAR ================= -->
+<body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-            <div class="container">
-                
-                <!-- Brand -->
-                <a class="navbar-brand fw-bold" href="@Url.Action("Index", "Home")">
-                    <i class="bi bi-calendar-event"></i> EventHub
-                </a>
+        <div class="logo-container">
+            <div class="logo-text">Event<i>Hub</i></div>
+        </div>
+        <nav>
+            @if (page == "Index")
+            {
+            <a href="@Url.Action("Index", "Home")" class="active" id="navHome">HOME</a>
+            }
+            else
+            {
+            <a href="@Url.Action("Index", "Home")" id="navHome" onmouseover="navOn('navHome')" onmouseout="navOff('navHome')">HOME</a>
+            }
 
-                <!-- Mobile toggle -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#mainNav" aria-controls="mainNav"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+            @if (page == "About")
+            {
+            <a href="@Url.Action("About", "Home")" class="active" id="navAbout">ABOUT US</a>
+            }
+            else
+            {
+            <a href="@Url.Action("About", "Home")" id="navAbout" onmouseover="navOn('navAbout')" onmouseout="navOff('navAbout')">ABOUT US</a>
+            }
 
-                <div class="collapse navbar-collapse" id="mainNav">
-                    
-                    <!-- Left nav links -->
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Index", "Home")">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("About", "Home")">About Us</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Contact", "Home")">Contact</a>
-                        </li>
-                        @* TODO (Events teammate): replace href with the real Events action *@
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Browse Events</a>
-                        </li>
-                    </ul>
+            @if (page == "Contact")
+            {
+            <a href="@Url.Action("Contact", "Home")" class="active" id="navContact">CONTACT</a>
+            }
+            else
+            {
+            <a href="@Url.Action("Contact", "Home")" id="navContact" onmouseover="navOn('navContact')" onmouseout="navOff('navContact')">CONTACT</a>
+            }
 
-                    <!-- Right auth links -->
-                    <ul class="navbar-nav">
-                        @* TODO (Auth teammate): wrap this in if (User.Identity.IsAuthenticated) later *@
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Login</a>
-                        </li>
-                        <li class="nav-item ms-2">
-                            <a class="btn btn-light btn-sm text-primary fw-semibold px-3" href="#">Sign Up</a>
-                        </li>
-                    </ul>
-                    
-                </div>
-            </div>
+            <a class="nav-placeholder">LOGIN</a>
+            <a class="nav-signup-placeholder">SIGN UP</a>
         </nav>
     </header>
 
-    <!-- ================= MAIN CONTENT ================= -->
-    <main role="main" class="flex-grow-1">
+    <main>
         @RenderBody()
     </main>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="bg-dark text-light mt-auto py-4">
-        <div class="container">
-            <div class="row gy-3">
-                <div class="col-md-5">
-                    <h5 class="fw-bold"><i class="bi bi-calendar-event"></i> EventHub</h5>
-                    <p class="text-secondary mb-0">
-                        Discover, book, and manage events — concerts, theatre, cinema, seminars and workshops — all in one place.
-                    </p>
-                </div>
-                <div class="col-md-3">
-                    <h6 class="fw-semibold">Quick Links</h6>
-                    <ul class="list-unstyled mb-0">
-                        <li><a class="link-light text-decoration-none" href="@Url.Action("Index", "Home")">Home</a></li>
-                        <li><a class="link-light text-decoration-none" href="@Url.Action("About", "Home")">About Us</a></li>
-                        <li><a class="link-light text-decoration-none" href="@Url.Action("Contact", "Home")">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <h6 class="fw-semibold">Get in Touch</h6>
-                    <p class="mb-1"><i class="bi bi-envelope me-1"></i> support@eventhub.local</p>
-                    <p class="mb-0"><i class="bi bi-telephone me-1"></i> +20 100 000 0000</p>
-                </div>
-            </div>
-            <hr class="border-secondary" />
-            <p class="text-center text-secondary mb-0 small">
-                &copy; @DateTime.Now.Year EventHub — COM5005 Web Programming Project
-            </p>
-        </div>
-    </footer>
+    <footer><p>© 2026 EventHub. Crafted for COM5005. All Rights Reserved.</p></footer>
 
-    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
-    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
-    <script src="~/Scripts/site.js"></script>
-    
-    @RenderSection("Scripts", required: false)
+    @RenderSection("scripts", required: false)
 </body>
 </html>

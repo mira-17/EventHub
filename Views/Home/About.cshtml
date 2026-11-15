@@ -2,48 +2,18 @@
     ViewBag.Title = "About Us";
 }
 
-<main aria-labelledby="title" class="container mt-4">
-    <h2 id="title" class="mb-3">@ViewBag.Title</h2>
+<div class="about-section">
+    <h1>The Art of the Event</h1>
+    <p>EventHub was created to elevate the standard of event management. We bridge the gap between world-class organizers and discerning attendees. We believe that every gathering, from a grand concert to an intimate workshop, should be an unforgettable experience.</p>
+    <p>For <strong>Attendees</strong>, we offer a seamless, exclusive browsing experience with dynamic filtering, easy registration, and secure seat selection for premium events. For <strong>Organizers and Admins</strong>, we provide powerful, intuitive tools to manage events, track registrations, and generate comprehensive reports with absolute precision.</p>
 
-    <div class="row">
-        <!-- Left side: The text description -->
-        <div class="col-md-8">
-            <p class="lead">Welcome to the Event Management & Registration System.</p>
-            <p>
-                Our platform is designed to make discovering and managing events easier and more organized. Whether you are looking for a concert, a theatre play, or a professional seminar, we connect you directly with the experiences you love.
-            </p>
-
-            <h4 class="mt-4">How It Serves You:</h4>
-            <ul class="list-group list-group-flush mb-4">
-                <li class="list-group-item">
-                    <strong>For Attendees (Users):</strong> Browse events, view details, select seats for paid events, make secure payments, and manage all your registrations and reservations in one place.
-                </li>
-                <li class="list-group-item">
-                    <strong>For Administrators:</strong> Easily create and manage events, track attendee lists, view financial reports, and respond to contact messages through a dedicated dashboard.
-                </li>
-            </ul>
-        </div>
-
-        <!-- Right side: A card with your team's info -->
-        <div class="col-md-4">
-            <div class="card bg-light border-0 shadow-sm">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Project Information</h5>
-                    <hr />
-                    <p class="card-text mb-1"><strong>Course:</strong></p>
-                    <p class="card-text text-muted">COM5005 – Web Programming</p>
-
-                    <p class="card-text mb-1 mt-3"><strong>Developed By:</strong></p>
-                    <p class="card-text text-muted" style="font-size: 0.9rem;">
-                        Mira Zahra<br>
-                        Hoda Hassane<br>
-                        Yomna Dvaidar<br>
-                        Alla Ben Ghorbel<br>
-                        Rofida Hany<br>
-                        Fouad Abdallah
-                    </p>
-                </div>
-            </div>
-        </div>
+    <h2 class="section-title" style="margin-top: 64px;">The Visionaries</h2>
+    <div class="team-grid">
+        <div class="team-member" id="team1" onmouseover="liftTeam(1)" onmouseout="dropTeam(1)"><h3>Mira Zahra</h3><p>Project Coordination and Backend Architecture</p><br /></div>
+        <div class="team-member" id="team2" onmouseover="liftTeam(2)" onmouseout="dropTeam(2)"><h3>Yomna Dvaidar</h3><p>Frontend Elegance and UI/UX Design</p></div>
+        <div class="team-member" id="team3" onmouseover="liftTeam(3)" onmouseout="dropTeam(3)"><h3>Rofida Hany Fouad Abdallah</h3><p>Database Integrity and Admin Panel</p></div>
+        <div class="team-member" id="team4" onmouseover="liftTeam(4)" onmouseout="dropTeam(4)"><h3>Alaa Ben Ghorbel</h3><p>Quality Assurance and Documentation</p></div>
+        <div class="team-member" id="team5" onmouseover="liftTeam(5)" onmouseout="dropTeam(5)"><h3>Huda Hassane</h3><p>Security Protocols and Validation</p></div>
+        <div class="clear"></div>
     </div>
-</main>
+</div>

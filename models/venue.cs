@@ -1,4 +1,4 @@
-using system.componentmodel.dataannotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace EventHub.Models
 {

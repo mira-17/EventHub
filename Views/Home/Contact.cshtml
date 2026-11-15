@@ -1,19 +1,35 @@
-﻿@{
-    ViewBag.Title = "Contact";
+﻿@model EventHub.Models.ContactMessage
+@{
+    ViewBag.Title = "Contact Us";
 }
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title.</h2>
-    <h3>@ViewBag.Message</h3>
 
-    <address>
-        One Microsoft Way<br />
-        Redmond, WA 98052-6399<br />
-        <abbr title="Phone">P:</abbr>
-        425.555.0100
-    </address>
+<div class="auth-wrapper">
+    <h1 style="text-align: center; margin-bottom: 32px; font-size: 35px; font-weight: normal; font-family: Times New Roman;">Contact Us</h1>
+    <p style="text-align: center; margin-bottom: 32px; font-size: 14px;">Our team is at your disposal. Send us a message.</p>
 
-    <address>
-        <strong>Support:</strong>   <a href="mailto:Support@example.com">Support@example.com</a><br />
-        <strong>Marketing:</strong> <a href="mailto:Marketing@example.com">Marketing@example.com</a>
-    </address>
-</main>
+    @using (Html.BeginForm("Contact", "Home", FormMethod.Post, new { id = "contactForm" }))
+    {
+    <div class="form-group">
+        <label>FULL NAME</label><br />
+        @Html.TextBoxFor(m => m.name)
+        <div class="error-msg">@Html.ValidationMessageFor(m => m.name)</div>
+    </div>
+    <div class="form-group">
+        <label>EMAIL ADDRESS</label><br />
+        @Html.TextBoxFor(m => m.email)
+        <div class="error-msg">@Html.ValidationMessageFor(m => m.email)</div>
+    </div>
+    <div class="form-group">
+        <label>SUBJECT</label><br />
+        @Html.TextBoxFor(m => m.subject)
+        <div class="error-msg">@Html.ValidationMessageFor(m => m.subject)</div>
+    </div>
+    <div class="form-group">
+        <label>MESSAGE</label><br />
+        @Html.TextBoxFor(m => m.message)
+        <div class="error-msg">@Html.ValidationMessageFor(m => m.message)</div>
+    </div>
+    <button type="submit" class="btn btn-solid" style="width: 100%; padding: 16px 0px;">SEND INQUIRY</button>
+    <div class="success-msg">@ViewBag.Success</div>
+    }
+</div>

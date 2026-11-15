@@ -1,5 +1,6 @@
-using system..componentmodel.dataannotations;
-using system.componentmodel.dataannotations.schema;
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EventHub.Models
 {
@@ -8,28 +9,26 @@ namespace EventHub.Models
         [Key]
         public int registration_id { get; set; }
 
-        [Required]
+        [StringLength(20)]
+        public string seat_number { get; set; }      // empty for free events
+
         [StringLength(50)]
-        public string payment_status { get; set; }
+        public string payment_status { get; set; }   // Paid / Unpaid, empty for free events
 
         [Required]
         public DateTime registered_at { get; set; }
-
 
         [Required]
         [StringLength(50)]
         public string status { get; set; }
 
-        [Required]
-        public int seat_numbers { get; set; }
-
-        // Foreign key
+        // Foreign keys
         public int user_id { get; set; }
         [ForeignKey("user_id")]
-        public User user { get; set; }
+        public User User { get; set; }
 
         public int event_id { get; set; }
         [ForeignKey("event_id")]
-        public Event event { get; set; }
+        public Event Event { get; set; }
     }
 }

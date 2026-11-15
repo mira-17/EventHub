@@ -1,9 +1,9 @@
-using system.componentmodel.dataannotations;
-using system.componentmodel.dataannotations.schema;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EventHub.Models
 {
-    public class category
+    public class Category
     {
         [Key]
         public int category_id { get; set; }
@@ -11,6 +11,5 @@ namespace EventHub.Models
         [Required]
         [StringLength(50)]
         public string name { get; set; }
-        
     }
 }

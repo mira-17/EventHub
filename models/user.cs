@@ -1,5 +1,5 @@
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-
 
 namespace EventHub.Models
 {
@@ -11,7 +11,7 @@ namespace EventHub.Models
         [Required]
         [StringLength(100)]
         public string full_name { get; set; }
-        
+
         [Required]
         [StringLength(100)]
         [EmailAddress]
@@ -21,10 +21,10 @@ namespace EventHub.Models
         [StringLength(255)]
         public string password_hash { get; set; }
 
-        [stringlength(20)]
-        public string phone { get; set; }   
+        [StringLength(20)]
+        public string phone { get; set; }
 
-        //foreign key 
+        // Foreign key
         public int role_id { get; set; }
         [ForeignKey("role_id")]
         public Role Role { get; set; }
