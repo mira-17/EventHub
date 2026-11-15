@@ -1,33 +1,49 @@
 ﻿@{
-    ViewBag.Title = "Home Page";
+    ViewBag.Title = "About Us";
 }
 
-<main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="title">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-    </section>
+<main aria-labelledby="title" class="container mt-4">
+    <h2 id="title" class="mb-3">@ViewBag.Title</h2>
 
     <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
+        <!-- Left side: The text description -->
+        <div class="col-md-8">
+            <p class="lead">Welcome to the Event Management & Registration System.</p>
             <p>
-                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                enables a clean separation of concerns and gives you full control over markup
-                for enjoyable, agile development.
+                Our platform is designed to make discovering and managing events easier and more organized. Whether you are looking for a concert, a theatre play, or a professional seminar, we connect you directly with the experiences you love.
             </p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-        </section>
+
+            <h4 class="mt-4">How It Serves You:</h4>
+            <ul class="list-group list-group-flush mb-4">
+                <li class="list-group-item">
+                    <strong>For Attendees (Users):</strong> Browse events, view details, select seats for paid events, make secure payments, and manage all your registrations and reservations in one place.
+                </li>
+                <li class="list-group-item">
+                    <strong>For Administrators:</strong> Easily create and manage events, track attendee lists, view financial reports, and respond to contact messages through a dedicated dashboard.
+                </li>
+            </ul>
+        </div>
+
+        <!-- Right side: A card with your team's info -->
+        <div class="col-md-4">
+            <div class="card bg-light border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Project Information</h5>
+                    <hr />
+                    <p class="card-text mb-1"><strong>Course:</strong></p>
+                    <p class="card-text text-muted">COM5005 – Web Programming</p>
+
+                    <p class="card-text mb-1 mt-3"><strong>Developed By:</strong></p>
+                    <p class="card-text text-muted" style="font-size: 0.9rem;">
+                        Mira Zahra<br>
+                        Hoda Hassane<br>
+                        Yomna Dvaidar<br>
+                        Alla Ben Ghorbel<br>
+                        Rofida Hany<br>
+                        Fouad Abdallah
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
 </main>
