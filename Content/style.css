@@ -54,7 +54,8 @@ main { padding: 64px 8%; }
 
 .form-group { margin-bottom: 24px; }
 .form-group label { font-size: 14px; color: #c5a059; }
-.form-group input { width: 95%; padding: 14px 2%; border: 1px solid #e6e6e6; background-color: #faf9f7; color: #2c2825; font-family: Tahoma, Verdana; font-size: 14px; }
+.form-group textarea { width: 95%; padding: 14px 2%; border: 1px solid #e6e6e6; background-color: #faf9f7; color: #2c2825; font-family: Tahoma, Verdana; font-size: 14px;}
+.form-group textarea { width: 95%; padding: 14px 2%; border: 1px solid #e6e6e6; background-color: #faf9f7; color: #2c2825; font-family: Tahoma, Verdana; font-size: 14px;}
 #message { height: 80px; }
 #roleCustomer, #roleManager { width: 20px; padding: 0px; }
 

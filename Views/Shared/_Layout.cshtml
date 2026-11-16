@@ -6,8 +6,8 @@
 <head>
     <meta charset="utf-8" />
     <title>EventHub | @ViewBag.Title</title>
-    <link href="~/Content/style.css" type="text/css" rel="stylesheet" />
-    <script src="~/Scripts/script.js"></script>
+    <link href="@Url.Content("~/Content/style.css")" type="text/css" rel="stylesheet" />
+    <script src="@Url.Content("~/Scripts/script.js")"></script>
 </head>
 <body>
     <header>
@@ -17,31 +17,32 @@
         <nav>
             @if (page == "Index")
             {
-            <a href="@Url.Action("Index", "Home")" class="active" id="navHome">HOME</a>
+            @Html.ActionLink("HOME", "Index", "Home", null, new { id = "navHome", @class = "active" })
             }
             else
             {
-            <a href="@Url.Action("Index", "Home")" id="navHome" onmouseover="navOn('navHome')" onmouseout="navOff('navHome')">HOME</a>
+            @Html.ActionLink("HOME", "Index", "Home", null, new { id = "navHome", onmouseover = "navOn('navHome')", onmouseout = "navOff('navHome')" })
             }
 
             @if (page == "About")
             {
-            <a href="@Url.Action("About", "Home")" class="active" id="navAbout">ABOUT US</a>
+            @Html.ActionLink("ABOUT US", "About", "Home", null, new { id = "navAbout", @class = "active" })
             }
             else
             {
-            <a href="@Url.Action("About", "Home")" id="navAbout" onmouseover="navOn('navAbout')" onmouseout="navOff('navAbout')">ABOUT US</a>
+            @Html.ActionLink("ABOUT US", "About", "Home", null, new { id = "navAbout", onmouseover = "navOn('navAbout')", onmouseout = "navOff('navAbout')" })
             }
 
             @if (page == "Contact")
             {
-            <a href="@Url.Action("Contact", "Home")" class="active" id="navContact">CONTACT</a>
+            @Html.ActionLink("CONTACT", "Contact", "Home", null, new { id = "navContact", @class = "active" })
             }
             else
             {
-            <a href="@Url.Action("Contact", "Home")" id="navContact" onmouseover="navOn('navContact')" onmouseout="navOff('navContact')">CONTACT</a>
+            @Html.ActionLink("CONTACT", "Contact", "Home", null, new { id = "navContact", onmouseover = "navOn('navContact')", onmouseout = "navOff('navContact')" })
             }
 
+            @* LOGIN and SIGN UP become Html.ActionLink in Stage 6 *@
             <a class="nav-placeholder">LOGIN</a>
             <a class="nav-signup-placeholder">SIGN UP</a>
         </nav>

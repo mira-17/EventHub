@@ -5,9 +5,10 @@
 <div class="hero">
     <h1>Exclusive Experiences Await</h1>
     <p>Discover world-class concerts, intimate workshops, and premium seminars. Book your tickets seamlessly or manage your own elite events.</p>
-    <form action="@Url.Action("About", "Home")" method="get">
-        <button type="submit" id="storyBtn" class="btn btn-solid" onmouseover="lightStory()" onmouseout="goldStory()">DISCOVER OUR STORY</button>
-    </form>
+    @using (Html.BeginForm("About", "Home", FormMethod.Get))
+    {
+    <input type="submit" value="DISCOVER OUR STORY" id="storyBtn" class="btn btn-solid" onmouseover="lightStory()" onmouseout="goldStory()" />
+    }
 </div>
 
 <div class="featured-events">
@@ -20,16 +21,13 @@
     var container = document.getElementById("event-container");
     var count = 0;
 
-    function addEvent(category, title, date, desc, price)
-    {
+    function addEvent(category, title, date, desc, price) {
         var label;
         count++;
-        if (price == "Free")
-        {
+        if (price == "Free") {
             label = "RESERVE";
         }
-        else
-        {
+        else {
             label = "PURCHASE";
         }
 

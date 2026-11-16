@@ -9,27 +9,40 @@
 
     @using (Html.BeginForm("Contact", "Home", FormMethod.Post, new { id = "contactForm" }))
     {
+    <div class="error-msg">
+    @Html.ValidationSummary(true)
+    </div>
+
     <div class="form-group">
-        <label>FULL NAME</label><br />
+        @Html.LabelFor(m => m.name)<br />
         @Html.TextBoxFor(m => m.name)
-        <div class="error-msg">@Html.ValidationMessageFor(m => m.name)</div>
+        <div class="error-msg">
+        @Html.ValidationMessageFor(m => m.name)
+        </div>
     </div>
     <div class="form-group">
-        <label>EMAIL ADDRESS</label><br />
+        @Html.LabelFor(m => m.email)<br />
         @Html.TextBoxFor(m => m.email)
-        <div class="error-msg">@Html.ValidationMessageFor(m => m.email)</div>
+        <div class="error-msg">
+        @Html.ValidationMessageFor(m => m.email)
+        </div>
     </div>
     <div class="form-group">
-        <label>SUBJECT</label><br />
+        @Html.LabelFor(m => m.subject)<br />
         @Html.TextBoxFor(m => m.subject)
-        <div class="error-msg">@Html.ValidationMessageFor(m => m.subject)</div>
+        <div class="error-msg">
+        @Html.ValidationMessageFor(m => m.subject)
+        </div>
     </div>
     <div class="form-group">
-        <label>MESSAGE</label><br />
-        @Html.TextBoxFor(m => m.message)
-        <div class="error-msg">@Html.ValidationMessageFor(m => m.message)</div>
+        @Html.LabelFor(m => m.message)<br />
+        @Html.TextAreaFor(m => m.message, new { style = "width: 95%; padding: 14px 2%; border: 1px solid #e6e6e6; background-color: #faf9f7; color: #2c2825; font-family: Tahoma, Verdana; font-size: 14px; resize: none;" })        <div class="error-msg">
+        @Html.ValidationMessageFor(m => m.message)
+        </div>
     </div>
-    <button type="submit" class="btn btn-solid" style="width: 100%; padding: 16px 0px;">SEND INQUIRY</button>
-    <div class="success-msg">@ViewBag.Success</div>
+    <input type="submit" value="SEND INQUIRY" class="btn btn-solid" style="width: 100%; padding: 16px 0px;" />
+    <div class="success-msg">
+    @ViewBag.Success
+    </div>
     }
 </div>
