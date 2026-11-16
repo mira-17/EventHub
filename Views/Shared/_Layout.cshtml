@@ -42,9 +42,33 @@
             @Html.ActionLink("CONTACT", "Contact", "Home", null, new { id = "navContact", onmouseover = "navOn('navContact')", onmouseout = "navOff('navContact')" })
             }
 
-            @* LOGIN and SIGN UP become Html.ActionLink in Stage 6 *@
-            <a class="nav-placeholder">LOGIN</a>
-            <a class="nav-signup-placeholder">SIGN UP</a>
+            @if (Session["UserId"] == null)
+            {
+             if (page == "Login")
+                {
+            @Html.ActionLink("LOGIN", "Login", "Account", null, new { id = "navLogin", @class = "active" })
+                }
+             else
+                {
+            @Html.ActionLink("LOGIN", "Login", "Account", null, new { id = "navLogin", onmouseover = "navOn('navLogin')", onmouseout = "navOff('navLogin')" })
+                 }
+
+             if (page == "SignUp")
+                {
+            @Html.ActionLink("SIGN UP", "SignUp", "Account", null, new { id = "navSignUp", @class = "nav-signup active" })
+                }
+            else
+                {
+            @Html.ActionLink("SIGN UP", "SignUp", "Account", null, new { id = "navSignUp", @class = "nav-signup" })
+                }
+            }
+            else
+            {
+            @Html.ActionLink("MY REGISTRATIONS", "Index", "Registrations", null, new { id = "navRegs" })
+            @Html.ActionLink("MY PROFILE", "Index", "Profile", null, new { id = "navProfile" })
+            <span class="nav-placeholder">Hi, @Session["UserName"]</span>
+            @Html.ActionLink("LOGOUT", "Logout", "Account", null, new { id = "navLogout", @class = "nav-signup" })
+            }
         </nav>
     </header>
 
