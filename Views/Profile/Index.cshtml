@@ -1,0 +1,44 @@
+﻿@model EventHub.Models.ProfileViewModel
+
+@{
+    ViewBag.Title = "My Profile";
+}
+
+<div class="profile-container">
+    <h2>My Profile</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+    <div class="alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+    }
+
+    @using (Html.BeginForm("Index", "Profile", FormMethod.Post))
+    {
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.FullName)
+        @Html.TextBoxFor(model => model.FullName, new { @class = "form-input" })
+        @Html.ValidationMessageFor(model => model.FullName, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Email)
+        @Html.TextBoxFor(model => model.Email, new { @class = "form-input" })
+        @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Phone)
+        @Html.TextBoxFor(model => model.Phone, new { @class = "form-input" })
+        @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-actions">
+        <input type="submit" value="Save Changes" class="btn-primary" />
+        @Html.ActionLink("Cancel", "Index", "Home", null, new { @class = "btn-secondary" })
+    </div>
+    }
+</div> 
