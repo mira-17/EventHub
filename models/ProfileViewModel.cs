@@ -16,5 +16,5 @@ namespace EventHub.Models
         [Required(ErrorMessage = "Phone number is required.")]
         [Display(Name = "Phone Number")]
         public string Phone { get; set; }
-    }
+    } 
 } 

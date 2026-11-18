@@ -57,4 +57,4 @@ namespace EventHub.Controllers
             return View(model);
         }
     }
-}  
+}   
