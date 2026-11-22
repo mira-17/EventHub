@@ -1,0 +1,88 @@
+@model EventHub.Models.Event
+@{
+    ViewBag.Title = Model.title;
+
+    int seatsLeft = ViewBag.SeatsLeft;
+    bool isPast   = Model.event_date < DateTime.Now;
+    bool isFree   = Model.price == 0;
+    bool soldOut  = seatsLeft <= 0;
+}
+
+<div class="auth-wrapper">
+
+    <p class="event-tag">@Model.Category.name</p>
+
+    <h1 style="font-family: Times New Roman; font-size: 35px; font-weight: normal; color: #2c2825; margin-bottom: 24px;">
+        @Model.title
+    </h1>
+
+    <p style="font-size: 15px; color: #6b665f; text-align: justify; margin-bottom: 32px;">
+        @Model.description
+    </p>
+
+    <table style="width: 100%; font-size: 14px; color: #2c2825; border-collapse: collapse; margin-bottom: 32px;">
+        <tr style="border-bottom: 1px solid #eee6d6;">
+            <th style="width: 32%; text-align: left; padding: 14px 0px; color: #c5a059; font-weight: normal;">DATE &amp; TIME</th>
+            <td style="padding: 14px 0px;">@Model.event_date.ToString("dd MMMM yyyy, HH:mm")</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #eee6d6;">
+            <th style="text-align: left; padding: 14px 0px; color: #c5a059; font-weight: normal;">VENUE</th>
+            <td style="padding: 14px 0px;">
+                @Model.Venue.name<br />
+                <span style="color: #6b665f;">@Model.Venue.address</span>
+            </td>
+        </tr>
+        <tr style="border-bottom: 1px solid #eee6d6;">
+            <th style="text-align: left; padding: 14px 0px; color: #c5a059; font-weight: normal;">PRICE</th>
+            <td style="padding: 14px 0px;">@(isFree ? "Free" : Model.price.ToString("0.00") + " TL")</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #eee6d6;">
+            <th style="text-align: left; padding: 14px 0px; color: #c5a059; font-weight: normal;">CAPACITY</th>
+            <td style="padding: 14px 0px;">@Model.capacity</td>
+        </tr>
+        <tr>
+            <th style="text-align: left; padding: 14px 0px; color: #c5a059; font-weight: normal;">SEATS LEFT</th>
+            <td style="padding: 14px 0px;">
+                @if (soldOut)
+                {
+                    <span style="color: #a94442;">Sold out</span>
+                }
+                else
+                {
+                    <span>@seatsLeft of @Model.capacity still available</span>
+                }
+            </td>
+        </tr>
+    </table>
+
+    @* Register button placeholder.
+       Free event  -> register straight from this page.
+       Paid event  -> go to Seat Selection first.
+       Both are disabled until those pages exist. *@
+    @if (isPast)
+    {
+        <input type="button" class="btn" value="EVENT HAS PASSED" disabled="disabled"
+               style="width: 100%; padding: 16px 0px; color: #6b665f; border-color: #e6e6e6;" />
+    }
+    else if (soldOut)
+    {
+        <input type="button" class="btn" value="SOLD OUT" disabled="disabled"
+               style="width: 100%; padding: 16px 0px; color: #6b665f; border-color: #e6e6e6;" />
+    }
+    else if (isFree)
+    {
+        <input type="button" class="btn btn-solid" value="REGISTER"
+               style="width: 100%; padding: 16px 0px;" />
+    }
+    else
+    {
+        <input type="button" class="btn btn-solid" value="SELECT SEATS"
+               style="width: 100%; padding: 16px 0px;" />
+    }
+
+    <p style="margin-top: 24px; font-size: 14px;">
+        @* Change "Index", "Home" to "Index", "Events" once Browse Events exists *@
+        @Html.ActionLink("Back to home", "Index", "Home")
+    </p>
+
+</div>
