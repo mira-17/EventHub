@@ -4,50 +4,45 @@
     ViewBag.Title = "Browse Events";
 }
 
-<h2>Browse Events</h2>
+<h1 class="section-title">Browse Events</h1>
 
-@using (Html.BeginForm("Index", "Events", FormMethod.Get, new { @class = "form-inline", style = "margin-bottom:20px;" }))
+@using (Html.BeginForm("Index", "Events", FormMethod.Get))
 {
-    <div class="form-group">
-        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
-               class="form-control" placeholder="Search events..." />
-    </div>
+    <div class="search-bar">
+        <div class="search-field">
+            @Html.Label("searchString", "Search")
+            @Html.TextBox("searchString", (string)ViewBag.CurrentFilter, new { placeholder = "Event name or keyword" })
+        </div>
 
-    <div class="form-group">
-        @Html.DropDownList("categoryId", (SelectList)ViewBag.Categories, "All Categories", new { @class = "form-control" })
-    </div>
+        <div class="search-field">
+            @Html.Label("categoryId", "Category")
+            @Html.DropDownList("categoryId", (SelectList)ViewBag.Categories, "All Categories")
+        </div>
 
-    <button type="submit" class="btn btn-primary">Search</button>
-    @Html.ActionLink("Reset", "Index", null, new { @class = "btn btn-default" })
+        <div class="search-buttons">
+            <input type="submit" value="Search" class="btn btn-solid" />
+            @Html.ActionLink("Reset", "Index", "Events", null, new { @class = "btn" })
+        </div>
+        <div class="clear"></div>
+    </div>
 }
 
 @if (!Model.Any())
 {
-    <div class="alert alert-info">No events found.</div>
+    <p class="success-msg">No events match your search. @Html.ActionLink("Show all events", "Index", "Events")</p>
 }
 else
 {
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Category</th>
-                <th>Date</th>
-                <th>Venue</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.title</td>
-                    <td>@item.Category.name</td>
-                    <td>@item.event_date.ToString("dd MMM yyyy")</td>
-                    <td>@item.Venue.name</td>
-                    <td>@Html.ActionLink("Details", "Details", new { id = item.event_id })</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    foreach (var item in Model)
+    {
+        <div class="event-card">
+            <p class="event-tag">@item.Category.name</p>
+            <h3>@item.title</h3>
+            <p>@item.event_date.ToString("dd MMM yyyy, HH:mm")</p>
+            <p>@item.Venue.name</p>
+            <p><b>@(item.price == 0 ? "Free" : item.price.ToString("0") + " TL")</b></p>
+            @Html.ActionLink("Details", "Details", "Events", new { id = item.event_id }, new { @class = "btn" })
+        </div>
+    }
+    <div class="clear"></div>
 }

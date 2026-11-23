@@ -1,44 +1,36 @@
 using System;
-using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
-using EventHub.Models; 
+using EventHub.Models;
 
 namespace EventHub.Controllers
 {
     public class RegistrationsController : Controller
     {
+        private EventHubDB db = new EventHubDB();
+
+        // GET: /Registrations  → send to the real page
+        public ActionResult Index()
+        {
+            return RedirectToAction("MyRegistrations");
+        }
+
         // GET: Registrations/MyRegistrations
         public ActionResult MyRegistrations()
         {
-            // MOCK DATA (Your teammate will replace this with DB queries later)
-            var mockRegistrations = new List<Registration>
-            {
-                new Registration { 
-                    registration_id = 1, 
-                    status = "Registered", 
-                    payment_status = null, // Null means Free Event
-                    registered_at = DateTime.Now.AddDays(-2),
-                    event = new Event { title = "AI & Society Seminar", event_date = DateTime.Now.AddDays(5) }
-                },
-                new Registration { 
-                    registration_id = 2, 
-                    status = "Reserved", 
-                    payment_status = "Paid", 
-                    seat_numbers = 12,
-                    registered_at = DateTime.Now.AddDays(-1),
-                    event = new Event { title = "Neon Nights Live", event_date = DateTime.Now.AddDays(10) }
-                },
-                new Registration { 
-                    registration_id = 3, 
-                    status = "Cancelled", 
-                    payment_status = "Unpaid", 
-                    registered_at = DateTime.Now.AddDays(-10),
-                    event = new Event { title = "Hamlet — Reimagined", event_date = DateTime.Now.AddDays(2) }
-                }
-            };
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
 
-            return View(mockRegistrations);
+            int userId = (int)Session["UserId"];
+
+            var registrations = db.Registrations
+                                  .Include(r => r.Event)
+                                  .Where(r => r.user_id == userId)
+                                  .OrderByDescending(r => r.registered_at)
+                                  .ToList();
+
+            return View(registrations);
         }
 
         // POST: Registrations/Cancel/5
@@ -46,13 +38,21 @@ namespace EventHub.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Cancel(int id)
         {
-            // TODO for DB teammate: 
-            // 1. Find the registration by ID
-            // 2. Change its status to "Cancelled"
-            // 3. Save changes to the database
-            
-            TempData["SuccessMessage"] = "Your registration has been successfully cancelled.";
-            
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
+            int userId = (int)Session["UserId"];
+
+            // only the owner can cancel their own registration
+            var reg = db.Registrations.FirstOrDefault(r => r.registration_id == id && r.user_id == userId);
+
+            if (reg != null && reg.status != "Cancelled")
+            {
+                reg.status = "Cancelled";
+                db.SaveChanges();
+                TempData["SuccessMessage"] = "Your registration has been successfully cancelled.";
+            }
+
             return RedirectToAction("MyRegistrations");
         }
     }

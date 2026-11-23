@@ -4,104 +4,60 @@
     ViewBag.Title = "My Registrations";
 }
 
-<div class="container mt-5 mb-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="fw-bold mb-0">My Registrations & Reservations</h2>
-            <p class="text-muted mb-0">View and manage your event bookings.</p>
+<h1 class="section-title">My Registrations &amp; Reservations</h1>
+
+<p class="success-msg" style="margin-bottom: 40px;">
+    View and manage your event bookings.
+    @Html.ActionLink("Browse more events", "Index", "Events")
+</p>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <p class="success-msg">@TempData["SuccessMessage"]</p>
+}
+
+@if (!Model.Any())
+{
+    <div class="auth-wrapper">
+        <div class="form-container">
+            <h1>No registrations yet</h1>
+            <p class="success-msg">
+                You haven't registered for any events yet.
+                @Html.ActionLink("Find events", "Index", "Events")
+            </p>
         </div>
-        
-        @* HELPER: ActionLink replaces standard <a> tags for routing *@
-        @Html.ActionLink("Browse More Events", "Index", "Home", null, new { @class = "btn btn-outline-primary" })
     </div>
+}
+else
+{
+    foreach (var reg in Model)
+    {
+        <div class="event-card reg-card">
 
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
+            <p class="event-tag status-@reg.status.ToLower()">@reg.status</p>
 
-    @if (!Model.Any())
-    {
-        <div class="text-center py-5 bg-white rounded-4 border">
-            <i class="bi bi-ticket-perforated text-muted" style="font-size: 4rem;"></i>
-            <h4 class="mt-3">No registrations found</h4>
-            <p class="text-muted">You haven't registered for any events yet.</p>
-            @Html.ActionLink("Find Events", "Index", "Home", null, new { @class = "btn btn-primary mt-2" })
-        </div>
-    }
-    else
-    {
-        <div class="row g-4">
-            @foreach (var reg in Model)
+            <h3>@reg.Event.title</h3>
+
+            <p>@reg.Event.event_date.ToString("ddd, dd MMM yyyy · HH:mm")</p>
+
+            <p>
+                @(string.IsNullOrEmpty(reg.seat_number) ? "General admission" : "Seat: " + reg.seat_number)
+                ·
+                @(reg.payment_status ?? "Free event")
+            </p>
+
+            <p>Booked on @reg.registered_at.ToString("dd MMM yyyy")</p>
+
+            @if (reg.status != "Cancelled")
             {
-                <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 shadow-sm border-0 rounded-4">
-                        <div class="card-body d-flex flex-column p-4">
-                            
-                            <!-- Status Badges -->
-                            <div class="mb-3">
-                                @if (reg.status == "Cancelled")
-                                {
-                                    <span class="badge bg-danger">Cancelled</span>
-                                }
-                                else if (reg.status == "Reserved")
-                                {
-                                    <span class="badge bg-warning text-dark">Reserved</span>
-                                }
-                                else
-                                {
-                                    <span class="badge bg-success">Registered</span>
-                                }
-
-                                @if (reg.payment_status == "Paid")
-                                {
-                                    <span class="badge bg-info text-dark ms-1">Paid</span>
-                                }
-                                else if (reg.payment_status == null)
-                                {
-                                    <span class="badge bg-secondary ms-1">Free Event</span>
-                                }
-                            </div>
-
-                            <!-- Event Info -->
-                            <h5 class="fw-bold card-title">@reg.event.title</h5>
-                            <p class="text-muted small mb-1"><i class="bi bi-calendar3"></i> @reg.event.event_date.ToString("ddd, MMM d, yyyy · h:mm tt")</p>
-                            
-                            @if (reg.seat_numbers > 0)
-                            {
-                                <p class="text-muted small mb-3"><i class="bi bi-geo-alt"></i> Seat: @reg.seat_numbers</p>
-                            }
-                            else
-                            {
-                                <p class="text-muted small mb-3"><i class="bi bi-geo-alt"></i> General Admission</p>
-                            }
-
-                            <div class="mt-auto pt-3 border-top">
-                                <p class="small text-muted mb-2">Booked on: @reg.registered_at.ToString("MMM d, yyyy")</p>
-                                
-                                <!-- Cancel Button -->
-                                @if (reg.status != "Cancelled")
-                                {
-                                    @* HELPER: BeginForm generates the <form> tag, sets the Action, Controller, and POST method *@
-                                    using (Html.BeginForm("Cancel", "Registrations", new { id = reg.registration_id }, FormMethod.Post))
-                                    {
-                                        @* HELPER: Security token to prevent Cross-Site Request Forgery *@
-                                        @Html.AntiForgeryToken()
-                                        
-                                        <button type="submit" class="btn btn-outline-danger btn-sm w-100" onclick="return confirm('Are you sure you want to cancel this registration?');">
-                                            <i class="bi bi-x-circle"></i> Cancel Booking
-                                        </button>
-                                    }
-                                }
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
+                using (Html.BeginForm("Cancel", "Registrations", new { id = reg.registration_id }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="submit" value="Cancel booking" class="btn"
+                           onclick="return confirm('Are you sure you want to cancel this registration?');" />
+                }
             }
         </div>
     }
-</div>
+    <div class="clear"></div>
+}

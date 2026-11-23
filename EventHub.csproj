@@ -121,6 +121,8 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\EventsController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ProfileController.cs" />
+    <Compile Include="Controllers\RegistrationsController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -131,6 +133,7 @@
     <Compile Include="Models\event.cs" />
     <Compile Include="Models\LoginViewModel.cs" />
     <Compile Include="Models\payment.cs" />
+    <Compile Include="Models\ProfileViewModel.cs" />
     <Compile Include="Models\Registration.cs" />
     <Compile Include="Models\role.cs" />
     <Compile Include="Models\SignUpViewModel.cs" />
@@ -198,6 +201,8 @@
     <Content Include="Views\Account\SignUp.cshtml" />
     <Content Include="Views\Account\Login.cshtml" />
     <Content Include="Views\Events\Index.cshtml" />
+    <Content Include="Views\Profile\Index.cshtml" />
+    <Content Include="Views\Registrations\MyRegistrations.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
