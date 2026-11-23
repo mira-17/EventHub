@@ -1,0 +1,53 @@
+﻿@model IEnumerable<EventHub.Models.Event>
+
+@{
+    ViewBag.Title = "Browse Events";
+}
+
+<h2>Browse Events</h2>
+
+@using (Html.BeginForm("Index", "Events", FormMethod.Get, new { @class = "form-inline", style = "margin-bottom:20px;" }))
+{
+    <div class="form-group">
+        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+               class="form-control" placeholder="Search events..." />
+    </div>
+
+    <div class="form-group">
+        @Html.DropDownList("categoryId", (SelectList)ViewBag.Categories, "All Categories", new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Search</button>
+    @Html.ActionLink("Reset", "Index", null, new { @class = "btn btn-default" })
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No events found.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Venue</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.title</td>
+                    <td>@item.Category.name</td>
+                    <td>@item.event_date.ToString("dd MMM yyyy")</td>
+                    <td>@item.Venue.name</td>
+                    <td>@Html.ActionLink("Details", "Details", new { id = item.event_id })</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
