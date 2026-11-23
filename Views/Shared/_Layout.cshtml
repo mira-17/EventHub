@@ -1,12 +1,13 @@
 ﻿@{
-    // Name of the open page (Index, About, Contact), used to underline the active menu link like in Task 1
-    var page = ViewContext.RouteData.Values["action"].ToString();
+    string controller = ViewContext.RouteData.Values["controller"].ToString();
+    string action = ViewContext.RouteData.Values["action"].ToString();
+    var page = controller == "Home" ? action : controller;
 }
 <html>
 <head>
     <meta charset="utf-8" />
     <title>EventHub | @ViewBag.Title</title>
-    <link href="@Url.Content("~/Content/style.css")" type="text/css" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/style.css?v=20")" type="text/css" rel="stylesheet" />
     <script src="@Url.Content("~/Scripts/script.js")"></script>
 </head>
 <body>
@@ -17,57 +18,82 @@
         <nav>
             @if (page == "Index")
             {
-            @Html.ActionLink("HOME", "Index", "Home", null, new { id = "navHome", @class = "active" })
+                @Html.ActionLink("Home", "Index", "Home", null, new { id = "navHome", @class = "active" })
             }
             else
             {
-            @Html.ActionLink("HOME", "Index", "Home", null, new { id = "navHome", onmouseover = "navOn('navHome')", onmouseout = "navOff('navHome')" })
+                @Html.ActionLink("Home", "Index", "Home", null, new { id = "navHome", onmouseover = "navOn('navHome')", onmouseout = "navOff('navHome')" })
+            }
+
+            @if (page == "Events" || page == "Booking")
+            {
+                @Html.ActionLink("Events", "Index", "Events", null, new { id = "navEvents", @class = "active" })
+            }
+            else
+            {
+                @Html.ActionLink("Events", "Index", "Events", null, new { id = "navEvents", onmouseover = "navOn('navEvents')", onmouseout = "navOff('navEvents')" })
             }
 
             @if (page == "About")
             {
-            @Html.ActionLink("ABOUT US", "About", "Home", null, new { id = "navAbout", @class = "active" })
+                @Html.ActionLink("About Us", "About", "Home", null, new { id = "navAbout", @class = "active" })
             }
             else
             {
-            @Html.ActionLink("ABOUT US", "About", "Home", null, new { id = "navAbout", onmouseover = "navOn('navAbout')", onmouseout = "navOff('navAbout')" })
+                @Html.ActionLink("About Us", "About", "Home", null, new { id = "navAbout", onmouseover = "navOn('navAbout')", onmouseout = "navOff('navAbout')" })
             }
 
             @if (page == "Contact")
             {
-            @Html.ActionLink("CONTACT", "Contact", "Home", null, new { id = "navContact", @class = "active" })
+                @Html.ActionLink("Contact", "Contact", "Home", null, new { id = "navContact", @class = "active" })
             }
             else
             {
-            @Html.ActionLink("CONTACT", "Contact", "Home", null, new { id = "navContact", onmouseover = "navOn('navContact')", onmouseout = "navOff('navContact')" })
+                @Html.ActionLink("Contact", "Contact", "Home", null, new { id = "navContact", onmouseover = "navOn('navContact')", onmouseout = "navOff('navContact')" })
             }
 
             @if (Session["UserId"] == null)
             {
-             if (page == "Login")
+                if (page == "Account" && action == "Login")
                 {
-            @Html.ActionLink("LOGIN", "Login", "Account", null, new { id = "navLogin", @class = "active" })
+                    @Html.ActionLink("Login", "Login", "Account", null, new { id = "navLogin", @class = "active" })
                 }
-             else
+                else
                 {
-            @Html.ActionLink("LOGIN", "Login", "Account", null, new { id = "navLogin", onmouseover = "navOn('navLogin')", onmouseout = "navOff('navLogin')" })
-                 }
+                    @Html.ActionLink("Login", "Login", "Account", null, new { id = "navLogin", onmouseover = "navOn('navLogin')", onmouseout = "navOff('navLogin')" })
+                }
 
-             if (page == "SignUp")
+                if (page == "Account" && action == "SignUp")
                 {
-            @Html.ActionLink("SIGN UP", "SignUp", "Account", null, new { id = "navSignUp", @class = "nav-signup active" })
+                    @Html.ActionLink("Sign Up", "SignUp", "Account", null, new { id = "navSignUp", @class = "nav-signup active" })
                 }
-            else
+                else
                 {
-            @Html.ActionLink("SIGN UP", "SignUp", "Account", null, new { id = "navSignUp", @class = "nav-signup" })
+                    @Html.ActionLink("Sign Up", "SignUp", "Account", null, new { id = "navSignUp", @class = "nav-signup" })
                 }
             }
             else
             {
-            @Html.ActionLink("MY REGISTRATIONS", "Index", "Registrations", null, new { id = "navRegs" })
-            @Html.ActionLink("MY PROFILE", "Index", "Profile", null, new { id = "navProfile" })
-            <span class="nav-placeholder">Hi, @Session["UserName"]</span>
-            @Html.ActionLink("LOGOUT", "Logout", "Account", null, new { id = "navLogout", @class = "nav-signup" })
+                if (page == "Registrations")
+                {
+                    @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", @class = "active" })
+                }
+                else
+                {
+                    @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", onmouseover = "navOn('navRegs')", onmouseout = "navOff('navRegs')" })
+                }
+
+                if (page == "Profile")
+                {
+                    @Html.ActionLink("Profile", "Index", "Profile", null, new { id = "navProfile", @class = "active" })
+                }
+                else
+                {
+                    @Html.ActionLink("Profile", "Index", "Profile", null, new { id = "navProfile", onmouseover = "navOn('navProfile')", onmouseout = "navOff('navProfile')" })
+                }
+
+                <span class="nav-placeholder">Hi, @Session["UserName"]</span>
+                @Html.ActionLink("Logout", "Logout", "Account", null, new { id = "navLogout", @class = "nav-signup" })
             }
         </nav>
     </header>

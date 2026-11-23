@@ -79,7 +79,7 @@
     }
     else
     {
-        @Html.ActionLink("SELECT SEATS", "Select", "Seats", new { id = Model.event_id }, new { @class = "btn btn-solid btn-wide" })
+        @Html.ActionLink("SELECT SEATS", "SelectSeats", "Booking", new { id = Model.event_id }, new { @class = "btn btn-solid btn-wide" })
     }
 
     <p class="details-back">@Html.ActionLink("Back to events", "Index", "Events")</p>
