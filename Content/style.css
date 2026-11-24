@@ -557,3 +557,24 @@ footer {
     font-size: 13px;
     color: #6b665f;
 }
+
+/* ---------- Seat Selection ---------- */
+.seat-screen { width: 70%; margin: 32px auto 12px auto; padding: 10px 0px; text-align: center; font-size: 12px; letter-spacing: 6px; color: #6b665f; background-color: #faf9f7; border: 1px solid #eee6d6; }
+
+.seat-legend { text-align: center; font-size: 13px; color: #6b665f; margin-top: 24px; }
+.seat-legend span { margin: 0px 14px; }
+.seat-key { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: middle; border: 1px solid #c5a059; }
+.seat-key-free { background-color: #ffffff; }
+.seat-key-chosen { background-color: #c5a059; }
+.seat-key-taken { background-color: #e6e6e6; border-color: #d6d0c4; }
+
+.seat-map { margin: 20px 0px 24px 0px; text-align: center; }
+.seat-row { margin-bottom: 8px; white-space: nowrap; }
+.seat { display: inline-block; width: 44px; margin: 0px 3px; vertical-align: top; }
+.seat input[type="checkbox"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.seat-box { display: block; padding: 9px 0px; font-family: Tahoma, Verdana; font-size: 12px; color: #2c2825; background-color: #ffffff; border: 1px solid #c5a059; cursor: pointer; }
+.seat-box:hover { background-color: #faf4e9; }
+.seat input[type="checkbox"]:checked + .seat-box { background-color: #c5a059; color: #ffffff; }
+.seat-taken { padding: 9px 0px; font-family: Tahoma, Verdana; font-size: 12px; color: #a9a39a; background-color: #e6e6e6; border: 1px solid #d6d0c4; cursor: not-allowed; }
+
+.seat-summary { text-align: center; font-size: 14px; color: #6b665f; margin-bottom: 20px; }

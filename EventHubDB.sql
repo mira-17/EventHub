@@ -199,14 +199,14 @@ GO
        seat becomes free again)                        -> Cancelled
    registered_at is set explicitly so the ordering is predictable.           */
 INSERT INTO Registrations (user_id, event_id, seat_number, payment_status, registered_at, status) VALUES
-    (2,  1, N'A12', N'Paid',   '2026-11-01 10:15', N'Registered'),  -- registration_id 1  Jazz Night
-    (3,  1, N'A13', N'Paid',   '2026-11-01 10:22', N'Registered'),  -- 2  Jazz Night
-    (4,  1, N'B05', N'Unpaid', '2026-11-02 18:40', N'Reserved'),    -- 3  Jazz Night, seat held but unpaid
+    (2,  1, N'A2', N'Paid',   '2026-11-01 10:15', N'Registered'),  -- registration_id 1  Jazz Night
+    (3,  1, N'A3', N'Paid',   '2026-11-01 10:22', N'Registered'),  -- 2  Jazz Night
+    (4,  1, N'B5', N'Unpaid', '2026-11-02 18:40', N'Reserved'),    -- 3  Jazz Night, seat held but unpaid
     (2,  4, NULL,   NULL,      '2026-11-03 09:05', N'Registered'),  -- 4  free Theatre Showcase
     (3,  4, NULL,   NULL,      '2026-11-03 09:30', N'Registered'),  -- 5  free Theatre Showcase
     (4,  7, NULL,   NULL,      '2026-11-04 12:00', N'Registered'),  -- 6  free AI Seminar
-    (2,  9, N'W-01', N'Paid',  '2026-11-05 16:45', N'Registered'),  -- 7  Bootcamp
-    (3,  9, N'W-03', N'Paid',  '2026-11-05 17:10', N'Cancelled');   -- 8  Bootcamp, cancelled after paying
+    (2,  9, N'A1', N'Paid',  '2026-11-05 16:45', N'Registered'),  -- 7  Bootcamp
+    (3,  9, N'A3', N'Paid',  '2026-11-05 17:10', N'Cancelled');   -- 8  Bootcamp, cancelled after paying
 GO
 
 /* ---------- Sample payments (only for registrations that were actually paid) ---------- */
