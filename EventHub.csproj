@@ -136,6 +136,7 @@
     <Compile Include="Models\payment.cs" />
     <Compile Include="Models\PaymentViewModel.cs" />
     <Compile Include="Models\ProfileViewModel.cs" />
+    <Compile Include="Models\SeatSelectionViewModel.cs" />
     <Compile Include="Models\Registration.cs" />
     <Compile Include="Models\role.cs" />
     <Compile Include="Models\SignUpViewModel.cs" />
@@ -198,6 +199,7 @@
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Booking\SelectSeats.cshtml" />
     <Content Include="Views\Events\Details.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Account\SignUp.cshtml" />

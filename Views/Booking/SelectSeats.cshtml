@@ -1,0 +1,102 @@
+@model EventHub.Models.SeatSelectionViewModel
+@{
+    ViewBag.Title = "Select Seats";
+
+    var taken    = new HashSet<string>(Model.TakenSeats);
+    int perRow   = Model.SeatsPerRow;
+    int rowCount = (Model.AllSeats.Count + perRow - 1) / perRow;
+}
+
+<div class="auth-wrapper">
+
+    <p class="event-tag">SEAT SELECTION</p>
+    <h1 class="details-title">@Model.EventTitle</h1>
+
+    <p class="details-muted">
+        @Model.EventDate.ToString("dd MMMM yyyy, HH:mm") &nbsp;&middot;&nbsp;
+        @Model.VenueName &nbsp;&middot;&nbsp;
+        @Model.Price.ToString("0.00") TL per seat
+    </p>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="error-msg">@ViewBag.Message</div>
+    }
+
+    <div class="seat-legend">
+        <span><i class="seat-key seat-key-free"></i>Available</span>
+        <span><i class="seat-key seat-key-chosen"></i>Selected</span>
+        <span><i class="seat-key seat-key-taken"></i>Taken</span>
+    </div>
+
+    <div class="seat-screen">STAGE</div>
+
+    @using (Html.BeginForm("SelectSeats", "Booking", FormMethod.Post, new { id = "seatForm" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.Hidden("id", Model.EventId)
+
+        <div class="seat-map">
+            @for (int r = 0; r < rowCount; r++)
+            {
+                <div class="seat-row">
+                    @for (int c = 0; c < perRow; c++)
+                    {
+                        int index = (r * perRow) + c;
+
+                        if (index < Model.AllSeats.Count)
+                        {
+                            string seat = Model.AllSeats[index];
+
+                            if (taken.Contains(seat))
+                            {
+                                <span class="seat seat-taken" title="Already booked">@seat</span>
+                            }
+                            else
+                            {
+                                <label class="seat">
+                                    <input type="checkbox" name="seats" value="@seat" />
+                                    <span class="seat-box">@seat</span>
+                                </label>
+                            }
+                        }
+                    }
+                </div>
+            }
+        </div>
+
+        <p class="seat-summary" id="seatSummary">No seats selected yet.</p>
+
+        <input type="submit" value="CONTINUE TO CHECKOUT" class="btn btn-solid btn-wide" />
+    }
+
+    <p class="details-back">
+        @Html.ActionLink("Back to event", "Details", "Events", new { id = Model.EventId }, null)
+    </p>
+
+</div>
+
+@*  Live count and total. The form works without this: every ticked box posts
+    under the name "seats" on its own.  *@
+<script type="text/javascript">
+    (function () {
+        var form = document.getElementById("seatForm");
+        var out = document.getElementById("seatSummary");
+        if (!form || !out) { return; }
+
+        var price = @Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        form.onclick = function () {
+            var boxes = form.querySelectorAll('input[name="seats"]:checked');
+            var names = [];
+            for (var i = 0; i < boxes.length; i++) { names.push(boxes[i].value); }
+
+            if (names.length === 0) {
+                out.innerHTML = "No seats selected yet.";
+            } else {
+                out.innerHTML = names.length + " seat(s) selected: " + names.join(", ")
+                              + " &nbsp;&middot;&nbsp; Total " + (names.length * price).toFixed(2) + " TL";
+            }
+        };
+    })();
+</script>
