@@ -3,39 +3,53 @@
     ViewBag.Title = "Login";
 }
 
-<div class="auth-wrapper">
-    <div class="form-container">
-        <h1>Welcome Back</h1>
+<div class="auth-section">
+    <div class="container">
+        <div class="auth-layout">
 
-        @if (TempData["Success"] != null)
-        {
-        <p class="success-msg">@TempData["Success"]</p>
-        }
+            <div class="auth-form">
+                <h1>Welcome Back</h1>
 
-        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
-        {
-        @Html.AntiForgeryToken()
-        @Html.ValidationSummary(true, "", new { @class = "error-msg" })
+                @if (TempData["Success"] != null)
+                {
+                    <p class="success-msg">@TempData["Success"]</p>
+                }
 
-        <div class="form-group">
-            @Html.LabelFor(m => m.email)
-            @Html.TextBoxFor(m => m.email, new { type = "email" })
-            <br />
-            @Html.ValidationMessageFor(m => m.email, "", new { @class = "error-msg" })
+                @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "error-msg" })
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.email)
+                        @Html.TextBoxFor(m => m.email, new { type = "email" })
+                        @Html.ValidationMessageFor(m => m.email, "", new { @class = "error-msg" })
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.password)
+                        @Html.PasswordFor(m => m.password)
+                        @Html.ValidationMessageFor(m => m.password, "", new { @class = "error-msg" })
+                    </div>
+
+                    <div class="form-options">
+                        <div class="remember">
+                            @Html.CheckBoxFor(m => m.RememberMe)
+                            @Html.LabelFor(m => m.RememberMe)
+                        </div>
+                        @Html.ActionLink("Forgot password?", "Contact", "Home", null, new { @class = "forgot-link" })
+                    </div>
+
+                    <input type="submit" value="Login" class="btn btn-primary btn-lg btn-block" />
+                }
+
+                <p class="form-footer">
+                    Don't have an account? @Html.ActionLink("Sign up", "SignUp", "Account")
+                </p>
+            </div>
+
+            <div class="auth-aside"></div>
+
         </div>
-
-        <div class="form-group">
-            @Html.LabelFor(m => m.password)
-            @Html.PasswordFor(m => m.password)
-            <br />
-            @Html.ValidationMessageFor(m => m.password, "", new { @class = "error-msg" })
-        </div>
-
-        <input type="submit" value="Login" class="btn btn-solid" />
-        }
-
-        <p class="success-msg">
-            Don't have an account? @Html.ActionLink("Sign up", "SignUp", "Account")
-        </p>
     </div>
 </div>

@@ -1,108 +1,192 @@
 ﻿@{
-    string controller = ViewContext.RouteData.Values["controller"].ToString();
-    string action = ViewContext.RouteData.Values["action"].ToString();
-    var page = controller == "Home" ? action : controller;
+        string controller = ViewContext.RouteData.Values["controller"].ToString();
+        string action = ViewContext.RouteData.Values["action"].ToString();
+        var page = controller == "Home" ? action : controller;
 }
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>EventHub | @ViewBag.Title</title>
-    <link href="@Url.Content("~/Content/style.css?v=20")" type="text/css" rel="stylesheet" />
-    <script src="@Url.Content("~/Scripts/script.js")"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+    <link href="@Url.Content("~/Content/style.css?v=30")" type="text/css" rel="stylesheet" />
 </head>
 <body>
-    <header>
-        <div class="logo-container">
-            <div class="logo-text">Event<i>Hub</i></div>
-        </div>
-        <nav>
-            @if (page == "Index")
-            {
+    <header id="header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo-text">Event<i>Hub</i></div>
+            </div>
+
+            <button type="button" class="menu-button" onclick="toggleMenu()">Menu</button>
+
+            <nav id="siteNav">
+                @if (page == "Index")
+                                {
                 @Html.ActionLink("Home", "Index", "Home", null, new { id = "navHome", @class = "active" })
-            }
-            else
-            {
+                                }
+                                else
+                                {
                 @Html.ActionLink("Home", "Index", "Home", null, new { id = "navHome", onmouseover = "navOn('navHome')", onmouseout = "navOff('navHome')" })
-            }
+                                }
 
-            @if (page == "Events" || page == "Booking")
-            {
+                @if (page == "Events" || page == "Booking")
+                                {
                 @Html.ActionLink("Events", "Index", "Events", null, new { id = "navEvents", @class = "active" })
-            }
-            else
-            {
+                                }
+                                else
+                                {
                 @Html.ActionLink("Events", "Index", "Events", null, new { id = "navEvents", onmouseover = "navOn('navEvents')", onmouseout = "navOff('navEvents')" })
-            }
+                                }
 
-            @if (page == "About")
-            {
+                @if (page == "About")
+                                {
                 @Html.ActionLink("About Us", "About", "Home", null, new { id = "navAbout", @class = "active" })
-            }
-            else
-            {
+                                }
+                                else
+                                {
                 @Html.ActionLink("About Us", "About", "Home", null, new { id = "navAbout", onmouseover = "navOn('navAbout')", onmouseout = "navOff('navAbout')" })
-            }
+                                }
 
-            @if (page == "Contact")
-            {
+                @if (page == "Contact")
+                                {
                 @Html.ActionLink("Contact", "Contact", "Home", null, new { id = "navContact", @class = "active" })
-            }
-            else
-            {
+                                }
+                                else
+                                {
                 @Html.ActionLink("Contact", "Contact", "Home", null, new { id = "navContact", onmouseover = "navOn('navContact')", onmouseout = "navOff('navContact')" })
-            }
+                                }
 
-            @if (Session["UserId"] == null)
-            {
-                if (page == "Account" && action == "Login")
-                {
+                <div class="nav-account">
+                    @if (Session["UserId"] == null)
+                                    {
+                                        if (page == "Account" && action == "Login")
+                                        {
                     @Html.ActionLink("Login", "Login", "Account", null, new { id = "navLogin", @class = "active" })
-                }
-                else
-                {
+                                        }
+                                        else
+                                        {
                     @Html.ActionLink("Login", "Login", "Account", null, new { id = "navLogin", onmouseover = "navOn('navLogin')", onmouseout = "navOff('navLogin')" })
-                }
+                                        }
 
-                if (page == "Account" && action == "SignUp")
-                {
+                                        if (page == "Account" && action == "SignUp")
+                                        {
                     @Html.ActionLink("Sign Up", "SignUp", "Account", null, new { id = "navSignUp", @class = "nav-signup active" })
-                }
-                else
-                {
+                                        }
+                                        else
+                                        {
                     @Html.ActionLink("Sign Up", "SignUp", "Account", null, new { id = "navSignUp", @class = "nav-signup" })
-                }
-            }
-            else
-            {
-                if (page == "Registrations")
-                {
-                    @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", @class = "active" })
-                }
-                else
-                {
-                    @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", onmouseover = "navOn('navRegs')", onmouseout = "navOff('navRegs')" })
-                }
+                                        }
+                                    }
+                                    else
+                                    {
+                    <div class="user-menu">
+                        <div class="user-icon">@Session["UserName"].ToString().Substring(0, 1).ToUpper()</div>
+                        <span class="user-greeting"> @Session["UserName"]</span>
 
-                if (page == "Profile")
-                {
-                    @Html.ActionLink("Profile", "Index", "Profile", null, new { id = "navProfile", @class = "active" })
-                }
-                else
-                {
-                    @Html.ActionLink("Profile", "Index", "Profile", null, new { id = "navProfile", onmouseover = "navOn('navProfile')", onmouseout = "navOff('navProfile')" })
-                }
+                        <div class="user-dropdown">
+                            @if (page == "Registrations")
+                                                        {
+                            @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", @class = "active" })
+                                                        }
+                                                        else
+                                                        {
+                            @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", onmouseover = "navOn('navRegs')", onmouseout = "navOff('navRegs')" })
+                                                        }
 
-                <span class="nav-placeholder">Hi, @Session["UserName"]</span>
-                @Html.ActionLink("Logout", "Logout", "Account", null, new { id = "navLogout", @class = "nav-signup" })
-            }
-        </nav>
+                            @if (page == "Profile")
+                                                        {
+                            @Html.ActionLink("Profile", "Index", "Profile", null, new { id = "navProfile", @class = "active" })
+                                                        }
+                                                        else
+                                                        {
+                            @Html.ActionLink("Profile", "Index", "Profile", null, new { id = "navProfile", onmouseover = "navOn('navProfile')", onmouseout = "navOff('navProfile')" })
+                                                        }
+
+                            @Html.ActionLink("Logout", "Logout", "Account", null, new { id = "navLogout", @class = "logout-link" })
+                        </div>
+                    </div>
+                                    }
+                </div>
+            </nav>
+            <div class="clear"></div>
+        </div>
     </header>
 
     <main>
         @RenderBody()
     </main>
 
-    <footer><p>© 2026 EventHub. Crafted for COM5005. All Rights Reserved.</p></footer>
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-row">
+                <div class="footer-about">
+                    <div class="logo-text">Event<i>Hub</i></div>
+                    <p>EventHub brings people together. Find conferences, workshops and meetups, and register for the events you care about, all in one place.</p>
+                    <div class="social-links">
+                        <a href="#" title="LinkedIn"><img src="~/Content/images/linkedin.png" alt="LinkedIn" /></a>
+                        <a href="#" title="Instagram"><img src="~/Content/images/instagram.png" alt="Instagram" /></a>
+                        <a href="#" title="Facebook"><img src="~/Content/images/facebook.png" alt="Facebook" /></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">QUICK LINKS</h4>
+                    <ul class="footer-links">
+                        <li>@Html.ActionLink("Home", "Index", "Home")</li>
+                        <li>@Html.ActionLink("Events", "Index", "Events")</li>
+                        <li>@Html.ActionLink("About Us", "About", "Home")</li>
+                        <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">ACCOUNT</h4>
+                    <ul class="footer-links">
+                        @if (Session["UserId"] == null)
+                                                {
+                        <li>@Html.ActionLink("Login", "Login", "Account")</li>
+                        <li>@Html.ActionLink("Sign Up", "SignUp", "Account")</li>
+                                                }
+                                                else
+                                                {
+                        <li>@Html.ActionLink("Registrations", "MyRegistrations", "Registrations")</li>
+                        <li>@Html.ActionLink("Profile", "Index", "Profile")</li>
+                        <li>@Html.ActionLink("Logout", "Logout", "Account")</li>
+                                                }
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 EventHub. Crafted for COM5005. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function navOn(id) {
+            document.getElementById(id).style.color = "#7B1E2D";
+            document.getElementById(id).style.borderBottomColor = "#E6D8C3";
+        }
+
+        function navOff(id) {
+            document.getElementById(id).style.color = "";
+            document.getElementById(id).style.borderBottomColor = "";
+        }
+
+        function toggleMenu() {
+            var nav = document.getElementById("siteNav");
+            if (nav.style.display == "block") {
+                nav.style.display = "";
+            } else {
+                nav.style.display = "block";
+            }
+        }
+    </script>
 
     @RenderSection("scripts", required: false)
 </body>

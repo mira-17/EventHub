@@ -4,94 +4,109 @@
     ViewBag.Title = "My Profile";
 }
 
-<h1 class="section-title">My Profile</h1>
-
-@if (TempData["SuccessMessage"] != null)
-{
-    <p class="success-msg" style="margin-bottom: 24px;">@TempData["SuccessMessage"]</p>
-}
-
-<div class="profile-layout">
-
-    <div class="profile-card">
-        <div class="profile-avatar">@Model.Initials</div>
-        <h3>@Model.DisplayName</h3>
-        <p class="event-tag">@Model.RoleName</p>
-
-        <div class="profile-stats">
-            <div>
-                <span class="stat-number">@Model.TotalRegistrations</span>
-                <span class="stat-label">Registrations</span>
-            </div>
-            <div>
-                <span class="stat-number">@Model.UpcomingRegistrations</span>
-                <span class="stat-label">Upcoming</span>
-            </div>
-        </div>
-
-        @Html.ActionLink("My Registrations", "MyRegistrations", "Registrations", null, new { @class = "btn" })
+<div class="page-header">
+    <div class="container">
+        <h1>My Profile</h1>
     </div>
+</div>
 
-    <div class="profile-forms">
+<div class="section">
+    <div class="container">
 
-        <div class="profile-section">
-            <h2>Personal Information</h2>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <p class="notice-msg">@TempData["SuccessMessage"]</p>
+        }
 
-            @using (Html.BeginForm("UpdateInfo", "Profile", FormMethod.Post))
-            {
-                @Html.AntiForgeryToken()
+        <div class="profile-layout">
 
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Info.FullName)
-                    @Html.TextBoxFor(m => m.Info.FullName)
-                    @Html.ValidationMessageFor(m => m.Info.FullName, "", new { @class = "error-msg" })
+            <div class="profile-side">
+                <div class="profile-card">
+                    <div class="profile-avatar">@Model.Initials</div>
+                    <h3>@Model.DisplayName</h3>
+                    <p class="tag tag-static">@Model.RoleName</p>
+
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <span class="stat-number">@Model.TotalRegistrations</span>
+                            <span class="stat-label">Registrations</span>
+                        </div>
+                        <div class="profile-stat">
+                            <span class="stat-number">@Model.UpcomingRegistrations</span>
+                            <span class="stat-label">Upcoming</span>
+                        </div>
+                    </div>
+
+                    @Html.ActionLink("My Registrations", "MyRegistrations", "Registrations", null, new { @class = "btn btn-secondary btn-block" })
+                </div>
+            </div>
+
+            <div class="profile-forms">
+
+                <div class="form-card profile-section">
+                    <h2>Personal Information</h2>
+
+                    @using (Html.BeginForm("UpdateInfo", "Profile", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Info.FullName)
+                            @Html.TextBoxFor(m => m.Info.FullName)
+                            @Html.ValidationMessageFor(m => m.Info.FullName, "", new { @class = "error-msg" })
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group form-half">
+                                @Html.LabelFor(m => m.Info.Email)
+                                @Html.TextBoxFor(m => m.Info.Email)
+                                @Html.ValidationMessageFor(m => m.Info.Email, "", new { @class = "error-msg" })
+                            </div>
+
+                            <div class="form-group form-half">
+                                @Html.LabelFor(m => m.Info.Phone)
+                                @Html.TextBoxFor(m => m.Info.Phone)
+                                @Html.ValidationMessageFor(m => m.Info.Phone, "", new { @class = "error-msg" })
+                            </div>
+                        </div>
+
+                        <input type="submit" value="Save Changes" class="btn btn-primary" />
+                    }
                 </div>
 
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Info.Email)
-                    @Html.TextBoxFor(m => m.Info.Email)
-                    @Html.ValidationMessageFor(m => m.Info.Email, "", new { @class = "error-msg" })
+                <div class="form-card profile-section">
+                    <h2>Change Password</h2>
+
+                    @using (Html.BeginForm("ChangePassword", "Profile", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Password.CurrentPassword)
+                            @Html.PasswordFor(m => m.Password.CurrentPassword)
+                            @Html.ValidationMessageFor(m => m.Password.CurrentPassword, "", new { @class = "error-msg" })
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group form-half">
+                                @Html.LabelFor(m => m.Password.NewPassword)
+                                @Html.PasswordFor(m => m.Password.NewPassword)
+                                @Html.ValidationMessageFor(m => m.Password.NewPassword, "", new { @class = "error-msg" })
+                            </div>
+
+                            <div class="form-group form-half">
+                                @Html.LabelFor(m => m.Password.ConfirmPassword)
+                                @Html.PasswordFor(m => m.Password.ConfirmPassword)
+                                @Html.ValidationMessageFor(m => m.Password.ConfirmPassword, "", new { @class = "error-msg" })
+                            </div>
+                        </div>
+
+                        <input type="submit" value="Update Password" class="btn btn-primary" />
+                    }
                 </div>
 
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Info.Phone)
-                    @Html.TextBoxFor(m => m.Info.Phone)
-                    @Html.ValidationMessageFor(m => m.Info.Phone, "", new { @class = "error-msg" })
-                </div>
-
-                <input type="submit" value="Save Changes" class="btn btn-solid" />
-            }
-        </div>
-
-        <div class="profile-section">
-            <h2>Change Password</h2>
-
-            @using (Html.BeginForm("ChangePassword", "Profile", FormMethod.Post))
-            {
-                @Html.AntiForgeryToken()
-
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Password.CurrentPassword)
-                    @Html.PasswordFor(m => m.Password.CurrentPassword)
-                    @Html.ValidationMessageFor(m => m.Password.CurrentPassword, "", new { @class = "error-msg" })
-                </div>
-
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Password.NewPassword)
-                    @Html.PasswordFor(m => m.Password.NewPassword)
-                    @Html.ValidationMessageFor(m => m.Password.NewPassword, "", new { @class = "error-msg" })
-                </div>
-
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Password.ConfirmPassword)
-                    @Html.PasswordFor(m => m.Password.ConfirmPassword)
-                    @Html.ValidationMessageFor(m => m.Password.ConfirmPassword, "", new { @class = "error-msg" })
-                </div>
-
-                <input type="submit" value="Update Password" class="btn btn-solid" />
-            }
+            </div>
         </div>
 
     </div>
 </div>
-<div class="clear"></div>
