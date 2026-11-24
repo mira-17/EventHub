@@ -7,81 +7,109 @@
     bool isPast = Model.event_date < DateTime.Now;
     bool isFree = Model.price == 0;
     bool soldOut = seatsLeft <= 0;
+
+    string img;
+    switch (Model.Category.name)
+    {
+        case "Concerts": img = "concert.jpg"; break;
+        case "Workshops": img = "workshop.jpg"; break;
+        case "Seminars": img = "seminar.jpg"; break;
+        case "Theatre": img = "theatre.jpg"; break;
+        default: img = Model.Category.name.ToLower().Replace(" ", "-") + ".jpg"; break;
+    }
 }
 
-<div class="auth-wrapper">
+<div class="page-header">
+    <div class="container">
+        <p class="tag tag-static">@Model.Category.name</p>
+        <h1 class="details-title">@Model.title</h1>
+    </div>
+</div>
 
-    <p class="event-tag">@Model.Category.name</p>
-    <h1 class="details-title">@Model.title</h1>
-    <p class="details-description">@Model.description</p>
+<div class="section">
+    <div class="container">
+        <div class="details-layout">
 
-    <table class="details-table">
-        <tr>
-            <th>DATE &amp; TIME</th>
-            <td>@Model.event_date.ToString("dd MMMM yyyy, HH:mm")</td>
-        </tr>
-        <tr>
-            <th>VENUE</th>
-            <td>
-                @Model.Venue.name<br />
-                <span class="details-muted">@Model.Venue.address</span>
-            </td>
-        </tr>
-        <tr>
-            <th>PRICE</th>
-            <td>@(isFree ? "Free" : Model.price.ToString("0.00") + " TL")</td>
-        </tr>
-        <tr>
-            <th>CAPACITY</th>
-            <td>@Model.capacity</td>
-        </tr>
-        <tr>
-            <th>SEATS LEFT</th>
-            <td>
-                @if (soldOut)
-                {
-                    <span class="details-soldout">Sold out</span>
-                }
-                else
-                {
-                    <span>@seatsLeft of @Model.capacity still available</span>
-                }
-            </td>
-        </tr>
-    </table>
+            <div class="details-main">
+                <div class="details-photo">
+                    <img class="rounded-image" src="~/Content/images/@img" alt="@Model.title" />
+                </div>
+                <p class="details-description">@Model.description</p>
+            </div>
 
-    @if (ViewBag.Message != null)
-    {
-        <p class="success-msg details-message">@ViewBag.Message</p>
-    }
+            <div class="details-side">
+                <div class="booking-card">
+                    <table class="details-table">
+                        <tr>
+                            <th>DATE &amp; TIME</th>
+                            <td>@Model.event_date.ToString("dd MMMM yyyy, HH:mm")</td>
+                        </tr>
+                        <tr>
+                            <th>VENUE</th>
+                            <td>
+                                @Model.Venue.name<br />
+                                <span class="details-muted">@Model.Venue.address</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>PRICE</th>
+                            <td>@(isFree ? "Free" : Model.price.ToString("0.00") + " TL")</td>
+                        </tr>
+                        <tr>
+                            <th>CAPACITY</th>
+                            <td>@Model.capacity</td>
+                        </tr>
+                        <tr>
+                            <th>SEATS LEFT</th>
+                            <td>
+                                @if (soldOut)
+                                {
+                                    <span class="details-soldout">Sold out</span>
+                                }
+                                else
+                                {
+                                    <span>@seatsLeft of @Model.capacity still available</span>
+                                }
+                            </td>
+                        </tr>
+                    </table>
 
-    @if (isPast)
-    {
-        <input type="button" class="btn btn-disabled" value="EVENT HAS PASSED" disabled="disabled" />
-    }
-    else if (alreadyRegistered)
-    {
-        <input type="button" class="btn btn-disabled" value="YOU ARE REGISTERED" disabled="disabled" />
-        <p class="details-back">@Html.ActionLink("View my registrations", "MyRegistrations", "Registrations")</p>
-    }
-    else if (soldOut)
-    {
-        <input type="button" class="btn btn-disabled" value="SOLD OUT" disabled="disabled" />
-    }
-    else if (isFree)
-    {
-        using (Html.BeginForm("Register", "Events", FormMethod.Post))
-        {
-            @Html.AntiForgeryToken()
-            @Html.Hidden("eventId", Model.event_id)
-            <input type="submit" class="btn btn-solid btn-wide" value="REGISTER" />
-        }
-    }
-    else
-    {
-        @Html.ActionLink("SELECT SEATS", "SelectSeats", "Booking", new { id = Model.event_id }, new { @class = "btn btn-solid btn-wide" })
-    }
+                    @if (ViewBag.Message != null)
+                    {
+                        <p class="details-message">@ViewBag.Message</p>
+                    }
 
-    <p class="details-back">@Html.ActionLink("Back to events", "Index", "Events")</p>
+                    @if (isPast)
+                    {
+                        <input type="button" class="btn btn-disabled btn-block" value="EVENT HAS PASSED" disabled="disabled" />
+                    }
+                    else if (alreadyRegistered)
+                    {
+                        <input type="button" class="btn btn-disabled btn-block" value="YOU ARE REGISTERED" disabled="disabled" />
+                        <p class="details-back">@Html.ActionLink("View my registrations", "MyRegistrations", "Registrations")</p>
+                    }
+                    else if (soldOut)
+                    {
+                        <input type="button" class="btn btn-disabled btn-block" value="SOLD OUT" disabled="disabled" />
+                    }
+                    else if (isFree)
+                    {
+                        using (Html.BeginForm("Register", "Events", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("eventId", Model.event_id)
+                            <input type="submit" class="btn btn-primary btn-lg btn-block" value="REGISTER" />
+                        }
+                    }
+                    else
+                    {
+                        @Html.ActionLink("SELECT SEATS", "SelectSeats", "Booking", new { id = Model.event_id }, new { @class = "btn btn-primary btn-lg btn-block" })
+                    }
 
+                    <p class="details-back">@Html.ActionLink("Back to events", "Index", "Events")</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
 </div>

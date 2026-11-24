@@ -4,45 +4,72 @@
     ViewBag.Title = "Browse Events";
 }
 
-<h1 class="section-title">Browse Events</h1>
+<div class="page-header">
+    <div class="container">
+        <h1>Browse Events</h1>
 
-@using (Html.BeginForm("Index", "Events", FormMethod.Get))
-{
-    <div class="search-bar">
-        <div class="search-field">
-            @Html.Label("searchString", "Search")
-            @Html.TextBox("searchString", (string)ViewBag.CurrentFilter, new { placeholder = "Event name or keyword" })
-        </div>
+        @using (Html.BeginForm("Index", "Events", FormMethod.Get))
+        {
+            <div class="search-bar">
+                <div class="search-field form-group">
+                    @Html.Label("searchString", "Search")
+                    @Html.TextBox("searchString", (string)ViewBag.CurrentFilter, new { placeholder = "Event name or keyword" })
+                </div>
 
-        <div class="search-field">
-            @Html.Label("categoryId", "Category")
-            @Html.DropDownList("categoryId", (SelectList)ViewBag.Categories, "All Categories")
-        </div>
+                <div class="search-field form-group">
+                    @Html.Label("categoryId", "Category")
+                    @Html.DropDownList("categoryId", (SelectList)ViewBag.Categories, "All Categories")
+                </div>
 
-        <div class="search-buttons">
-            <input type="submit" value="Search" class="btn btn-solid" />
-            @Html.ActionLink("Reset", "Index", "Events", null, new { @class = "btn" })
-        </div>
-        <div class="clear"></div>
+                <div class="search-buttons">
+                    <input type="submit" value="Search" class="btn btn-primary" />
+                    @Html.ActionLink("Reset", "Index", "Events", null, new { @class = "btn btn-secondary" })
+                </div>
+            </div>
+        }
     </div>
-}
+</div>
 
-@if (!Model.Any())
-{
-    <p class="success-msg">No events match your search. @Html.ActionLink("Show all events", "Index", "Events")</p>
-}
-else
-{
-    foreach (var item in Model)
-    {
-        <div class="event-card">
-            <p class="event-tag">@item.Category.name</p>
-            <h3>@item.title</h3>
-            <p>@item.event_date.ToString("dd MMM yyyy, HH:mm")</p>
-            <p>@item.Venue.name</p>
-            <p><b>@(item.price == 0 ? "Free" : item.price.ToString("0") + " TL")</b></p>
-            @Html.ActionLink("Details", "Details", "Events", new { id = item.event_id }, new { @class = "btn" })
-        </div>
-    }
-    <div class="clear"></div>
-}
+<div class="section">
+    <div class="container">
+        @if (!Model.Any())
+        {
+            <p class="empty-msg">No events match your search. @Html.ActionLink("Show all events", "Index", "Events")</p>
+        }
+        else
+        {
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    string img;
+                    switch (item.Category.name)
+                    {
+                        case "Concerts": img = "concert.jpg"; break;
+                        case "Workshops": img = "workshop.jpg"; break;
+                        case "Seminars": img = "seminar.jpg"; break;
+                        case "Theatre": img = "theatre.jpg"; break;
+                        default: img = item.Category.name.ToLower().Replace(" ", "-") + ".jpg"; break;
+                    }
+
+                    <div class="col-3">
+                        <div class="card browse-card">
+                            <div class="event-media">
+                                <img src="~/Content/images/@img" alt="@item.title" />
+                                <p class="tag">@item.Category.name</p>
+                            </div>
+                            <div class="event-body">
+                                <h3>@item.title</h3>
+                                <p class="event-meta">@item.event_date.ToString("dd MMM yyyy, HH:mm")</p>
+                                <p class="event-meta venue-line">@item.Venue.name</p>
+                                <div class="event-footer">
+                                    <span class="event-price">@(item.price == 0 ? "Free" : item.price.ToString("0") + " TL")</span>
+                                    @Html.ActionLink("Details", "Details", "Events", new { id = item.event_id }, new { @class = "btn btn-secondary" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

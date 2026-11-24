@@ -2,26 +2,106 @@
     ViewBag.Title = "Luxury Event Management";
 }
 
-<div class="hero">
-    <h1>Exclusive Experiences Await</h1>
-    <p>Discover world-class concerts, intimate workshops, and premium seminars. Book your tickets seamlessly or manage your own elite events.</p>
-    @using (Html.BeginForm("About", "Home", FormMethod.Get))
-    {
-    <input type="submit" value="DISCOVER OUR STORY" id="storyBtn" class="btn btn-solid" onmouseover="lightStory()" onmouseout="goldStory()" />
-    }
+<div class="home-hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Exclusive Experiences Await</h1>
+            <p class="hero-description">Discover world-class concerts, intimate workshops, and premium seminars. Book your tickets seamlessly or manage your own elite events.</p>
+            @using (Html.BeginForm("About", "Home", FormMethod.Get))
+            {
+                <input type="submit" value="DISCOVER OUR STORY" id="storyBtn" class="btn btn-primary btn-lg" onmouseover="lightStory()" onmouseout="goldStory()" />
+            }
+
+            <div class="hero-meta">
+                <div class="hero-stat">
+                    <strong>1,200+</strong>
+                    <span>Events hosted</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>50k</strong>
+                    <span>Happy attendees</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>300+</strong>
+                    <span>Organisers</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-media">
+            <img class="hero-image" src="~/Content/images/hero.jpg" alt="Audience at a live event" />
+        </div>
+    </div>
 </div>
 
-<div class="featured-events">
-    <h2 class="section-title">Curated Events</h2>
-    <div class="event-grid" id="event-container"></div>
-    <div class="clear"></div>
+<div class="section section-beige">
+    <div class="container">
+        <div class="section-head section-head-left">
+            <h2>Curated Events</h2>
+        </div>
+        <div class="row" id="event-container"></div>
+    </div>
 </div>
+
+<div class="section">
+    <div class="container">
+        <div class="section-head section-head-center">
+            <p class="eyebrow"><span class="eyebrow-line"></span>HOW IT WORKS</p>
+            <h2>From discovery to check-in in three steps</h2>
+        </div>
+
+        <div class="row">
+            <div class="col-3">
+                <div class="card step">
+                    <span class="step-number">1</span>
+                    <h3>Discover</h3>
+                    <p>Browse events by category or keyword and find something that fits your interests.</p>
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="card step">
+                    <span class="step-number">2</span>
+                    <h3>Register</h3>
+                    <p>Create a free account and reserve your place with a quick, secure registration form.</p>
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="card step">
+                    <span class="step-number">3</span>
+                    <h3>Attend</h3>
+                    <p>Find your booking under Registrations and arrive ready to enjoy the event.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Session["UserId"] == null)
+{
+    <div class="section section-flush-top">
+        <div class="container">
+            <div class="cta-band">
+                <div class="cta-circle"></div>
+
+                <div class="cta-text">
+                    <h2>Ready to join the community?</h2>
+                    <p>Sign up today and never miss an event that matters to you.</p>
+                </div>
+
+                <div class="cta-actions">
+                    @Html.ActionLink("Sign Up Free", "SignUp", "Account", null, new { @class = "btn btn-accent btn-lg" })
+                    @Html.ActionLink("Contact Us", "Contact", "Home", null, new { @class = "btn btn-light btn-lg" })
+                </div>
+            </div>
+        </div>
+    </div>
+}
 
 <script>
     var container = document.getElementById("event-container");
     var count = 0;
 
-    function addEvent(category, title, date, desc, price) {
+    function addEvent(category, title, date, desc, price, image) {
         var label;
         count++;
         if (price == "Free") {
@@ -31,17 +111,56 @@
             label = "PURCHASE";
         }
 
-        container.innerHTML = container.innerHTML + "<div class='event-card' id='card" + count + "' onmouseover='liftCard(" + count + ")' onmouseout='dropCard(" + count + ")'>" +
-            "<p class='event-tag'>" + category + "</p>" +
+        container.innerHTML = container.innerHTML + "<div class='col-4'>" +
+            "<div class='card' id='card" + count + "' onmouseover='liftCard(" + count + ")' onmouseout='dropCard(" + count + ")'>" +
+            "<div class='event-media'>" +
+            "<img src='/Content/images/" + image + "' alt='" + title + "' />" +
+            "<p class='tag'>" + category + "</p>" +
+            "</div>" +
+            "<div class='event-body'>" +
             "<h3>" + title + "</h3>" +
-            "<p><strong>Date:</strong> " + date + "</p>" +
+            "<p class='event-meta'><strong>Date:</strong> " + date + "</p>" +
             "<p>" + desc + "</p>" +
-            "<button class='btn' id='cardBtn" + count + "' style='padding: 10px 24px; font-size: 12px; margin-top: 16px;' onmouseover='fillBtn(" + count + ")' onmouseout='emptyBtn(" + count + ")'>" + label + "</button>" +
+            "<button class='btn btn-secondary' id='cardBtn" + count + "' onmouseover='fillBtn(" + count + ")' onmouseout='emptyBtn(" + count + ")'>" + label + "</button>" +
+            "</div>" +
+            "</div>" +
             "</div>";
     }
 
-    addEvent("CONCERT", "The Midnight Symphony", "Aug 15, 2026", "An exclusive evening with the city's finest philharmonic orchestra.", "Paid");
-    addEvent("WORKSHOP", "Mastering Modern Web", "Sep 02, 2026", "A hands-on, premium workshop covering advanced web architectures.", "Free");
-    addEvent("SEMINAR", "Future of Luxury Tech", "Sep 10, 2026", "Industry leaders discuss the intersection of technology and high-end design.", "Free");
-    addEvent("THEATRE", "Gala Night: The Classics", "Sep 18, 2026", "A black-tie open-air performance of timeless Shakespearean plays.", "Paid");
+    addEvent("CONCERT", "The Midnight Symphony", "Aug 15, 2026", "An exclusive evening with the city's finest philharmonic orchestra.", "Paid", "concert.jpg");
+    addEvent("WORKSHOP", "Mastering Modern Web", "Sep 02, 2026", "A hands-on, premium workshop covering advanced web architectures.", "Free", "workshop.jpg");
+    addEvent("SEMINAR", "Future of Luxury Tech", "Sep 10, 2026", "Industry leaders discuss the intersection of technology and high-end design.", "Free", "seminar.jpg");
+    addEvent("THEATRE", "Gala Night: The Classics", "Sep 18, 2026", "A black-tie open-air performance of timeless Shakespearean plays.", "Paid", "theatre.jpg");
+
+    function lightStory() {
+        document.getElementById("storyBtn").style.backgroundColor = "#5C1521";
+        document.getElementById("storyBtn").style.borderColor = "#5C1521";
+    }
+
+    function goldStory() {
+        document.getElementById("storyBtn").style.backgroundColor = "";
+        document.getElementById("storyBtn").style.borderColor = "";
+    }
+
+    function liftCard(n) {
+        document.getElementById("card" + n).style.borderColor = "#C8A24C";
+        document.getElementById("card" + n).style.marginTop = "-6px";
+        document.getElementById("card" + n).style.marginBottom = "6px";
+    }
+
+    function dropCard(n) {
+        document.getElementById("card" + n).style.borderColor = "";
+        document.getElementById("card" + n).style.marginTop = "";
+        document.getElementById("card" + n).style.marginBottom = "";
+    }
+
+    function fillBtn(n) {
+        document.getElementById("cardBtn" + n).style.backgroundColor = "#7B1E2D";
+        document.getElementById("cardBtn" + n).style.color = "#FFFDF9";
+    }
+
+    function emptyBtn(n) {
+        document.getElementById("cardBtn" + n).style.backgroundColor = "";
+        document.getElementById("cardBtn" + n).style.color = "";
+    }
 </script>

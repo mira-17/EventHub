@@ -4,60 +4,76 @@
     ViewBag.Title = "My Registrations";
 }
 
-<h1 class="section-title">My Registrations &amp; Reservations</h1>
-
-<p class="success-msg" style="margin-bottom: 40px;">
-    View and manage your event bookings.
-    @Html.ActionLink("Browse more events", "Index", "Events")
-</p>
-
-@if (TempData["SuccessMessage"] != null)
-{
-    <p class="success-msg">@TempData["SuccessMessage"]</p>
-}
-
-@if (!Model.Any())
-{
-    <div class="auth-wrapper">
-        <div class="form-container">
-            <h1>No registrations yet</h1>
-            <p class="success-msg">
-                You haven't registered for any events yet.
-                @Html.ActionLink("Find events", "Index", "Events")
-            </p>
-        </div>
+<div class="page-header">
+    <div class="container">
+        <h1>My Registrations &amp; Reservations</h1>
+        <p class="lead">
+            View and manage your event bookings.
+            @Html.ActionLink("Browse more events", "Index", "Events")
+        </p>
     </div>
-}
-else
-{
-    foreach (var reg in Model)
-    {
-        <div class="event-card reg-card">
+</div>
 
-            <p class="event-tag status-@reg.status.ToLower()">@reg.status</p>
+<div class="section">
+    <div class="container">
 
-            <h3>@reg.Event.title</h3>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <p class="notice-msg">@TempData["SuccessMessage"]</p>
+        }
 
-            <p>@reg.Event.event_date.ToString("ddd, dd MMM yyyy · HH:mm")</p>
-
-            <p>
-                @(string.IsNullOrEmpty(reg.seat_number) ? "General admission" : "Seat: " + reg.seat_number)
-                ·
-                @(reg.payment_status ?? "Free event")
-            </p>
-
-            <p>Booked on @reg.registered_at.ToString("dd MMM yyyy")</p>
-
-            @if (reg.status != "Cancelled")
+        @if (!Model.Any())
+        {
+            <div class="form-card empty-card">
+                <h2>No registrations yet</h2>
+                <p>
+                    You haven't registered for any events yet.
+                    @Html.ActionLink("Find events", "Index", "Events")
+                </p>
+            </div>
+        }
+        else
+        {
+            foreach (var reg in Model)
             {
-                using (Html.BeginForm("Cancel", "Registrations", new { id = reg.registration_id }, FormMethod.Post))
-                {
-                    @Html.AntiForgeryToken()
-                    <input type="submit" value="Cancel booking" class="btn"
-                           onclick="return confirm('Are you sure you want to cancel this registration?');" />
-                }
+                <div class="reg-card @(reg.status == "Cancelled" ? "reg-cancelled" : "")">
+
+                    <div class="reg-date">
+                        <span class="reg-day">@reg.Event.event_date.ToString("dd")</span>
+                        <span class="reg-month">@reg.Event.event_date.ToString("MMM")</span>
+                    </div>
+
+                    <div class="reg-info">
+                        <p class="reg-status status-@reg.status.ToLower()">@reg.status</p>
+
+                        <h3>@reg.Event.title</h3>
+
+                        <p class="event-meta">@reg.Event.event_date.ToString("ddd, dd MMM yyyy · HH:mm")</p>
+
+                        <p class="event-meta">
+                            @(string.IsNullOrEmpty(reg.seat_number) ? "General admission" : "Seat: " + reg.seat_number)
+                            ·
+                            @(reg.payment_status ?? "Free event")
+                        </p>
+
+                        <p class="event-meta">Booked on @reg.registered_at.ToString("dd MMM yyyy")</p>
+                    </div>
+
+                    <div class="reg-actions">
+                        @if (reg.status != "Cancelled")
+                        {
+                            using (Html.BeginForm("Cancel", "Registrations", new { id = reg.registration_id }, FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="submit" value="Cancel booking" class="btn btn-secondary"
+                                       onclick="return confirm('Are you sure you want to cancel this registration?');" />
+                            }
+                        }
+                    </div>
+
+                </div>
             }
-        </div>
-    }
-    <div class="clear"></div>
-}
+        }
+
+    </div>
+</div>
