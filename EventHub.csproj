@@ -129,6 +129,7 @@
     </Compile>
     <Compile Include="Helpers\PasswordHelper.cs" />
     <Compile Include="Models\categorie.cs" />
+    <Compile Include="Models\ConfirmationViewModel.cs" />
     <Compile Include="Models\EventHubDB.cs" />
     <Compile Include="Models\ContractMessage.cs" />
     <Compile Include="Models\event.cs" />
@@ -200,6 +201,7 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <None Include="Views\Booking\index.cshtml" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

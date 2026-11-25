@@ -28,13 +28,9 @@ namespace EventHub.Controllers
             if (ev == null)
                 return HttpNotFound();
 
-            // Free events are registered straight from the Details page,
-            // and past or sold out events cannot be booked at all.
             if (!CanBook(ev))
                 return RedirectToAction("Details", "Events", new { id = ev.event_id });
 
-            // "seats" is filled when the user comes back from Checkout,
-            // so the seats they picked are still ticked.
             return View(BuildModel(ev, SplitSeats(seats)));
         }
 
@@ -53,9 +49,6 @@ namespace EventHub.Controllers
             if (!CanBook(ev))
                 return RedirectToAction("Details", "Events", new { id = ev.event_id });
 
-            // Every ticked checkbox posts under the name "seats", so MVC gives
-            // us an array: { "A1", "A3", "B7" }. (With a plain string parameter
-            // MVC keeps only the first value, which is why only one seat arrived.)
             List<string> chosen = SplitSeats(string.Join(",", seats ?? new string[0]));
 
             if (chosen.Count == 0)
@@ -64,14 +57,12 @@ namespace EventHub.Controllers
                 return View(BuildModel(ev));
             }
 
-            // Same limit as [Range(1, 10)] on PaymentViewModel.SeatCount.
             if (chosen.Count > 10)
             {
                 ViewBag.Message = "You can book at most 10 seats at a time.";
                 return View(BuildModel(ev, chosen));
             }
 
-            // Guard against a label that was not on the grid.
             List<string> validSeats = BuildSeats(ev.capacity);
             if (chosen.Any(s => !validSeats.Contains(s)))
             {
@@ -79,7 +70,6 @@ namespace EventHub.Controllers
                 return View(BuildModel(ev, chosen));
             }
 
-            // Somebody may have booked one of these while this user was deciding.
             List<string> taken = TakenSeats(ev.event_id);
             List<string> clash = chosen.Where(s => taken.Contains(s)).ToList();
             if (clash.Count > 0)
@@ -106,8 +96,6 @@ namespace EventHub.Controllers
             if (!CanBook(ev))
                 return RedirectToAction("Details", "Events", new { id = ev.event_id });
 
-            // The seats come from the URL, so check them again: they must exist
-            // on the grid and must not have been booked in the meantime.
             List<string> chosen = SplitSeats(seats);
             List<string> validSeats = BuildSeats(ev.capacity);
             List<string> taken = TakenSeats(ev.event_id);
@@ -134,7 +122,50 @@ namespace EventHub.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Checkout(PaymentViewModel model)
         {
-            // TODO Member 3: if ModelState.IsValid -> save rows -> RedirectToAction("Confirmation", ...)
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
+            int userId = (int)Session["UserId"];
+
+            if (ModelState.IsValid)
+            {
+                // 1. Create the Registration
+                var registration = new Registration
+                {
+                    user_id = userId,
+                    event_id = model.EventId,
+                    registered_at = DateTime.Now,
+                    status = "Confirmed",
+                    payment_status = "Paid",
+                    seat_number = model.Seats // e.g., "A1,A2"
+                };
+
+                db.Registrations.Add(registration);
+                db.SaveChanges(); // Save to generate the registration_id
+
+                // 2. Create the Payment
+                var payment = new Payment
+                {
+                    registration_id = registration.registration_id,
+                    amount = model.Total,
+                    method = "Credit Card",
+                    paid_at = DateTime.Now
+                };
+
+                db.Payments.Add(payment);
+                db.SaveChanges();
+
+                // 3. Redirect to Confirmation
+                return RedirectToAction("Confirmation", new { id = registration.registration_id });
+            }
+
+            // If validation fails, reload the summary
+            Event ev = LoadEvent(model.EventId);
+            if (ev != null)
+            {
+                FillSummary(model, ev);
+            }
+
             return View(model);
         }
 
@@ -145,9 +176,28 @@ namespace EventHub.Controllers
             if (Session["UserId"] == null)
                 return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
 
-            // TODO Member 3: show event, seats, total, "Paid"
-            return View();
+            var registration = db.Registrations
+                                 .Include(r => r.Event)
+                                 .FirstOrDefault(r => r.registration_id == id);
+
+            if (registration == null)
+            {
+                return HttpNotFound();
+            }
+
+            var payment = db.Payments.FirstOrDefault(p => p.registration_id == id);
+
+            var viewModel = new ConfirmationViewModel
+            {
+                EventTitle = registration.Event.title,
+                NumberOfSeats = SplitSeats(registration.seat_number).Count,
+                TotalPaid = payment != null ? payment.amount : 0,
+                ConfirmationNumber = registration.registration_id
+            };
+
+            return View(viewModel);
         }
+
 
         // ---------- helpers used by Seat Selection ----------
 
@@ -159,7 +209,6 @@ namespace EventHub.Controllers
                      .FirstOrDefault(e => e.event_id == eventId);
         }
 
-        // A paid event can be booked only while it has not started and still has room.
         private bool CanBook(Event ev)
         {
             if (ev.price <= 0)
@@ -174,8 +223,6 @@ namespace EventHub.Controllers
             return booked < ev.capacity;
         }
 
-        // Seat labels already held by a registration that was not cancelled.
-        // Same rule as the seats-left count on the Event Details page.
         private List<string> TakenSeats(int eventId)
         {
             return db.Registrations
@@ -184,13 +231,12 @@ namespace EventHub.Controllers
                               && r.seat_number != null)
                      .Select(r => r.seat_number)
                      .ToList()
+                     .SelectMany(s => s.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
                      .Select(s => s.Trim())
                      .Where(s => s.Length > 0)
                      .ToList();
         }
 
-        // 0 -> A, 1 -> B ... 25 -> Z, 26 -> AA. Needed because a 300 seat
-        // event has more rows than there are letters in the alphabet.
         private static string RowLabel(int rowIndex)
         {
             string label = string.Empty;
@@ -220,7 +266,6 @@ namespace EventHub.Controllers
             return seats;
         }
 
-        // "selected" = seats to show ticked. Seats that are taken by now are left out.
         private SeatSelectionViewModel BuildModel(Event ev, List<string> selected = null)
         {
             List<string> taken = TakenSeats(ev.event_id);
@@ -244,7 +289,6 @@ namespace EventHub.Controllers
 
         // ---------- helpers used by Checkout ----------
 
-        // "A1, A3,,B7" -> [A1, A3, B7]
         private static List<string> SplitSeats(string seats)
         {
             return (seats ?? string.Empty)
@@ -255,9 +299,6 @@ namespace EventHub.Controllers
                 .ToList();
         }
 
-        // Fills the summary part of the Checkout page (event, seat count, total).
-        // Member 3: call this in Checkout POST before "return View(model)" when the
-        // form is not valid, because these values are not posted back by the form.
         private void FillSummary(PaymentViewModel model, Event ev)
         {
             int count = SplitSeats(model.Seats).Count;
