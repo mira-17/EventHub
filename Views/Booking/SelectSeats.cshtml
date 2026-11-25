@@ -3,6 +3,7 @@
     ViewBag.Title = "Select Seats";
 
     var taken    = new HashSet<string>(Model.TakenSeats);
+    var selected = new HashSet<string>(Model.SelectedSeats ?? new List<string>());
     int perRow   = Model.SeatsPerRow;
     int rowCount = (Model.AllSeats.Count + perRow - 1) / perRow;
 }
@@ -54,8 +55,9 @@
                             }
                             else
                             {
+                                @* checked="true" renders checked, checked="false" leaves it out *@
                                 <label class="seat">
-                                    <input type="checkbox" name="seats" value="@seat" />
+                                    <input type="checkbox" name="seats" value="@seat" checked="@selected.Contains(seat)" />
                                     <span class="seat-box">@seat</span>
                                 </label>
                             }
@@ -67,7 +69,7 @@
 
         <p class="seat-summary" id="seatSummary">No seats selected yet.</p>
 
-        <input type="submit" value="CONTINUE TO CHECKOUT" class="btn btn-solid btn-wide" />
+        <input type="submit" value="CONTINUE TO CHECKOUT" class="booking-btn" />
     }
 
     <p class="details-back">
@@ -98,5 +100,8 @@
                               + " &nbsp;&middot;&nbsp; Total " + (names.length * price).toFixed(2) + " TL";
             }
         };
+
+        // Run once on load, so seats kept from Checkout show in the summary.
+        form.onclick();
     })();
 </script>

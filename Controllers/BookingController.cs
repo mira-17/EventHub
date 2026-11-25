@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -16,7 +16,7 @@ namespace EventHub.Controllers
 
         // ---------- Member 1: Seat Selection ----------
         // GET: /Booking/SelectSeats/5
-        public ActionResult SelectSeats(int? id)
+        public ActionResult SelectSeats(int? id, string seats)
         {
             if (Session["UserId"] == null)
                 return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
@@ -33,13 +33,15 @@ namespace EventHub.Controllers
             if (!CanBook(ev))
                 return RedirectToAction("Details", "Events", new { id = ev.event_id });
 
-            return View(BuildModel(ev));
+            // "seats" is filled when the user comes back from Checkout,
+            // so the seats they picked are still ticked.
+            return View(BuildModel(ev, SplitSeats(seats)));
         }
 
         // POST: /Booking/SelectSeats  -> chosen seats go to Checkout
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult SelectSeats(int id, string seats)
+        public ActionResult SelectSeats(int id, string[] seats)
         {
             if (Session["UserId"] == null)
                 return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
@@ -51,14 +53,10 @@ namespace EventHub.Controllers
             if (!CanBook(ev))
                 return RedirectToAction("Details", "Events", new { id = ev.event_id });
 
-            // Every ticked checkbox posts under the name "seats", and MVC joins
-            // them into one comma separated string: "A1,A3,B7".
-            List<string> chosen = (seats ?? string.Empty)
-                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                .Select(s => s.Trim())
-                .Where(s => s.Length > 0)
-                .Distinct()
-                .ToList();
+            // Every ticked checkbox posts under the name "seats", so MVC gives
+            // us an array: { "A1", "A3", "B7" }. (With a plain string parameter
+            // MVC keeps only the first value, which is why only one seat arrived.)
+            List<string> chosen = SplitSeats(string.Join(",", seats ?? new string[0]));
 
             if (chosen.Count == 0)
             {
@@ -66,12 +64,19 @@ namespace EventHub.Controllers
                 return View(BuildModel(ev));
             }
 
+            // Same limit as [Range(1, 10)] on PaymentViewModel.SeatCount.
+            if (chosen.Count > 10)
+            {
+                ViewBag.Message = "You can book at most 10 seats at a time.";
+                return View(BuildModel(ev, chosen));
+            }
+
             // Guard against a label that was not on the grid.
             List<string> validSeats = BuildSeats(ev.capacity);
             if (chosen.Any(s => !validSeats.Contains(s)))
             {
                 ViewBag.Message = "One of the selected seats does not exist for this event.";
-                return View(BuildModel(ev));
+                return View(BuildModel(ev, chosen));
             }
 
             // Somebody may have booked one of these while this user was deciding.
@@ -81,7 +86,7 @@ namespace EventHub.Controllers
             {
                 ViewBag.Message = "Sorry, these seats have just been taken: "
                                   + string.Join(", ", clash) + ". Please choose again.";
-                return View(BuildModel(ev));
+                return View(BuildModel(ev, chosen));
             }
 
             return RedirectToAction("Checkout", new { id = ev.event_id, seats = string.Join(",", chosen) });
@@ -94,8 +99,34 @@ namespace EventHub.Controllers
             if (Session["UserId"] == null)
                 return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
 
-            // TODO Member 2: show event, seats, total + the card form (PaymentViewModel)
-            return View();
+            Event ev = LoadEvent(id);
+            if (ev == null)
+                return HttpNotFound();
+
+            if (!CanBook(ev))
+                return RedirectToAction("Details", "Events", new { id = ev.event_id });
+
+            // The seats come from the URL, so check them again: they must exist
+            // on the grid and must not have been booked in the meantime.
+            List<string> chosen = SplitSeats(seats);
+            List<string> validSeats = BuildSeats(ev.capacity);
+            List<string> taken = TakenSeats(ev.event_id);
+
+            if (chosen.Count == 0
+                || chosen.Any(s => !validSeats.Contains(s))
+                || chosen.Any(s => taken.Contains(s)))
+            {
+                return RedirectToAction("SelectSeats", new { id = ev.event_id });
+            }
+
+            PaymentViewModel model = new PaymentViewModel
+            {
+                EventId = ev.event_id,
+                Seats = string.Join(",", chosen)
+            };
+            FillSummary(model, ev);
+
+            return View(model);
         }
 
         // POST: /Booking/Checkout  -> validate card, save Registration + Payment rows
@@ -124,6 +155,7 @@ namespace EventHub.Controllers
         {
             return db.Events
                      .Include(e => e.Venue)
+                     .Include(e => e.Category)
                      .FirstOrDefault(e => e.event_id == eventId);
         }
 
@@ -188,8 +220,11 @@ namespace EventHub.Controllers
             return seats;
         }
 
-        private SeatSelectionViewModel BuildModel(Event ev)
+        // "selected" = seats to show ticked. Seats that are taken by now are left out.
+        private SeatSelectionViewModel BuildModel(Event ev, List<string> selected = null)
         {
+            List<string> taken = TakenSeats(ev.event_id);
+
             return new SeatSelectionViewModel
             {
                 EventId = ev.event_id,
@@ -200,8 +235,40 @@ namespace EventHub.Controllers
                 Capacity = ev.capacity,
                 SeatsPerRow = SeatsPerRow,
                 AllSeats = BuildSeats(ev.capacity),
-                TakenSeats = TakenSeats(ev.event_id)
+                TakenSeats = taken,
+                SelectedSeats = (selected ?? new List<string>())
+                                .Where(s => !taken.Contains(s))
+                                .ToList()
             };
+        }
+
+        // ---------- helpers used by Checkout ----------
+
+        // "A1, A3,,B7" -> [A1, A3, B7]
+        private static List<string> SplitSeats(string seats)
+        {
+            return (seats ?? string.Empty)
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(s => s.Trim())
+                .Where(s => s.Length > 0)
+                .Distinct()
+                .ToList();
+        }
+
+        // Fills the summary part of the Checkout page (event, seat count, total).
+        // Member 3: call this in Checkout POST before "return View(model)" when the
+        // form is not valid, because these values are not posted back by the form.
+        private void FillSummary(PaymentViewModel model, Event ev)
+        {
+            int count = SplitSeats(model.Seats).Count;
+
+            model.EventTitle = ev.title;
+            model.EventDate = ev.event_date;
+            model.VenueName = ev.Venue != null ? ev.Venue.name : string.Empty;
+            model.CategoryName = ev.Category != null ? ev.Category.name : string.Empty;
+            model.Price = ev.price;
+            model.SeatCount = count;
+            model.Total = ev.price * count;
         }
 
         protected override void Dispose(bool disposing)

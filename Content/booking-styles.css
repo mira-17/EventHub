@@ -1,0 +1,296 @@
+/* =========================================================
+   17. Booking pages (Select Seats, Checkout)
+   Paste this at the end of Content/style.css,
+   then bump the ?v=N number in _Layout.cshtml (or press Ctrl+F5).
+   ========================================================= */
+
+/* Page container: centered, with space on both sides */
+.booking-page {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 40px 24px 60px 24px;
+}
+
+/* Two columns: summary 2/5 on the left, payment form on the right.
+   display: table makes both columns the same height,
+   and the empty middle cell is the 24px gap. */
+.checkout-layout {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin-top: 28px;
+}
+
+.checkout-main {
+    display: table-cell;
+    vertical-align: top;
+}
+
+/* The left cell is the summary card itself (it sets the height).
+   The payment card sits inside the right cell and is only as tall as the form. */
+.checkout-side,
+.checkout-payment-card {
+    background-color: #FFFDF9;
+    border: 1px solid #E6D8C3;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(42, 32, 35, 0.10);
+}
+
+.checkout-side {
+    display: table-cell;
+    vertical-align: top;
+    width: 40%;
+}
+
+.checkout-gap {
+    display: table-cell;
+    width: 24px;
+}
+
+/* Small burgundy label above the title */
+.booking-page .event-tag {
+    color: #7B1E2D;
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin: 0 0 8px 0;
+}
+
+.booking-page .details-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2em;
+    color: #2A2023;
+    margin: 0;
+}
+
+/* The summary sits inside the left card, so it needs no box of its own */
+.checkout-summary {
+    margin: 0;
+}
+
+/* In the narrow left column the photo sits on top of the details */
+.checkout-photo {
+    height: 200px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    background-color: #E6D8C3;
+    background-size: cover;
+    background-position: center;
+}
+
+.checkout-details p {
+    margin: 0;
+}
+
+/* Small category label above the event name */
+.checkout-kicker {
+    color: #C8A24C;
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px !important;
+}
+
+.checkout-event {
+    font-family: 'Playfair Display', serif;
+    color: #2A2023;
+    font-size: 1.6em;
+    line-height: 1.2;
+    margin: 0 0 6px 0;
+}
+
+.checkout-meta {
+    color: #6E6164;
+    font-size: 0.95em;
+}
+
+/* Each seat as a small pill */
+.seat-chips {
+    margin: 14px 0 4px 0;
+}
+
+.seat-chip {
+    display: inline-block;
+    padding: 4px 12px;
+    margin: 0 6px 6px 0;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #7B1E2D;
+    background-color: #F4ECE1;
+    border: 1px solid #E6D8C3;
+    border-radius: 20px;
+}
+
+/* Price lines: label on the left, amount on the right */
+.checkout-lines {
+    margin-top: 10px;
+    border-top: 1px solid #E6D8C3;
+    padding-top: 10px;
+}
+
+.checkout-line {
+    overflow: hidden;
+    padding: 5px 0;
+    color: #6E6164;
+}
+
+.checkout-amount {
+    float: right;
+    color: #2A2023;
+    font-weight: 500;
+}
+
+.checkout-line-total {
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px dashed #E6D8C3;
+    color: #2A2023;
+    font-weight: 600;
+    font-size: 1.15em;
+}
+
+    .checkout-line-total .checkout-amount {
+        color: #7B1E2D;
+        font-weight: 700;
+        font-size: 1.15em;
+    }
+
+.checkout-heading {
+    font-family: 'Playfair Display', serif;
+    color: #2A2023;
+    font-size: 1.4em;
+    margin: 0 0 18px 0;
+}
+
+/* Form fields */
+.checkout-row {
+    margin-bottom: 20px;
+}
+
+.checkout-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #2A2023;
+}
+
+.checkout-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-size: 1em;
+    border: 1px solid #E6D8C3;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(42, 32, 35, 0.08);
+}
+
+    .checkout-input:focus {
+        outline: none;
+        border-color: #7B1E2D;
+    }
+
+    .checkout-input.input-validation-error {
+        border-color: #7B1E2D;
+    }
+
+.checkout-form .field-validation-error,
+.checkout-summary .field-validation-error {
+    display: block;
+    margin-top: 6px;
+    color: #7B1E2D;
+    font-size: 0.9em;
+}
+
+/* Expiry and CVV side by side */
+.checkout-half {
+    float: left;
+    width: 48%;
+}
+
+    .checkout-half + .checkout-half {
+        margin-left: 4%;
+    }
+
+/* Burgundy button, used on Select Seats and Checkout */
+.booking-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background-color: #7B1E2D;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(123, 30, 45, 0.25);
+}
+
+    .booking-btn:hover {
+        background-color: #5C1521;
+    }
+
+/* Outline button for "Back to seat selection" */
+.booking-btn-outline {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    margin-top: 14px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #7B1E2D;
+    background-color: transparent;
+    border: 2px solid #7B1E2D;
+    border-radius: 8px;
+}
+
+    .booking-btn-outline:hover {
+        background-color: #F4ECE1;
+        color: #5C1521;
+    }
+
+/* Small screens: photo on top, expiry and CVV stacked */
+@media (max-width: 900px) {
+    .checkout-layout,
+    .checkout-side,
+    .checkout-main {
+        display: block;
+        width: auto;
+    }
+
+    .checkout-gap {
+        display: block;
+        width: auto;
+        height: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .checkout-half {
+        float: none;
+        width: 100%;
+    }
+
+        .checkout-half + .checkout-half {
+            margin-left: 0;
+            margin-top: 20px;
+        }
+}
+
+/* Checkout: buttons right under the card fields */
+.checkout-actions {
+    margin-top: 26px;
+}
+
+    .checkout-actions .booking-btn {
+        margin-top: 0;
+    }
