@@ -1,4 +1,6 @@
-﻿@{
+﻿@model System.Collections.Generic.IEnumerable<EventHub.Models.Event>
+
+@{
     ViewBag.Title = "Luxury Event Management";
 }
 
@@ -39,7 +41,53 @@
         <div class="section-head section-head-left">
             <h2>Curated Events</h2>
         </div>
-        <div class="row" id="event-container"></div>
+        <div class="row" id="event-container">
+            @{ int count = 0; }
+            @foreach (var item in Model)
+            {
+                count++;
+                string img;
+                switch (item.Category.name)
+                {
+                    case "Concerts": img = "concert.jpg"; break;
+                    case "Workshops": img = "workshop.jpg"; break;
+                    case "Seminars": img = "seminar.jpg"; break;
+                    case "Theatre": img = "theatre.jpg"; break;
+                    default: img = item.Category.name.ToLower().Replace(" ", "-") + ".jpg"; break;
+                }
+
+                bool isFree = item.price == 0;
+                string action = (item.Category.name == "Workshops" || item.Category.name == "Seminars") ? "RESERVE" : "PURCHASE";
+
+                <div class="col-4">
+                    <div class="card" id="card@(count)" onmouseover="liftCard(@count)" onmouseout="dropCard(@count)">
+                        <div class="event-media">
+                            <img src="~/Content/images/@img" alt="@item.title" />
+                            <p class="tag">@item.Category.name</p>
+                        </div>
+                        <div class="event-body">
+                            <h3>@item.title</h3>
+                            <p class="event-meta"><strong>Date:</strong> @item.event_date.ToString("MMM dd, yyyy")</p>
+                            <p>@item.description</p>
+                            <div class="event-footer">
+                                <span class="event-price">@(isFree ? "Free" : item.price.ToString("0") + " TL")</span>
+                                @if (isFree)
+                                {
+                                    @Html.ActionLink("REGISTER", "Details", "Events", new { id = item.event_id }, new { @class = "btn btn-secondary", id = "cardBtn" + count, onmouseover = "fillBtn(" + count + ")", onmouseout = "emptyBtn(" + count + ")" })
+                                }
+                                else
+                                {
+                                    @Html.ActionLink(action, "SelectSeats", "Booking", new { id = item.event_id }, new { @class = "btn btn-secondary", id = "cardBtn" + count, onmouseover = "fillBtn(" + count + ")", onmouseout = "emptyBtn(" + count + ")" })
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="browse-more">
+            @Html.ActionLink("VIEW ALL EVENTS", "Index", "Events", null, new { @class = "btn btn-primary btn-lg" })
+        </div>
     </div>
 </div>
 
@@ -98,40 +146,6 @@
 }
 
 <script>
-    var container = document.getElementById("event-container");
-    var count = 0;
-
-    function addEvent(category, title, date, desc, price, image) {
-        var label;
-        count++;
-        if (price == "Free") {
-            label = "RESERVE";
-        }
-        else {
-            label = "PURCHASE";
-        }
-
-        container.innerHTML = container.innerHTML + "<div class='col-4'>" +
-            "<div class='card' id='card" + count + "' onmouseover='liftCard(" + count + ")' onmouseout='dropCard(" + count + ")'>" +
-            "<div class='event-media'>" +
-            "<img src='/Content/images/" + image + "' alt='" + title + "' />" +
-            "<p class='tag'>" + category + "</p>" +
-            "</div>" +
-            "<div class='event-body'>" +
-            "<h3>" + title + "</h3>" +
-            "<p class='event-meta'><strong>Date:</strong> " + date + "</p>" +
-            "<p>" + desc + "</p>" +
-            "<button class='btn btn-secondary' id='cardBtn" + count + "' onmouseover='fillBtn(" + count + ")' onmouseout='emptyBtn(" + count + ")'>" + label + "</button>" +
-            "</div>" +
-            "</div>" +
-            "</div>";
-    }
-
-    addEvent("CONCERT", "The Midnight Symphony", "Aug 15, 2026", "An exclusive evening with the city's finest philharmonic orchestra.", "Paid", "concert.jpg");
-    addEvent("WORKSHOP", "Mastering Modern Web", "Sep 02, 2026", "A hands-on, premium workshop covering advanced web architectures.", "Free", "workshop.jpg");
-    addEvent("SEMINAR", "Future of Luxury Tech", "Sep 10, 2026", "Industry leaders discuss the intersection of technology and high-end design.", "Free", "seminar.jpg");
-    addEvent("THEATRE", "Gala Night: The Classics", "Sep 18, 2026", "A black-tie open-air performance of timeless Shakespearean plays.", "Paid", "theatre.jpg");
-
     function lightStory() {
         document.getElementById("storyBtn").style.backgroundColor = "#5C1521";
         document.getElementById("storyBtn").style.borderColor = "#5C1521";
