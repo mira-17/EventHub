@@ -23,5 +23,9 @@ namespace EventHub.Models
 
         // Labels already held by a registration that is not Cancelled.
         public List<string> TakenSeats { get; set; }
+
+        // Seats this user already picked (coming back from Checkout, or after an
+        // error message). They are shown ticked so the user does not lose them.
+        public List<string> SelectedSeats { get; set; }
     }
 }

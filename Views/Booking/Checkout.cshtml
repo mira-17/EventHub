@@ -1,0 +1,129 @@
+@model EventHub.Models.PaymentViewModel
+@{
+    ViewBag.Title = "Checkout";
+
+    // Same photo rule as Events Index / Details: picked by category name.
+    string category = Model.CategoryName ?? string.Empty;
+    string photo;
+    switch (category)
+    {
+        case "Concerts": photo = "concert"; break;
+        case "Workshops": photo = "workshop"; break;
+        case "Seminars": photo = "seminar"; break;
+        case "Theatre": photo = "theatre"; break;
+        default: photo = category.ToLower().Replace(" ", "-"); break;
+    }
+    string photoUrl = Url.Content("~/Content/images/" + photo + ".jpg");
+}
+
+<div class="booking-page">
+
+    <p class="event-tag">CHECKOUT</p>
+    <h1 class="details-title">Complete your booking</h1>
+
+    <div class="checkout-layout">
+
+        @* Left 2/5: booking summary (event photo, event info, seats and total) *@
+        <div class="checkout-side">
+            <div class="checkout-summary">
+                <div class="checkout-summary-row">
+                    <div class="checkout-photo" style="background-image: url('@photoUrl');"></div>
+
+                    <div class="checkout-details">
+                        @if (!string.IsNullOrEmpty(Model.CategoryName))
+                        {
+                            <p class="checkout-kicker">@Model.CategoryName</p>
+                        }
+                        <h2 class="checkout-event">@Model.EventTitle</h2>
+                        <p class="checkout-meta">
+                            @Model.EventDate.ToString("dd MMMM yyyy") &nbsp;&middot;&nbsp;
+                            @Model.EventDate.ToString("HH:mm") &nbsp;&middot;&nbsp;
+                            @Model.VenueName
+                        </p>
+
+                        <div class="seat-chips">
+                            @foreach (string seat in Model.Seats.Split(','))
+                            {
+                                <span class="seat-chip">@seat</span>
+                            }
+                        </div>
+
+                        <div class="checkout-lines">
+                            <div class="checkout-line">
+                                <span class="checkout-amount">@Model.Price.ToString("0.00") TL</span>
+                                <span>Ticket price</span>
+                            </div>
+                            <div class="checkout-line">
+                                <span class="checkout-amount">&times; @Model.SeatCount</span>
+                                <span>Seats</span>
+                            </div>
+                            <div class="checkout-line checkout-line-total">
+                                <span class="checkout-amount">@Model.Total.ToString("0.00") TL</span>
+                                <span>Total</span>
+                            </div>
+                        </div>
+                        @Html.ValidationMessageFor(m => m.SeatCount)
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @* 24px gap between the two columns *@
+        <div class="checkout-gap"></div>
+
+        @* Right 3/5: payment form *@
+        <div class="checkout-main">
+            <div class="checkout-payment-card">
+                <h2 class="checkout-heading">Payment details</h2>
+
+                @using (Html.BeginForm("Checkout", "Booking", FormMethod.Post, new { @class = "checkout-form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+                    @Html.HiddenFor(m => m.EventId)
+                    @Html.HiddenFor(m => m.Seats)
+                    @Html.HiddenFor(m => m.SeatCount)
+
+                    <div class="checkout-row">
+                        @Html.LabelFor(m => m.CardName)
+                        @Html.TextBoxFor(m => m.CardName, new { @class = "checkout-input", placeholder = "As written on the card" })
+                        @Html.ValidationMessageFor(m => m.CardName)
+                    </div>
+
+                    <div class="checkout-row">
+                        @Html.LabelFor(m => m.CardNumber)
+                        @Html.TextBoxFor(m => m.CardNumber, new { @class = "checkout-input", maxlength = "16" })
+                        @Html.ValidationMessageFor(m => m.CardNumber)
+                    </div>
+
+                    <div class="checkout-row">
+                        <div class="checkout-half">
+                            @Html.LabelFor(m => m.Expiry)
+                            @Html.TextBoxFor(m => m.Expiry, new { @class = "checkout-input", placeholder = "MM/YY", maxlength = "5" })
+                            @Html.ValidationMessageFor(m => m.Expiry)
+                        </div>
+                        <div class="checkout-half">
+                            @Html.LabelFor(m => m.Cvv)
+                            @Html.PasswordFor(m => m.Cvv, new { @class = "checkout-input", maxlength = "3" })
+                            @Html.ValidationMessageFor(m => m.Cvv)
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+
+                    <div class="checkout-actions">
+                        <input type="submit" value="PAY NOW" class="booking-btn" />
+                        @Html.ActionLink("BACK TO SEAT SELECTION", "SelectSeats", "Booking", new { id = Model.EventId, seats = Model.Seats }, new { @class = "booking-btn-outline" })
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
