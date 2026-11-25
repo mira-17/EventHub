@@ -49,16 +49,19 @@ namespace EventHub.Controllers
 
 
         // GET: /Account/Login
-        public ActionResult Login()
+        public ActionResult Login(string returnUrl)
         {
+            ViewBag.ReturnUrl = returnUrl;
             return View();
         }
 
         // POST: /Account/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Login(LoginViewModel model)
+        public ActionResult Login(LoginViewModel model, string returnUrl)
         {
+            ViewBag.ReturnUrl = returnUrl;   // keep it if the password is wrong and the form is shown again
+
             if (!ModelState.IsValid)
                 return View(model);
 
@@ -74,6 +77,10 @@ namespace EventHub.Controllers
             Session["UserId"] = user.user_id;
             Session["UserName"] = user.full_name;
             Session["RoleId"] = user.role_id;
+
+            // Only send the user back to a page on this site, never to another domain.
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return Redirect(returnUrl);
 
             return RedirectToAction("Index", "Home");
         }

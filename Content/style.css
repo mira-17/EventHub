@@ -1,4 +1,4 @@
-/* ---------- 1. Base ---------- */
+﻿/* ---------- 1. Base ---------- */
 * {
     box-sizing: border-box;
 }
@@ -1473,3 +1473,6 @@ main {
 .seat-taken { padding: 9px 0px; font-family: Tahoma, Verdana; font-size: 12px; color: #a9a39a; background-color: #e6e6e6; border: 1px solid #d6d0c4; cursor: not-allowed; }
 
 .seat-summary { text-align: center; font-size: 14px; color: #6b665f; margin-bottom: 20px; }
+
+/* ---------- Home: link to all events ---------- */
+.browse-more { clear: both; text-align: center; margin-top: 32px; }

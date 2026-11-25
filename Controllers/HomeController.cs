@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Data.Entity;
+using System.Linq;
 using System.Web.Mvc;
 using EventHub.Models;
 
@@ -10,7 +12,15 @@ namespace EventHub.Controllers
 
         public ActionResult Index()
         {
-            return View();
+            var featured = db.Events
+                .Include(e => e.Category)
+                .Include(e => e.Venue)
+                .Where(e => e.event_date >= DateTime.Now)
+                .OrderBy(e => e.event_date)
+                .Take(4)
+                .ToList();
+
+            return View(featured);
         }
 
         public ActionResult About()

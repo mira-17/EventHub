@@ -58,12 +58,20 @@
                                 <p class="tag">@item.Category.name</p>
                             </div>
                             <div class="event-body">
-                                <h3>@item.title</h3>
+                                <h3>@Html.ActionLink(item.title, "Details", "Events", new { id = item.event_id }, null)</h3>
                                 <p class="event-meta">@item.event_date.ToString("dd MMM yyyy, HH:mm")</p>
                                 <p class="event-meta venue-line">@item.Venue.name</p>
                                 <div class="event-footer">
                                     <span class="event-price">@(item.price == 0 ? "Free" : item.price.ToString("0") + " TL")</span>
-                                    @Html.ActionLink("Details", "Details", "Events", new { id = item.event_id }, new { @class = "btn btn-secondary" })
+                                    @if (item.price == 0)
+                                    {
+                                        @Html.ActionLink("REGISTER", "Details", "Events", new { id = item.event_id }, new { @class = "btn btn-primary" })
+                                    }
+                                    else
+                                    {
+                                        string action = (item.Category.name == "Workshops" || item.Category.name == "Seminars") ? "RESERVE" : "PURCHASE";
+                                        @Html.ActionLink(action, "SelectSeats", "Booking", new { id = item.event_id }, new { @class = "btn btn-primary" })
+                                    }
                                 </div>
                             </div>
                         </div>

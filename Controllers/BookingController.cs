@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -19,7 +19,7 @@ namespace EventHub.Controllers
         public ActionResult SelectSeats(int? id)
         {
             if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
+                return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
 
             if (id == null)
                 return RedirectToAction("Index", "Events");
@@ -29,8 +29,8 @@ namespace EventHub.Controllers
                 return HttpNotFound();
 
             // Free events are registered straight from the Details page,
-            // so there is no seat to choose here.
-            if (ev.price <= 0)
+            // and past or sold out events cannot be booked at all.
+            if (!CanBook(ev))
                 return RedirectToAction("Details", "Events", new { id = ev.event_id });
 
             return View(BuildModel(ev));
@@ -42,11 +42,14 @@ namespace EventHub.Controllers
         public ActionResult SelectSeats(int id, string seats)
         {
             if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
+                return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
 
             Event ev = LoadEvent(id);
             if (ev == null)
                 return HttpNotFound();
+
+            if (!CanBook(ev))
+                return RedirectToAction("Details", "Events", new { id = ev.event_id });
 
             // Every ticked checkbox posts under the name "seats", and MVC joins
             // them into one comma separated string: "A1,A3,B7".
@@ -89,7 +92,7 @@ namespace EventHub.Controllers
         public ActionResult Checkout(int id, string seats)
         {
             if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
+                return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
 
             // TODO Member 2: show event, seats, total + the card form (PaymentViewModel)
             return View();
@@ -109,7 +112,7 @@ namespace EventHub.Controllers
         public ActionResult Confirmation(int id)
         {
             if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
+                return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
 
             // TODO Member 3: show event, seats, total, "Paid"
             return View();
@@ -122,6 +125,21 @@ namespace EventHub.Controllers
             return db.Events
                      .Include(e => e.Venue)
                      .FirstOrDefault(e => e.event_id == eventId);
+        }
+
+        // A paid event can be booked only while it has not started and still has room.
+        private bool CanBook(Event ev)
+        {
+            if (ev.price <= 0)
+                return false;
+
+            if (ev.event_date < DateTime.Now)
+                return false;
+
+            int booked = db.Registrations.Count(r =>
+                r.event_id == ev.event_id && r.status != "Cancelled");
+
+            return booked < ev.capacity;
         }
 
         // Seat labels already held by a registration that was not cancelled.
