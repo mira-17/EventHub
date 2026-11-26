@@ -2,9 +2,9 @@
 @{
     ViewBag.Title = "Select Seats";
 
-    var taken    = new HashSet<string>(Model.TakenSeats);
+    var taken = new HashSet<string>(Model.TakenSeats);
     var selected = new HashSet<string>(Model.SelectedSeats ?? new List<string>());
-    int perRow   = Model.SeatsPerRow;
+    int perRow = Model.SeatsPerRow;
     int rowCount = (Model.AllSeats.Count + perRow - 1) / perRow;
 }
 
@@ -55,7 +55,8 @@
                             }
                             else
                             {
-                                @* checked="true" renders checked, checked="false" leaves it out *@
+                                @* Raw checkbox on purpose: Html.CheckBox posts true/false,
+                                    but the seat name (A3) has to be posted. *@
                                 <label class="seat">
                                     <input type="checkbox" name="seats" value="@seat" checked="@selected.Contains(seat)" />
                                     <span class="seat-box">@seat</span>
@@ -78,8 +79,8 @@
 
 </div>
 
-@*  Live count and total. The form works without this: every ticked box posts
-    under the name "seats" on its own.  *@
+@*  Live count and total (Lab 04-05 JavaScript). The form works without this:
+    every ticked box posts under the name "seats" on its own.  *@
 <script type="text/javascript">
     (function () {
         var form = document.getElementById("seatForm");
@@ -89,9 +90,11 @@
         var price = @Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
         form.onclick = function () {
-            var boxes = form.querySelectorAll('input[name="seats"]:checked');
+            var boxes = document.getElementsByName("seats");
             var names = [];
-            for (var i = 0; i < boxes.length; i++) { names.push(boxes[i].value); }
+            for (var i = 0; i < boxes.length; i++) {
+                if (boxes[i].checked) { names.push(boxes[i].value); }
+            }
 
             if (names.length === 0) {
                 out.innerHTML = "No seats selected yet.";

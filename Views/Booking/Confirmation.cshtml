@@ -1,0 +1,47 @@
+﻿@model EventHub.Models.ConfirmationViewModel
+@{
+    ViewBag.Title = "Booking Confirmed";
+}
+
+<div class="auth-wrapper">
+
+    <p class="event-tag">BOOKING CONFIRMED</p>
+    <h1 class="details-title">Payment successful</h1>
+    <p class="details-description">Thank you for your booking. Your seats are reserved.</p>
+
+    <table class="details-table">
+        <tr>
+            <th>CONFIRMATION NO.</th>
+            <td>#@Model.ConfirmationNumber</td>
+        </tr>
+        <tr>
+            <th>EVENT</th>
+            <td>@Model.EventTitle</td>
+        </tr>
+        <tr>
+            <th>DATE &amp; TIME</th>
+            <td>@Model.EventDate.ToString("dd MMMM yyyy, HH:mm")</td>
+        </tr>
+        <tr>
+            <th>VENUE</th>
+            <td>@Model.VenueName</td>
+        </tr>
+        <tr>
+            <th>SEATS</th>
+            <td>@Model.Seats (@Model.NumberOfSeats)</td>
+        </tr>
+        <tr>
+            <th>TOTAL PAID</th>
+            <td>@Model.TotalPaid.ToString("0.00") TL</td>
+        </tr>
+        <tr>
+            <th>PAYMENT STATUS</th>
+            <td class="status-registered">Paid</td>
+        </tr>
+    </table>
+
+    @Html.ActionLink("VIEW MY REGISTRATIONS", "MyRegistrations", "Registrations", null, new { @class = "btn btn-solid btn-wide" })
+
+    <p class="details-back">@Html.ActionLink("Browse more events", "Index", "Events")</p>
+
+</div>

@@ -62,7 +62,7 @@
                                 <span>Total</span>
                             </div>
                         </div>
-                        @Html.ValidationMessageFor(m => m.SeatCount)
+                        @Html.ValidationMessageFor(m => m.SeatCount, "", new { @class = "error-msg" })
                     </div>
                 </div>
             </div>
@@ -80,7 +80,7 @@
                 @using (Html.BeginForm("Checkout", "Booking", FormMethod.Post, new { @class = "checkout-form" }))
                 {
                     @Html.AntiForgeryToken()
-                    @Html.ValidationSummary(true)
+                    @Html.ValidationSummary(true, "", new { @class = "error-msg" })
 
                     @Html.HiddenFor(m => m.EventId)
                     @Html.HiddenFor(m => m.Seats)
@@ -89,25 +89,25 @@
                     <div class="checkout-row">
                         @Html.LabelFor(m => m.CardName)
                         @Html.TextBoxFor(m => m.CardName, new { @class = "checkout-input", placeholder = "As written on the card" })
-                        @Html.ValidationMessageFor(m => m.CardName)
+                        @Html.ValidationMessageFor(m => m.CardName, "", new { @class = "error-msg" })
                     </div>
 
                     <div class="checkout-row">
                         @Html.LabelFor(m => m.CardNumber)
                         @Html.TextBoxFor(m => m.CardNumber, new { @class = "checkout-input", maxlength = "16" })
-                        @Html.ValidationMessageFor(m => m.CardNumber)
+                        @Html.ValidationMessageFor(m => m.CardNumber, "", new { @class = "error-msg" })
                     </div>
 
                     <div class="checkout-row">
                         <div class="checkout-half">
                             @Html.LabelFor(m => m.Expiry)
                             @Html.TextBoxFor(m => m.Expiry, new { @class = "checkout-input", placeholder = "MM/YY", maxlength = "5" })
-                            @Html.ValidationMessageFor(m => m.Expiry)
+                            @Html.ValidationMessageFor(m => m.Expiry, "", new { @class = "error-msg" })
                         </div>
                         <div class="checkout-half">
                             @Html.LabelFor(m => m.Cvv)
                             @Html.PasswordFor(m => m.Cvv, new { @class = "checkout-input", maxlength = "3" })
-                            @Html.ValidationMessageFor(m => m.Cvv)
+                            @Html.ValidationMessageFor(m => m.Cvv, "", new { @class = "error-msg" })
                         </div>
                         <div class="clear"></div>
                     </div>

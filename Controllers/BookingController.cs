@@ -14,7 +14,7 @@ namespace EventHub.Controllers
         // Seats are drawn 10 per row: A1..A10, B1..B10, and so on.
         private const int SeatsPerRow = 10;
 
-        // ---------- Member 1: Seat Selection ----------
+        // ---------- Seat Selection ----------
         // GET: /Booking/SelectSeats/5
         public ActionResult SelectSeats(int? id, string seats)
         {
@@ -82,7 +82,7 @@ namespace EventHub.Controllers
             return RedirectToAction("Checkout", new { id = ev.event_id, seats = string.Join(",", chosen) });
         }
 
-        // ---------- Member 2 (view) + Member 3 (POST): Checkout ----------
+        // ---------- Checkout ----------
         // GET: /Booking/Checkout/5?seats=A3,A4
         public ActionResult Checkout(int id, string seats)
         {
@@ -117,7 +117,7 @@ namespace EventHub.Controllers
             return View(model);
         }
 
-        // POST: /Booking/Checkout  -> validate card, save Registration + Payment rows
+        // POST: /Booking/Checkout  -> validate card, save one Registration + Payment per seat
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Checkout(PaymentViewModel model)
@@ -127,79 +127,105 @@ namespace EventHub.Controllers
 
             int userId = (int)Session["UserId"];
 
-            if (ModelState.IsValid)
+            Event ev = LoadEvent(model.EventId);
+            if (ev == null)
+                return HttpNotFound();
+
+            if (!CanBook(ev))
+                return RedirectToAction("Details", "Events", new { id = ev.event_id });
+
+            List<string> chosen = SplitSeats(model.Seats);
+            model.Seats = string.Join(",", chosen);
+
+            // price and total always come from the database, never from the form
+            FillSummary(model, ev);
+
+            List<string> validSeats = BuildSeats(ev.capacity);
+            if (chosen.Count == 0 || chosen.Any(s => !validSeats.Contains(s)))
+                return RedirectToAction("SelectSeats", new { id = ev.event_id });
+
+            // someone may have booked one of these seats while this user was typing
+            List<string> taken = TakenSeats(ev.event_id);
+            List<string> clash = chosen.Where(s => taken.Contains(s)).ToList();
+            if (clash.Count > 0)
+                ModelState.AddModelError("", "Sorry, these seats were just taken: "
+                                             + string.Join(", ", clash) + ". Please go back and choose again.");
+
+            if (!ModelState.IsValid)
+                return View(model);
+
+            // one Registration row per seat, each with its own Payment
+            foreach (string seat in chosen)
             {
-                // 1. Create the Registration
                 var registration = new Registration
                 {
                     user_id = userId,
-                    event_id = model.EventId,
-                    registered_at = DateTime.Now,
-                    status = "Confirmed",
+                    event_id = ev.event_id,
+                    seat_number = seat,
+                    status = "Registered",
                     payment_status = "Paid",
-                    seat_number = model.Seats // e.g., "A1,A2"
+                    registered_at = DateTime.Now
                 };
-
                 db.Registrations.Add(registration);
-                db.SaveChanges(); // Save to generate the registration_id
 
-                // 2. Create the Payment
-                var payment = new Payment
+                db.Payments.Add(new Payment
                 {
-                    registration_id = registration.registration_id,
-                    amount = model.Total,
+                    Registration = registration,   // EF fills registration_id when saving
+                    amount = ev.price,
                     method = "Credit Card",
                     paid_at = DateTime.Now
-                };
-
-                db.Payments.Add(payment);
-                db.SaveChanges();
-
-                // 3. Redirect to Confirmation
-                return RedirectToAction("Confirmation", new { id = registration.registration_id });
+                });
             }
+            db.SaveChanges();
 
-            // If validation fails, reload the summary
-            Event ev = LoadEvent(model.EventId);
-            if (ev != null)
+            return RedirectToAction("Confirmation", new { id = ev.event_id, seats = model.Seats });
+        }
+
+        // ---------- Booking Confirmation ----------
+        // GET: /Booking/Confirmation/5?seats=A3,A4
+        public ActionResult Confirmation(int id, string seats)
+        {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
+            int userId = (int)Session["UserId"];
+            List<string> chosen = SplitSeats(seats);
+
+            var regs = db.Registrations
+                         .Include(r => r.Event.Venue)
+                         .Where(r => r.event_id == id
+                                  && r.user_id == userId
+                                  && r.status == "Registered"
+                                  && chosen.Contains(r.seat_number))
+                         .OrderBy(r => r.seat_number)
+                         .ToList();
+
+            if (regs.Count == 0)
+                return RedirectToAction("MyRegistrations", "Registrations");
+
+            List<int> ids = regs.Select(r => r.registration_id).ToList();
+            decimal total = db.Payments
+                              .Where(p => ids.Contains(p.registration_id))
+                              .Sum(p => (decimal?)p.amount) ?? 0;
+
+            Event ev = regs[0].Event;
+
+            var model = new ConfirmationViewModel
             {
-                FillSummary(model, ev);
-            }
+                ConfirmationNumber = ids.Min(),
+                EventId = ev.event_id,
+                EventTitle = ev.title,
+                EventDate = ev.event_date,
+                VenueName = ev.Venue != null ? ev.Venue.name : string.Empty,
+                Seats = string.Join(", ", regs.Select(r => r.seat_number)),
+                NumberOfSeats = regs.Count,
+                TotalPaid = total
+            };
 
             return View(model);
         }
 
-        // ---------- Member 3: Booking Confirmation ----------
-        // GET: /Booking/Confirmation/5
-        public ActionResult Confirmation(int id)
-        {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
-
-            var registration = db.Registrations
-                                 .Include(r => r.Event)
-                                 .FirstOrDefault(r => r.registration_id == id);
-
-            if (registration == null)
-            {
-                return HttpNotFound();
-            }
-
-            var payment = db.Payments.FirstOrDefault(p => p.registration_id == id);
-
-            var viewModel = new ConfirmationViewModel
-            {
-                EventTitle = registration.Event.title,
-                NumberOfSeats = SplitSeats(registration.seat_number).Count,
-                TotalPaid = payment != null ? payment.amount : 0,
-                ConfirmationNumber = registration.registration_id
-            };
-
-            return View(viewModel);
-        }
-
-
-        // ---------- helpers used by Seat Selection ----------
+        // ---------- helpers ----------
 
         private Event LoadEvent(int eventId)
         {
@@ -209,6 +235,7 @@ namespace EventHub.Controllers
                      .FirstOrDefault(e => e.event_id == eventId);
         }
 
+        // paid, not in the past, and not sold out
         private bool CanBook(Event ev)
         {
             if (ev.price <= 0)
@@ -286,8 +313,6 @@ namespace EventHub.Controllers
                                 .ToList()
             };
         }
-
-        // ---------- helpers used by Checkout ----------
 
         private static List<string> SplitSeats(string seats)
         {
