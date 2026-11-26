@@ -1,4 +1,8 @@
-﻿/* ---------- 1. Base ---------- */
+﻿/* =========================================================
+   EventHub style sheet - burgundy and beige
+   ========================================================= */
+
+/* ---------- 1. Base ---------- */
 * {
     box-sizing: border-box;
 }
@@ -54,6 +58,10 @@ img {
     color: #6E6164;
 }
 
+.clear {
+    clear: both;
+}
+
 
 /* ---------- 2. Buttons ---------- */
 .btn {
@@ -74,7 +82,7 @@ img {
 }
 
 .btn-primary,
-.btn-solid { 
+.btn-solid {
     background-color: #7B1E2D;
     color: #FFFDF9;
 }
@@ -99,7 +107,8 @@ img {
     font-size: 1em;
 }
 
-.btn-block {
+.btn-block,
+.btn-wide {
     display: block;
     width: 100%;
     text-align: center;
@@ -137,32 +146,23 @@ img {
 
 /* ---------- 3. Header ---------- */
 #header {
-    position: fixed; 
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 100; 
+    z-index: 100;
     background-color: #FFFDF9;
     border-bottom: 1px solid #E6D8C3;
     padding: 14px 0;
 }
 
     #header .container {
-        position: relative; 
-        min-height: 50px; 
+        position: relative;
+        min-height: 50px;
     }
 
 main {
     padding-top: 79px;
-}
-
-
-.clear {
-    clear: both;
-}
-
-#header .container {
-    position: relative; 
 }
 
 .logo-container {
@@ -240,7 +240,7 @@ main {
 
 .user-menu {
     float: left;
-    position: relative; 
+    position: relative;
     margin-left: 16px;
     text-align: center;
     cursor: pointer;
@@ -274,7 +274,7 @@ main {
     position: absolute;
     top: 100%;
     left: 50%;
-    margin-left: -105px; 
+    margin-left: -105px;
     z-index: 10;
     width: 210px;
     padding: 8px 0;
@@ -311,7 +311,7 @@ main {
     }
 
 .menu-button {
-    display: none; 
+    display: none;
     float: right;
     margin-top: 4px;
     padding: 8px 16px;
@@ -396,18 +396,18 @@ main {
         height: 38px;
         margin-right: 10px;
         border-radius: 8px;
-        background-color: #F4ECE1; 
+        background-color: #F4ECE1;
         text-align: center;
     }
 
         .social-links a img {
             width: 18px;
             height: 18px;
-            margin-top: 10px; 
+            margin-top: 10px;
         }
 
         .social-links a:hover {
-            background-color: #C8A24C; 
+            background-color: #C8A24C;
         }
 
 .footer-bottom {
@@ -506,7 +506,7 @@ main {
     background-color: #FFFDF9;
     border: 1px solid #E6D8C3;
     border-radius: 12px;
-    overflow: hidden; 
+    overflow: hidden;
 }
 
     .card:hover {
@@ -544,11 +544,11 @@ main {
 }
 
     .event-body h3 {
-        min-height: 2.4em; 
+        min-height: 2.4em;
     }
 
     .event-body p {
-        min-height: 4.8em; 
+        min-height: 4.8em;
     }
 
     .event-body .event-meta {
@@ -678,7 +678,7 @@ main {
 }
 
 .step p {
-    min-height: 4.8em; 
+    min-height: 4.8em;
     margin: 0;
     color: #6E6164;
 }
@@ -688,8 +688,8 @@ main {
 }
 
 .cta-band {
-    position: relative; 
-    overflow: hidden; 
+    position: relative;
+    overflow: hidden;
     background-color: #7B1E2D;
     border-radius: 16px;
     padding: 56px 60px;
@@ -706,7 +706,7 @@ main {
 }
 
 .cta-text {
-    position: relative; 
+    position: relative;
     float: left;
     width: 58%;
 }
@@ -722,7 +722,7 @@ main {
 }
 
 .cta-actions {
-    position: relative; 
+    position: relative;
     float: right;
     margin-top: 22px;
 }
@@ -730,6 +730,15 @@ main {
     .cta-actions .btn {
         margin-left: 12px;
     }
+
+/* Home: link to all events */
+.browse-more {
+    clear: both;
+    text-align: center;
+    margin-top: 32px;
+}
+
+
 /* ---------- 8. About ---------- */
 .team-member {
     padding: 28px 22px;
@@ -738,19 +747,19 @@ main {
 }
 
     .team-member h3 {
-        min-height: 2.4em; 
+        min-height: 2.4em;
         font-size: 1.15em;
     }
 
     .team-member p {
-        min-height: 4.8em; 
+        min-height: 4.8em;
         margin: 0;
         font-size: 0.9em;
         color: #6E6164;
     }
 
 
-/* ---------- 9. Forms (Contact, Login, Sign Up) ---------- */
+/* ---------- 9. Forms (Contact, Login, Sign Up, Profile) ---------- */
 .form-card {
     background-color: #FFFDF9;
     border: 1px solid #E6D8C3;
@@ -812,6 +821,7 @@ main {
 }
 
 .error-msg {
+    display: block;
     margin-top: 4px;
     font-size: 0.85em;
     color: #A12C2C;
@@ -860,7 +870,7 @@ main {
 }
 
 .auth-layout {
-    position: relative; 
+    position: relative;
     max-width: 1000px;
     margin: 0 auto;
     background-color: #FFFDF9;
@@ -955,7 +965,7 @@ main {
 
 .search-buttons {
     float: left;
-    padding-top: 27px; 
+    padding-top: 27px;
 }
 
     .search-buttons .btn {
@@ -969,7 +979,7 @@ main {
 }
 
     .browse-card .venue-line {
-        min-height: 2.8em; 
+        min-height: 2.8em;
     }
 
 .empty-msg {
@@ -1091,7 +1101,7 @@ main {
 }
 
 .reg-card {
-    position: relative; 
+    position: relative;
     overflow: hidden;
     margin-bottom: 18px;
     background-color: #FFFDF9;
@@ -1133,7 +1143,7 @@ main {
 
 .reg-info {
     overflow: hidden;
-    padding: 20px 200px 20px 24px; 
+    padding: 20px 200px 20px 24px;
 }
 
 .reg-actions {
@@ -1232,7 +1242,7 @@ main {
 }
 
     .profile-stat + .profile-stat {
-        border-left: 1px solid #E6D8C3; 
+        border-left: 1px solid #E6D8C3;
     }
 
 .stat-number {
@@ -1264,8 +1274,517 @@ main {
     }
 
 
-/* ---------- 16. Small screens ---------- */
+/* ---------- 16. Booking pages: Checkout layout ---------- */
 
+/* Page container: centered, with space on both sides */
+.booking-page {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 40px 24px 60px 24px;
+}
+
+/* Two columns: summary 2/5 on the left, payment form on the right.
+   display: table makes both columns the same height,
+   and the empty middle cell is the 24px gap. */
+.checkout-layout {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin-top: 28px;
+}
+
+.checkout-main {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+/* The left cell is the summary card itself (it sets the height).
+   The payment card sits inside the right cell and is only as tall as the form. */
+.checkout-side,
+.checkout-payment-card {
+    background-color: #FFFDF9;
+    border: 1px solid #E6D8C3;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(42, 32, 35, 0.10);
+}
+
+.checkout-side {
+    display: table-cell;
+    vertical-align: top;
+    width: 40%;
+}
+
+.checkout-gap {
+    display: table-cell;
+    width: 24px;
+}
+
+/* Small burgundy label above the title */
+.booking-page .event-tag {
+    color: #7B1E2D;
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin: 0 0 8px 0;
+}
+
+.booking-page .details-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.2em;
+    color: #2A2023;
+    margin: 0;
+}
+
+/* The summary sits inside the left card, so it needs no box of its own */
+.checkout-summary {
+    margin: 0;
+}
+
+/* In the narrow left column the photo sits on top of the details */
+.checkout-photo {
+    height: 200px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    background-color: #E6D8C3;
+    background-size: cover;
+    background-position: center;
+}
+
+.checkout-details p {
+    margin: 0;
+}
+
+/* Small category label above the event name */
+.checkout-kicker {
+    color: #C8A24C;
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px !important;
+}
+
+.checkout-event {
+    font-family: "Playfair Display", Georgia, serif;
+    color: #2A2023;
+    font-size: 1.6em;
+    line-height: 1.2;
+    margin: 0 0 6px 0;
+}
+
+.checkout-meta {
+    color: #6E6164;
+    font-size: 0.95em;
+}
+
+/* Each seat as a small pill */
+.seat-chips {
+    margin: 14px 0 4px 0;
+}
+
+.seat-chip {
+    display: inline-block;
+    padding: 4px 12px;
+    margin: 0 6px 6px 0;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #7B1E2D;
+    background-color: #F4ECE1;
+    border: 1px solid #E6D8C3;
+    border-radius: 20px;
+}
+
+/* Price lines: label on the left, amount on the right */
+.checkout-lines {
+    margin-top: 10px;
+    border-top: 1px solid #E6D8C3;
+    padding-top: 10px;
+}
+
+.checkout-line {
+    overflow: hidden;
+    padding: 5px 0;
+    color: #6E6164;
+}
+
+.checkout-amount {
+    float: right;
+    color: #2A2023;
+    font-weight: 500;
+}
+
+.checkout-line-total {
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px dashed #E6D8C3;
+    color: #2A2023;
+    font-weight: 600;
+    font-size: 1.15em;
+}
+
+    .checkout-line-total .checkout-amount {
+        color: #7B1E2D;
+        font-weight: 700;
+        font-size: 1.15em;
+    }
+
+.checkout-heading {
+    font-family: "Playfair Display", Georgia, serif;
+    color: #2A2023;
+    font-size: 1.4em;
+    margin: 0 0 18px 0;
+}
+
+
+/* ---------- 17. Booking pages: Checkout form ---------- */
+.checkout-row {
+    margin-bottom: 20px;
+}
+
+.checkout-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #2A2023;
+}
+
+.checkout-input {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1em;
+    border: 1px solid #E6D8C3;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(42, 32, 35, 0.08);
+}
+
+    .checkout-input:focus {
+        outline: none;
+        border-color: #7B1E2D;
+    }
+
+    .checkout-input.input-validation-error {
+        border-color: #7B1E2D;
+    }
+
+.checkout-form .field-validation-error,
+.checkout-summary .field-validation-error {
+    display: block;
+    margin-top: 6px;
+    color: #7B1E2D;
+    font-size: 0.9em;
+}
+
+/* Expiry and CVV side by side */
+.checkout-half {
+    float: left;
+    width: 48%;
+}
+
+    .checkout-half + .checkout-half {
+        margin-left: 4%;
+    }
+
+
+/* ---------- 18. Booking pages: buttons ---------- */
+
+/* Burgundy button, used on Select Seats and Checkout */
+.booking-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background-color: #7B1E2D;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(123, 30, 45, 0.25);
+}
+
+    .booking-btn:hover {
+        background-color: #5C1521;
+    }
+
+/* Outline button for "Back to seat selection" */
+.booking-btn-outline {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 14px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #7B1E2D;
+    background-color: transparent;
+    border: 2px solid #7B1E2D;
+    border-radius: 8px;
+}
+
+    .booking-btn-outline:hover {
+        background-color: #F4ECE1;
+        color: #5C1521;
+    }
+
+/* Checkout: buttons right under the card fields */
+.checkout-actions {
+    margin-top: 26px;
+}
+
+    .checkout-actions .booking-btn {
+        margin-top: 0;
+    }
+
+/* "View my registrations" button on Booking Confirmed */
+.btn-wide {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    text-align: center;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(123, 30, 45, 0.25);
+}
+
+
+/* ---------- 19. Narrow card (Select Seats, Booking Confirmed) ---------- */
+.auth-wrapper {
+    width: 90%;
+    max-width: 760px;
+    margin: 40px auto 60px auto;
+    padding: 40px 44px;
+    background-color: #FFFDF9;
+    border: 1px solid #E6D8C3;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(42, 32, 35, 0.10);
+}
+
+    /* Select Seats needs a wider card so a whole row of seats fits on one line */
+    .auth-wrapper.seat-page {
+        max-width: 1140px;
+    }
+
+    /* Same label + title as the Checkout page */
+    .auth-wrapper .event-tag {
+        color: #7B1E2D;
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: 3px;
+        margin: 0 0 8px 0;
+    }
+
+    .auth-wrapper .details-title {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 2.2em;
+        color: #2A2023;
+        margin: 0 0 8px 0;
+    }
+
+    .auth-wrapper .details-muted {
+        margin: 0 0 22px 0;
+        color: #6E6164;
+    }
+
+    .auth-wrapper .details-description {
+        margin: 0 0 24px 0;
+        color: #6E6164;
+    }
+
+    .auth-wrapper .error-msg {
+        margin: 0 0 20px 0;
+        padding: 12px 14px;
+        background-color: #F4ECE1;
+        border-left: 4px solid #7B1E2D;
+        border-radius: 6px;
+        font-weight: 600;
+        color: #7B1E2D;
+    }
+
+
+/* ---------- 20. Select Seats ---------- */
+.seat-legend {
+    margin: 0 0 6px 0;
+    text-align: center;
+    font-size: 0.85em;
+    color: #6E6164;
+}
+
+    .seat-legend span {
+        margin: 0 14px;
+    }
+
+.seat-key {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 7px;
+    vertical-align: middle;
+    border-radius: 3px;
+    border: 1px solid #E6D8C3;
+}
+
+.seat-key-free {
+    background-color: #FFFFFF;
+}
+
+.seat-key-chosen {
+    background-color: #7B1E2D;
+    border-color: #7B1E2D;
+}
+
+.seat-key-taken {
+    background-color: #E6D8C3;
+    border-color: #E6D8C3;
+}
+
+/* Stage bar */
+.seat-screen {
+    width: 70%;
+    margin: 22px auto 26px auto;
+    padding: 12px 0;
+    text-align: center;
+    background-color: #F4ECE1;
+    border: 1px solid #E6D8C3;
+    border-bottom: 4px solid #C8A24C;
+    border-radius: 6px 6px 40px 40px;
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 8px;
+    color: #6E6164;
+}
+
+/* The seat map scrolls sideways on small screens instead of wrapping rows */
+.seat-map {
+    margin: 0 0 24px 0;
+    text-align: center;
+    overflow-x: auto;
+}
+
+.seat-row {
+    margin-bottom: 8px;
+    white-space: nowrap;
+}
+
+/* Row letter at the start of each row */
+.seat-row-label {
+    display: inline-block;
+    width: 24px;
+    margin-right: 6px;
+    font-size: 0.75em;
+    font-weight: 600;
+    color: #B8ADA4;
+    text-align: right;
+    vertical-align: middle;
+}
+
+.seat {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    margin: 0 3px;
+    vertical-align: middle;
+}
+
+    .seat input[type="checkbox"] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+/* Gap in the middle of each row, like an aisle */
+.seat-aisle {
+    display: inline-block;
+    width: 24px;
+}
+
+.seat-box,
+.seat-taken {
+    display: block;
+    padding: 10px 0;
+    border-radius: 6px 6px 3px 3px;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-align: center;
+}
+
+.seat-box {
+    background-color: #FFFFFF;
+    border: 1px solid #E6D8C3;
+    color: #2A2023;
+    box-shadow: 0 2px 6px rgba(42, 32, 35, 0.08);
+    cursor: pointer;
+}
+
+    .seat-box:hover {
+        background-color: #FFFDF9;
+        border-color: #C8A24C;
+    }
+
+.seat input[type="checkbox"]:checked + .seat-box {
+    background-color: #7B1E2D;
+    border-color: #7B1E2D;
+    color: #FFFFFF;
+}
+
+.seat input[type="checkbox"]:focus + .seat-box {
+    border-color: #C8A24C;
+}
+
+.seat-taken {
+    background-color: #F4ECE1;
+    border: 1px solid #E6D8C3;
+    color: #B8ADA4;
+    cursor: not-allowed;
+}
+
+/* Live count and total */
+.seat-summary {
+    margin: 0 0 20px 0;
+    padding: 14px 16px;
+    background-color: #F4ECE1;
+    border-left: 4px solid #C8A24C;
+    border-radius: 6px;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: #2A2023;
+    text-align: left;
+}
+
+
+/* ---------- 21. Booking Confirmed ---------- */
+.auth-wrapper .details-table {
+    margin-bottom: 28px;
+}
+
+    .auth-wrapper .details-table th {
+        text-transform: uppercase;
+    }
+
+    .auth-wrapper .details-table td {
+        font-weight: 500;
+    }
+
+/* .status-registered is a green block on My Registrations; here it is green text */
+.details-table td.status-registered {
+    background-color: transparent;
+    font-weight: 600;
+    color: #2F6B3A;
+}
+
+.auth-wrapper .details-back {
+    margin-top: 18px;
+}
+
+
+/* ---------- 22. Small screens ---------- */
 @media only screen and (max-width: 900px) {
     h1 {
         font-size: 2.2em;
@@ -1280,7 +1799,7 @@ main {
     }
 
     #siteNav {
-        display: none; 
+        display: none;
         clear: both;
         padding-top: 12px;
         text-align: left;
@@ -1377,8 +1896,6 @@ main {
 
     .contact-media {
         height: 525px;
-        overflow: hidden;
-        border-radius: 16px;
     }
 
     .details-photo {
@@ -1413,25 +1930,48 @@ main {
         clear: both;
         padding: 0 24px 20px 24px;
     }
-}
 
-.cta-band {
-    padding: 36px 28px;
-}
-
-.cta-text,
-.cta-actions {
-    float: none;
-    width: 100%;
-}
-
-.cta-actions {
-    margin-top: 24px;
-}
-
-    .cta-actions .btn {
-        margin: 0 12px 10px 0;
+    .cta-band {
+        padding: 36px 28px;
     }
+
+    .cta-text,
+    .cta-actions {
+        float: none;
+        width: 100%;
+    }
+
+    .cta-actions {
+        margin-top: 24px;
+    }
+
+        .cta-actions .btn {
+            margin: 0 12px 10px 0;
+        }
+
+    /* Checkout: summary on top, form underneath */
+    .checkout-layout,
+    .checkout-side,
+    .checkout-main {
+        display: block;
+        width: auto;
+    }
+
+    .checkout-gap {
+        display: block;
+        width: auto;
+        height: 24px;
+    }
+
+    .auth-wrapper {
+        padding: 30px 22px;
+    }
+
+        .booking-page .details-title,
+        .auth-wrapper .details-title {
+            font-size: 1.8em;
+        }
+}
 
 @media only screen and (max-width: 600px) {
     .col-4,
@@ -1451,28 +1991,24 @@ main {
         width: 100%;
         padding: 0;
     }
+
+    /* Expiry and CVV stacked */
+    .checkout-half {
+        float: none;
+        width: 100%;
+    }
+
+        .checkout-half + .checkout-half {
+            margin-left: 0;
+            margin-top: 20px;
+        }
+
+    .seat {
+        width: 36px;
+        margin: 0 2px;
+    }
+
+    .seat-screen {
+        width: 90%;
+    }
 }
-
-/* ---------- Seat Selection ---------- */
-.seat-screen { width: 70%; margin: 32px auto 12px auto; padding: 10px 0px; text-align: center; font-size: 12px; letter-spacing: 6px; color: #6b665f; background-color: #faf9f7; border: 1px solid #eee6d6; }
-
-.seat-legend { text-align: center; font-size: 13px; color: #6b665f; margin-top: 24px; }
-.seat-legend span { margin: 0px 14px; }
-.seat-key { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: middle; border: 1px solid #c5a059; }
-.seat-key-free { background-color: #ffffff; }
-.seat-key-chosen { background-color: #c5a059; }
-.seat-key-taken { background-color: #e6e6e6; border-color: #d6d0c4; }
-
-.seat-map { margin: 20px 0px 24px 0px; text-align: center; }
-.seat-row { margin-bottom: 8px; white-space: nowrap; }
-.seat { display: inline-block; width: 44px; margin: 0px 3px; vertical-align: top; }
-.seat input[type="checkbox"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.seat-box { display: block; padding: 9px 0px; font-family: Tahoma, Verdana; font-size: 12px; color: #2c2825; background-color: #ffffff; border: 1px solid #c5a059; cursor: pointer; }
-.seat-box:hover { background-color: #faf4e9; }
-.seat input[type="checkbox"]:checked + .seat-box { background-color: #c5a059; color: #ffffff; }
-.seat-taken { padding: 9px 0px; font-family: Tahoma, Verdana; font-size: 12px; color: #a9a39a; background-color: #e6e6e6; border: 1px solid #d6d0c4; cursor: not-allowed; }
-
-.seat-summary { text-align: center; font-size: 14px; color: #6b665f; margin-bottom: 20px; }
-
-/* ---------- Home: link to all events ---------- */
-.browse-more { clear: both; text-align: center; margin-top: 32px; }
