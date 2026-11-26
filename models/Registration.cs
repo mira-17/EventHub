@@ -22,10 +22,10 @@ namespace EventHub.Models
         [StringLength(50)]
         public string status { get; set; }
 
-        // Foreign keys
-        public int user_id { get; set; }
-        [ForeignKey("user_id")]
-        public User User { get; set; }
+        // Identity user id (AspNetUsers.Id) of the attendee
+        [Required]
+        [StringLength(128)]
+        public string user_id { get; set; }
 
         public int event_id { get; set; }
         [ForeignKey("event_id")]

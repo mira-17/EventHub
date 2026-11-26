@@ -8,6 +8,8 @@ namespace EventHub.Models
     {
         [Required(ErrorMessage = "{0} is required")]
         [StringLength(100, MinimumLength = 3, ErrorMessage = "{0} must be between {2} and {1} characters")]
+        [RegularExpression(@"^[A-Z][a-z]+( [A-Z][a-z]+)*$",
+            ErrorMessage = "Each word must start with a capital letter followed by small letters, e.g. John Doe")]
         [Display(Name = "Full Name")]
         public string FullName { get; set; }
 
@@ -23,7 +25,7 @@ namespace EventHub.Models
         public string Phone { get; set; }
     }
 
-    public class ChangePasswordViewModel : IValidatableObject
+    public class ProfilePasswordViewModel : IValidatableObject
     {
         [Required(ErrorMessage = "{0} is required")]
         [DataType(DataType.Password)]
@@ -53,7 +55,7 @@ namespace EventHub.Models
     public class ProfilePageViewModel
     {
         public ProfileViewModel Info { get; set; }
-        public ChangePasswordViewModel Password { get; set; }
+        public ProfilePasswordViewModel Password { get; set; }
 
         public string DisplayName { get; set; }
         public string RoleName { get; set; }

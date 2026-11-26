@@ -4,9 +4,13 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 using EventHub.Models;
+using Microsoft.AspNet.Identity;
 
 namespace EventHub.Controllers
 {
+    // Week 11: [Authorize] on the whole controller (the slide's CheckoutController example).
+    // A logged-out user is sent to Login and comes back to the same page afterwards.
+    [Authorize]
     public class BookingController : Controller
     {
         private EventHubDB db = new EventHubDB();
@@ -18,9 +22,6 @@ namespace EventHub.Controllers
         // GET: /Booking/SelectSeats/5
         public ActionResult SelectSeats(int? id, string seats)
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
-
             if (id == null)
                 return RedirectToAction("Index", "Events");
 
@@ -39,9 +40,6 @@ namespace EventHub.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult SelectSeats(int id, string[] seats)
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
-
             Event ev = LoadEvent(id);
             if (ev == null)
                 return HttpNotFound();
@@ -84,12 +82,12 @@ namespace EventHub.Controllers
 
         // ---------- Checkout ----------
         // GET: /Booking/Checkout/5?seats=A3,A4
-        public ActionResult Checkout(int id, string seats)
+        public ActionResult Checkout(int? id, string seats)
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account", new { returnUrl = Request.RawUrl });
+            if (id == null)
+                return RedirectToAction("Index", "Events");
 
-            Event ev = LoadEvent(id);
+            Event ev = LoadEvent(id.Value);
             if (ev == null)
                 return HttpNotFound();
 
@@ -122,10 +120,7 @@ namespace EventHub.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Checkout(PaymentViewModel model)
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
-
-            int userId = (int)Session["UserId"];
+            string userId = User.Identity.GetUserId();
 
             Event ev = LoadEvent(model.EventId);
             if (ev == null)
@@ -183,17 +178,18 @@ namespace EventHub.Controllers
 
         // ---------- Booking Confirmation ----------
         // GET: /Booking/Confirmation/5?seats=A3,A4
-        public ActionResult Confirmation(int id, string seats)
+        public ActionResult Confirmation(int? id, string seats)
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
+            if (id == null)
+                return RedirectToAction("MyRegistrations", "Registrations");
 
-            int userId = (int)Session["UserId"];
+            int eventId = id.Value;
+            string userId = User.Identity.GetUserId();
             List<string> chosen = SplitSeats(seats);
 
             var regs = db.Registrations
                          .Include(r => r.Event.Venue)
-                         .Where(r => r.event_id == id
+                         .Where(r => r.event_id == eventId
                                   && r.user_id == userId
                                   && r.status == "Registered"
                                   && chosen.Contains(r.seat_number))

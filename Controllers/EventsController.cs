@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using EventHub.Models;
+using Microsoft.AspNet.Identity;
 
 namespace EventHub.Controllers
 {
@@ -53,15 +54,23 @@ namespace EventHub.Controllers
             return View(ev);
         }
 
-        // POST: /Events/Register -> free events only
+        // GET: /Events/Register?eventId=5
+        [Authorize]
+        public ActionResult Register(int? eventId)
+        {
+            if (eventId == null)
+                return RedirectToAction("Index");
+
+            return RedirectToAction("Details", new { id = eventId });
+        }
+
+        // POST: /Events/Register
         [HttpPost]
+        [Authorize]
         [ValidateAntiForgeryToken]
         public ActionResult Register(int eventId)
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
-
-            int userId = (int)Session["UserId"];
+            string userId = User.Identity.GetUserId();
             Event ev = LoadEvent(eventId);
             if (ev == null)
                 return HttpNotFound();
@@ -83,7 +92,7 @@ namespace EventHub.Controllers
                 });
                 db.SaveChanges();
 
-                ev = LoadEvent(eventId);          
+                ev = LoadEvent(eventId);
                 ViewBag.Message = "You are registered!";
             }
 
@@ -102,8 +111,8 @@ namespace EventHub.Controllers
             ViewBag.SeatsLeft = ev.capacity
                 - db.Registrations.Count(r => r.event_id == eventId && r.status != "Cancelled");
 
-            int userId = Session["UserId"] != null ? (int)Session["UserId"] : 0;
-            ViewBag.AlreadyRegistered = db.Registrations.Any(r =>
+            string userId = User.Identity.GetUserId();
+            ViewBag.AlreadyRegistered = userId != null && db.Registrations.Any(r =>
                 r.event_id == eventId && r.user_id == userId && r.status != "Cancelled");
 
             return ev;

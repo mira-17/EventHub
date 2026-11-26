@@ -3,9 +3,12 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 using EventHub.Models;
+using Microsoft.AspNet.Identity;
 
 namespace EventHub.Controllers
 {
+    // Week 11: [Authorize] on the whole controller, only logged-in users can see or cancel registrations
+    [Authorize]
     public class RegistrationsController : Controller
     {
         private EventHubDB db = new EventHubDB();
@@ -19,10 +22,7 @@ namespace EventHub.Controllers
         // GET: Registrations/MyRegistrations
         public ActionResult MyRegistrations()
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
-
-            int userId = (int)Session["UserId"];
+            string userId = User.Identity.GetUserId();
 
             var registrations = db.Registrations
                                   .Include(r => r.Event)
@@ -38,10 +38,7 @@ namespace EventHub.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Cancel(int id)
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
-
-            int userId = (int)Session["UserId"];
+            string userId = User.Identity.GetUserId();
 
             // only the owner can cancel their own registration
             var reg = db.Registrations.FirstOrDefault(r => r.registration_id == id && r.user_id == userId);
@@ -54,6 +51,14 @@ namespace EventHub.Controllers
             }
 
             return RedirectToAction("MyRegistrations");
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                db.Dispose();
+
+            base.Dispose(disposing);
         }
     }
 }

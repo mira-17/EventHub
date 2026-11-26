@@ -124,7 +124,7 @@
     </div>
 </div>
 
-@if (Session["UserId"] == null)
+@if (!Request.IsAuthenticated)
 {
     <div class="section section-flush-top">
         <div class="container">
@@ -137,7 +137,7 @@
                 </div>
 
                 <div class="cta-actions">
-                    @Html.ActionLink("Sign Up Free", "SignUp", "Account", null, new { @class = "btn btn-accent btn-lg" })
+                    @Html.ActionLink("Sign Up Free", "Register", "Account", null, new { @class = "btn btn-accent btn-lg" })
                     @Html.ActionLink("Contact Us", "Contact", "Home", null, new { @class = "btn btn-light btn-lg" })
                 </div>
             </div>

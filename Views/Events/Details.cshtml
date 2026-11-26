@@ -94,7 +94,7 @@
                     }
                     else if (isFree)
                     {
-                        using (Html.BeginForm("Register", "Events", FormMethod.Post))
+                        using (Html.BeginForm("Register", "Events", new { eventId = Model.event_id }, FormMethod.Post))
                         {
                             @Html.AntiForgeryToken()
                             @Html.Hidden("eventId", Model.event_id)

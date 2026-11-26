@@ -1,110 +1,140 @@
 ﻿using System;
-using System.Data.Entity;
 using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using EventHub.Models;
-using EventHub.Helpers;
+using Microsoft.AspNet.Identity;
+using Microsoft.AspNet.Identity.Owin;
 
 namespace EventHub.Controllers
 {
+    [Authorize]
     public class ProfileController : Controller
     {
         private EventHubDB db = new EventHubDB();
 
-        // GET: /Profile  → show the page
+        private ApplicationUserManager UserManager
+        {
+            get { return HttpContext.GetOwinContext().GetUserManager<ApplicationUserManager>(); }
+        }
+
+        private ApplicationSignInManager SignInManager
+        {
+            get { return HttpContext.GetOwinContext().Get<ApplicationSignInManager>(); }
+        }
+
+        // GET: /Profile  
         public ActionResult Index()
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
-
             var user = CurrentUser();
             if (user == null) return HttpNotFound();
 
-            var info = new ProfileViewModel
-            {
-                FullName = user.full_name,
-                Email = user.email,
-                Phone = user.phone
-            };
-
-            return View(BuildPage(user, info, new ChangePasswordViewModel()));
+            return View(BuildPage(user, InfoFrom(user), new ProfilePasswordViewModel()));
         }
 
-        // POST: /Profile/UpdateInfo  → top form
+        // POST: /Profile/UpdateInfo  
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult UpdateInfo([Bind(Prefix = "Info")] ProfileViewModel model)
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
-
             var user = CurrentUser();
 
-            // another account already uses this email?
-            if (db.Users.Any(u => u.email == model.Email && u.user_id != user.user_id))
+            var other = UserManager.FindByEmail(model.Email);
+            if (other != null && other.Id != user.Id)
                 ModelState.AddModelError("Info.Email", "This email is already used by another account");
 
             if (!ModelState.IsValid)
-                return View("Index", BuildPage(user, model, new ChangePasswordViewModel()));
+                return View("Index", BuildPage(user, model, new ProfilePasswordViewModel()));
 
-            user.full_name = model.FullName;
-            user.email = model.Email;
-            user.phone = model.Phone;
-            db.SaveChanges();
+            user.FullName = model.FullName;
+            user.Email = model.Email;
+            user.UserName = model.Email;          // we log in by email, so UserName stays the same as Email
+            user.PhoneNumber = model.Phone;
 
-            Session["UserName"] = user.full_name;      // header greeting updates
+            var result = UserManager.Update(user);
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                    ModelState.AddModelError("", error);
+                return View("Index", BuildPage(user, model, new ProfilePasswordViewModel()));
+            }
+
+            SignInManager.SignIn(user, isPersistent: false, rememberBrowser: false);
+
             TempData["SuccessMessage"] = "Profile updated successfully!";
             return RedirectToAction("Index");
         }
 
-        // POST: /Profile/ChangePassword  → bottom form
+        // POST: /Profile/ChangePassword  
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult ChangePassword([Bind(Prefix = "Password")] ChangePasswordViewModel model)
+        public ActionResult ChangePassword([Bind(Prefix = "Password")] ProfilePasswordViewModel model)
         {
-            if (Session["UserId"] == null)
-                return RedirectToAction("Login", "Account");
-
             var user = CurrentUser();
 
-            if (ModelState.IsValid && PasswordHelper.Hash(model.CurrentPassword) != user.password_hash)
-                ModelState.AddModelError("Password.CurrentPassword", "Current password is wrong");
-
             if (!ModelState.IsValid)
+                return View("Index", BuildPage(user, InfoFrom(user), model));
+
+            var result = UserManager.ChangePassword(user.Id, model.CurrentPassword, model.NewPassword);
+            if (!result.Succeeded)
             {
-                var info = new ProfileViewModel { FullName = user.full_name, Email = user.email, Phone = user.phone };
-                return View("Index", BuildPage(user, info, model));
+                ModelState.AddModelError("Password.CurrentPassword", "Current password is wrong");
+                return View("Index", BuildPage(user, InfoFrom(user), model));
             }
 
-            user.password_hash = PasswordHelper.Hash(model.NewPassword);
-            db.SaveChanges();
+            SignInManager.SignIn(user, isPersistent: false, rememberBrowser: false);
 
             TempData["SuccessMessage"] = "Password changed successfully!";
             return RedirectToAction("Index");
         }
 
-        // ---------- helpers ----------
-
-        private User CurrentUser()
+        // GET: /Profile/IsEmailAvailable 
+        public JsonResult IsEmailAvailable([Bind(Prefix = "Info.Email")] string email)
         {
-            int userId = (int)Session["UserId"];
-            return db.Users.Include(u => u.Role).FirstOrDefault(u => u.user_id == userId);
+            var other = UserManager.FindByEmail(email);
+            bool available = other == null || other.Id == User.Identity.GetUserId();
+            return Json(available, JsonRequestBehavior.AllowGet);
         }
 
-        // puts everything the page needs into one object
-        private ProfilePageViewModel BuildPage(User user, ProfileViewModel info, ChangePasswordViewModel password)
+        // ---------- helpers ----------
+
+        private ApplicationUser CurrentUser()
         {
-            var active = db.Registrations.Where(r => r.user_id == user.user_id && r.status != "Cancelled");
+            return UserManager.FindById(User.Identity.GetUserId());
+        }
+
+        private ProfileViewModel InfoFrom(ApplicationUser user)
+        {
+            return new ProfileViewModel
+            {
+                FullName = user.FullName,
+                Email = user.Email,
+                Phone = user.PhoneNumber
+            };
+        }
+
+        private ProfilePageViewModel BuildPage(ApplicationUser user, ProfileViewModel info, ProfilePasswordViewModel password)
+        {
+            string userId = user.Id;
+            var active = db.Registrations.Where(r => r.user_id == userId && r.status != "Cancelled");
 
             return new ProfilePageViewModel
             {
                 Info = info,
                 Password = password,
-                DisplayName = user.full_name,
-                RoleName = user.Role.role_name,
+                DisplayName = string.IsNullOrEmpty(user.FullName) ? user.Email : user.FullName,
+                RoleName = UserManager.IsInRole(userId, MyConstants.RoleAdmin) ? MyConstants.RoleAdmin : MyConstants.RoleAttendee,
                 TotalRegistrations = active.Count(),
                 UpcomingRegistrations = active.Count(r => r.Event.event_date > DateTime.Now)
             };
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                db.Dispose();
+
+            base.Dispose(disposing);
         }
     }
 }

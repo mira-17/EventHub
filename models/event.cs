@@ -31,8 +31,8 @@ namespace EventHub.Models
         [ForeignKey("venue_id")]
         public Venue Venue { get; set; }
 
-        public int user_id { get; set; }        // admin who created the event
-        [ForeignKey("user_id")]
-        public User User { get; set; }
+        // Identity user id (AspNetUsers.Id) of the admin who created the event
+        [StringLength(128)]
+        public string user_id { get; set; }
     }
 }

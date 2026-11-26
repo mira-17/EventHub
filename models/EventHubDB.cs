@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Data.Entity;
+﻿using System.Data.Entity;
 
 namespace EventHub.Models
 {
@@ -11,8 +10,7 @@ namespace EventHub.Models
             Database.SetInitializer<EventHubDB>(null);
         }
 
-        public DbSet<Role> Roles { get; set; }
-        public DbSet<User> Users { get; set; }
+        // Users and roles now come from ASP.NET Identity (AspNetUsers, AspNetRoles)
         public DbSet<Category> Categories { get; set; }
         public DbSet<Venue> Venues { get; set; }
         public DbSet<Event> Events { get; set; }

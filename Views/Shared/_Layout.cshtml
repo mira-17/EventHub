@@ -1,7 +1,15 @@
 ﻿@{
-        string controller = ViewContext.RouteData.Values["controller"].ToString();
-        string action = ViewContext.RouteData.Values["action"].ToString();
-        var page = controller == "Home" ? action : controller;
+    string controller = ViewContext.RouteData.Values["controller"].ToString();
+    string action = ViewContext.RouteData.Values["action"].ToString();
+    var page = controller == "Home" ? action : controller;
+
+    // Name shown in the menu: the FullName from the login cookie, or the email if there is no name yet
+    string displayName = User.Identity.Name;
+    var claimsIdentity = User.Identity as System.Security.Claims.ClaimsIdentity;
+    if (claimsIdentity != null && claimsIdentity.FindFirst("FullName") != null && claimsIdentity.FindFirst("FullName").Value != "")
+    {
+        displayName = claimsIdentity.FindFirst("FullName").Value;
+    }
 }
 <!DOCTYPE html>
 <html>
@@ -13,7 +21,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
     <link href="@Url.Content("~/Content/style.css?v=30")" type="text/css" rel="stylesheet" />
-    <link href="@Url.Content("~/Content/booking-styles.css")" rel="stylesheet" />
 </head>
 <body>
     <header id="header">
@@ -26,91 +33,91 @@
 
             <nav id="siteNav">
                 @if (page == "Index")
-                                {
-                @Html.ActionLink("Home", "Index", "Home", null, new { id = "navHome", @class = "active" })
-                                }
-                                else
-                                {
-                @Html.ActionLink("Home", "Index", "Home", null, new { id = "navHome", onmouseover = "navOn('navHome')", onmouseout = "navOff('navHome')" })
-                                }
+                {
+                    @Html.ActionLink("Home", "Index", "Home", null, new { id = "navHome", @class = "active" })
+                }
+                else
+                {
+                    @Html.ActionLink("Home", "Index", "Home", null, new { id = "navHome", onmouseover = "navOn('navHome')", onmouseout = "navOff('navHome')" })
+                }
 
                 @if (page == "Events" || page == "Booking")
-                                {
-                @Html.ActionLink("Events", "Index", "Events", null, new { id = "navEvents", @class = "active" })
-                                }
-                                else
-                                {
-                @Html.ActionLink("Events", "Index", "Events", null, new { id = "navEvents", onmouseover = "navOn('navEvents')", onmouseout = "navOff('navEvents')" })
-                                }
+                {
+                    @Html.ActionLink("Events", "Index", "Events", null, new { id = "navEvents", @class = "active" })
+                }
+                else
+                {
+                    @Html.ActionLink("Events", "Index", "Events", null, new { id = "navEvents", onmouseover = "navOn('navEvents')", onmouseout = "navOff('navEvents')" })
+                }
 
                 @if (page == "About")
-                                {
-                @Html.ActionLink("About Us", "About", "Home", null, new { id = "navAbout", @class = "active" })
-                                }
-                                else
-                                {
-                @Html.ActionLink("About Us", "About", "Home", null, new { id = "navAbout", onmouseover = "navOn('navAbout')", onmouseout = "navOff('navAbout')" })
-                                }
+                {
+                    @Html.ActionLink("About Us", "About", "Home", null, new { id = "navAbout", @class = "active" })
+                }
+                else
+                {
+                    @Html.ActionLink("About Us", "About", "Home", null, new { id = "navAbout", onmouseover = "navOn('navAbout')", onmouseout = "navOff('navAbout')" })
+                }
 
                 @if (page == "Contact")
+                {
+                    @Html.ActionLink("Contact", "Contact", "Home", null, new { id = "navContact", @class = "active" })
+                }
+                else
+                {
+                    @Html.ActionLink("Contact", "Contact", "Home", null, new { id = "navContact", onmouseover = "navOn('navContact')", onmouseout = "navOff('navContact')" })
+                }
+
+                <div class="nav-account">
+                    @if (!Request.IsAuthenticated)
+                    {
+                        if (page == "Account" && action == "Login")
+                        {
+                            @Html.ActionLink("Login", "Login", "Account", null, new { id = "navLogin", @class = "active" })
+                        }
+                        else
+                        {
+                            @Html.ActionLink("Login", "Login", "Account", null, new { id = "navLogin", onmouseover = "navOn('navLogin')", onmouseout = "navOff('navLogin')" })
+                        }
+
+                        if (page == "Account" && action == "Register")
+                        {
+                            @Html.ActionLink("Sign Up", "Register", "Account", null, new { id = "navSignUp", @class = "nav-signup active" })
+                        }
+                        else
+                        {
+                            @Html.ActionLink("Sign Up", "Register", "Account", null, new { id = "navSignUp", @class = "nav-signup" })
+                        }
+                    }
+                    else
+                    {
+                        <div class="user-menu">
+                            <div class="user-icon">@displayName.Substring(0, 1).ToUpper()</div>
+                            <span class="user-greeting"> @displayName</span>
+
+                            <div class="user-dropdown">
+                                @if (page == "Registrations")
                                 {
-                @Html.ActionLink("Contact", "Contact", "Home", null, new { id = "navContact", @class = "active" })
+                                    @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", @class = "active" })
                                 }
                                 else
                                 {
-                @Html.ActionLink("Contact", "Contact", "Home", null, new { id = "navContact", onmouseover = "navOn('navContact')", onmouseout = "navOff('navContact')" })
+                                    @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", onmouseover = "navOn('navRegs')", onmouseout = "navOff('navRegs')" })
                                 }
 
-                <div class="nav-account">
-                    @if (Session["UserId"] == null)
-                                    {
-                                        if (page == "Account" && action == "Login")
-                                        {
-                    @Html.ActionLink("Login", "Login", "Account", null, new { id = "navLogin", @class = "active" })
-                                        }
-                                        else
-                                        {
-                    @Html.ActionLink("Login", "Login", "Account", null, new { id = "navLogin", onmouseover = "navOn('navLogin')", onmouseout = "navOff('navLogin')" })
-                                        }
+                                @if (page == "Profile")
+                                {
+                                    @Html.ActionLink("Profile", "Index", "Profile", null, new { id = "navProfile", @class = "active" })
+                                }
+                                else
+                                {
+                                    @Html.ActionLink("Profile", "Index", "Profile", null, new { id = "navProfile", onmouseover = "navOn('navProfile')", onmouseout = "navOff('navProfile')" })
+                                }
 
-                                        if (page == "Account" && action == "SignUp")
-                                        {
-                    @Html.ActionLink("Sign Up", "SignUp", "Account", null, new { id = "navSignUp", @class = "nav-signup active" })
-                                        }
-                                        else
-                                        {
-                    @Html.ActionLink("Sign Up", "SignUp", "Account", null, new { id = "navSignUp", @class = "nav-signup" })
-                                        }
-                                    }
-                                    else
-                                    {
-                    <div class="user-menu">
-                        <div class="user-icon">@Session["UserName"].ToString().Substring(0, 1).ToUpper()</div>
-                        <span class="user-greeting"> @Session["UserName"]</span>
-
-                        <div class="user-dropdown">
-                            @if (page == "Registrations")
-                                                        {
-                            @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", @class = "active" })
-                                                        }
-                                                        else
-                                                        {
-                            @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", onmouseover = "navOn('navRegs')", onmouseout = "navOff('navRegs')" })
-                                                        }
-
-                            @if (page == "Profile")
-                                                        {
-                            @Html.ActionLink("Profile", "Index", "Profile", null, new { id = "navProfile", @class = "active" })
-                                                        }
-                                                        else
-                                                        {
-                            @Html.ActionLink("Profile", "Index", "Profile", null, new { id = "navProfile", onmouseover = "navOn('navProfile')", onmouseout = "navOff('navProfile')" })
-                                                        }
-
-                            @Html.ActionLink("Logout", "Logout", "Account", null, new { id = "navLogout", @class = "logout-link" })
+                                @Html.ActionLink("Logout", "LogOff", "Account", null, new { id = "navLogout", @class = "logout-link" })
+                            </div>
                         </div>
-                    </div>
-                                    }
+                    }
                 </div>
             </nav>
             <div class="clear"></div>
@@ -147,17 +154,17 @@
                 <div class="footer-col">
                     <h4 class="footer-title">ACCOUNT</h4>
                     <ul class="footer-links">
-                        @if (Session["UserId"] == null)
-                                                {
-                        <li>@Html.ActionLink("Login", "Login", "Account")</li>
-                        <li>@Html.ActionLink("Sign Up", "SignUp", "Account")</li>
-                                                }
-                                                else
-                                                {
-                        <li>@Html.ActionLink("Registrations", "MyRegistrations", "Registrations")</li>
-                        <li>@Html.ActionLink("Profile", "Index", "Profile")</li>
-                        <li>@Html.ActionLink("Logout", "Logout", "Account")</li>
-                                                }
+                        @if (!Request.IsAuthenticated)
+                        {
+                            <li>@Html.ActionLink("Login", "Login", "Account")</li>
+                            <li>@Html.ActionLink("Sign Up", "Register", "Account")</li>
+                        }
+                        else
+                        {
+                            <li>@Html.ActionLink("Registrations", "MyRegistrations", "Registrations")</li>
+                            <li>@Html.ActionLink("Profile", "Index", "Profile")</li>
+                            <li>@Html.ActionLink("Logout", "LogOff", "Account")</li>
+                        }
                     </ul>
                 </div>
             </div>
@@ -189,6 +196,7 @@
         }
     </script>
 
+    @Scripts.Render("~/bundles/jquery")
     @RenderSection("scripts", required: false)
 </body>
 </html>
