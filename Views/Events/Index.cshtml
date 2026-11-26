@@ -41,20 +41,10 @@
             <div class="row">
                 @foreach (var item in Model)
                 {
-                    string img;
-                    switch (item.Category.name)
-                    {
-                        case "Concerts": img = "concert.jpg"; break;
-                        case "Workshops": img = "workshop.jpg"; break;
-                        case "Seminars": img = "seminar.jpg"; break;
-                        case "Theatre": img = "theatre.jpg"; break;
-                        default: img = item.Category.name.ToLower().Replace(" ", "-") + ".jpg"; break;
-                    }
-
                     <div class="col-3">
                         <div class="card browse-card">
                             <div class="event-media">
-                                <img src="~/Content/images/@img" alt="@item.title" />
+                                <img src="@Url.Content(item.PictureUrl)" alt="@item.title" />
                                 <p class="tag">@item.Category.name</p>
                             </div>
                             <div class="event-body">

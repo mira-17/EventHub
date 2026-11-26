@@ -3,6 +3,9 @@
     string action = ViewContext.RouteData.Values["action"].ToString();
     var page = controller == "Home" ? action : controller;
 
+    // The admin pages: the Admin link is marked active on any of them
+    bool isAdminPage = page == "Admin" || page == "ManageEvents" || page == "ManageUsers" || page == "Reports" || page == "Messages";
+
     // Name shown in the menu: the FullName from the login cookie, or the email if there is no name yet
     string displayName = User.Identity.Name;
     var claimsIdentity = User.Identity as System.Security.Claims.ClaimsIdentity;
@@ -20,7 +23,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
-    <link href="@Url.Content("~/Content/style.css?v=30")" type="text/css" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/style.css?v=34")" type="text/css" rel="stylesheet" />
 </head>
 <body>
     <header id="header">
@@ -96,6 +99,18 @@
                             <span class="user-greeting"> @displayName</span>
 
                             <div class="user-dropdown">
+                                @if (User.IsInRole(EventHub.Models.MyConstants.RoleAdmin))
+                                {
+                                    if (isAdminPage)
+                                    {
+                                        @Html.ActionLink("Admin", "Index", "Admin", null, new { id = "navAdmin", @class = "active" })
+                                    }
+                                    else
+                                    {
+                                        @Html.ActionLink("Admin", "Index", "Admin", null, new { id = "navAdmin", onmouseover = "navOn('navAdmin')", onmouseout = "navOff('navAdmin')" })
+                                    }
+                                }
+
                                 @if (page == "Registrations")
                                 {
                                     @Html.ActionLink("Registrations", "MyRegistrations", "Registrations", null, new { id = "navRegs", @class = "active" })
@@ -161,6 +176,10 @@
                         }
                         else
                         {
+                            if (User.IsInRole(EventHub.Models.MyConstants.RoleAdmin))
+                            {
+                                <li>@Html.ActionLink("Admin Dashboard", "Index", "Admin")</li>
+                            }
                             <li>@Html.ActionLink("Registrations", "MyRegistrations", "Registrations")</li>
                             <li>@Html.ActionLink("Profile", "Index", "Profile")</li>
                             <li>@Html.ActionLink("Logout", "LogOff", "Account")</li>
