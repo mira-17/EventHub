@@ -2012,3 +2012,144 @@ main {
         width: 90%;
     }
 }
+
+/* ============================================================
+   17. Admin pages (Dashboard, Manage Events, Manage Users,
+       Attendance Reports, Messages Inbox)
+   ============================================================ */
+
+.admin-heading {
+    font-family: 'Playfair Display', serif;
+    color: #7B1E2D;
+    font-size: 1.5em;
+    margin: 30px 0 15px 0;
+}
+
+/* Summary numbers: 6 cards in one row (float), cleared with <div class="clear"> */
+.admin-stats {
+    margin-bottom: 10px;
+}
+
+.stat-card {
+    float: left;
+    width: 14.6%;
+    margin-right: 2%;
+    padding: 20px 0;
+    background-color: #FFFDF9;
+    border: 1px solid #E6D8C3;
+    border-top: 4px solid #7B1E2D;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.8em;
+    font-weight: 600;
+    color: #2A2023;
+}
+
+.stat-label {
+    margin-top: 5px;
+    font-size: 0.9em;
+    color: #6E6164;
+}
+
+/* Links to the four management pages */
+.admin-link-card {
+    float: left;
+    width: 19.5%;
+    margin-right: 2%;
+    padding: 1.5%;
+    background-color: #F4ECE1;
+    border: 1px solid #E6D8C3;
+    border-radius: 8px;
+}
+
+    .admin-link-card:hover {
+        border-color: #C8A24C;
+    }
+
+    .admin-link-card h3 {
+        margin: 0 0 8px 0;
+        color: #5C1521;
+    }
+
+    .admin-link-card p {
+        margin: 0 0 15px 0;
+        color: #6E6164;
+        font-size: 0.95em;
+    }
+
+/* Next Events and Latest Messages side by side */
+.admin-panel {
+    width: 49%;
+}
+
+.admin-panel-left {
+    float: left;
+}
+
+.admin-panel-right {
+    float: right;
+}
+
+/* Tables on all admin pages */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFDF9;
+}
+
+    .admin-table th {
+        background-color: #7B1E2D;
+        color: #FFFDF9;
+        text-align: left;
+        padding: 10px;
+        font-weight: 500;
+    }
+
+    .admin-table td {
+        padding: 10px;
+        border-bottom: 1px solid #E6D8C3;
+        color: #2A2023;
+    }
+
+    .admin-table tr:hover td {
+        background-color: #F4ECE1;
+    }
+
+    .admin-table a {
+        color: #7B1E2D;
+    }
+
+/* Tablets: 3 stat cards and 2 link cards per row, panels stacked */
+@media (max-width: 900px) {
+    .stat-card {
+        width: 30%;
+        margin-bottom: 15px;
+    }
+
+    .admin-link-card {
+        width: 44%;
+        margin-bottom: 15px;
+    }
+
+    .admin-panel {
+        width: 100%;
+        float: none;
+    }
+}
+
+/* Phones: everything one per row */
+@media (max-width: 600px) {
+    .stat-card {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .admin-link-card {
+        width: 94%;
+        margin-right: 0;
+    }
+}

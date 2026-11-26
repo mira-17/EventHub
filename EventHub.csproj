@@ -160,6 +160,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
     <Compile Include="Controllers\BookingController.cs" />
     <Compile Include="Controllers\EventsController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -172,6 +173,7 @@
     <Compile Include="Models\categorie.cs" />
     <Compile Include="Models\ConfirmationViewModel.cs" />
     <Compile Include="Models\ContractMessage.cs" />
+    <Compile Include="Models\DashboardViewModel.cs" />
     <Compile Include="Models\event.cs" />
     <Compile Include="Models\EventHubDB.cs" />
     <Compile Include="Models\IdentityModels.cs" />
@@ -268,6 +270,7 @@
     <Content Include="Views\Booking\Checkout.cshtml" />
     <Content Include="Views\Booking\Confirmation.cshtml" />
     <Content Include="Views\Booking\SelectSeats.cshtml" />
+    <Content Include="Views\Admin\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
