@@ -2152,6 +2152,7 @@ main {
         width: 94%;
         margin-right: 0;
     }
+
 }
 
 
@@ -2846,4 +2847,5 @@ a.me-back-link {
 /* a little more space between the picture and the upload box */
 .me-pic-group .me-pic-big {
     margin-right: 48px;
+}
 }

@@ -273,11 +273,13 @@
     <Content Include="Views\Booking\Confirmation.cshtml" />
     <Content Include="Views\Booking\SelectSeats.cshtml" />
     <Content Include="Views\Admin\Index.cshtml" />
+
     <Content Include="Views\ManageEvents\Index.cshtml" />
     <Content Include="Views\ManageEvents\Create.cshtml" />
     <Content Include="Views\ManageEvents\Edit.cshtml" />
     <Content Include="Views\ManageEvents\Details.cshtml" />
     <Content Include="Views\ManageEvents\Delete.cshtml" />
+
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
