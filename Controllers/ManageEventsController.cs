@@ -278,14 +278,16 @@ namespace EventHub.Controllers
         // Category and Venue drop-downs. The venue text shows its size, e.g. "Grand Hall (500 seats)".
         private void FillDropDowns(int? categoryId, int? venueId)
         {
-            ViewBag.category_id = new SelectList(db.Categories.OrderBy(c => c.name), "category_id", "name", categoryId);
+            // Not named category_id / venue_id: when the ViewBag key is the same as the
+            // property name, DropDownListFor ignores the selected value (so Edit showed "Choose a category")
+            ViewBag.CategoryList = new SelectList(db.Categories.OrderBy(c => c.name), "category_id", "name", categoryId);
 
             var venues = db.Venues
                            .OrderBy(v => v.name)
                            .ToList()
                            .Select(v => new { v.venue_id, label = v.name + " (" + v.capacity + " seats)" });
 
-            ViewBag.venue_id = new SelectList(venues, "venue_id", "label", venueId);
+            ViewBag.VenueList = new SelectList(venues, "venue_id", "label", venueId);
         }
 
         // "Created by Site Admin · 12 registrations" on the Edit page
