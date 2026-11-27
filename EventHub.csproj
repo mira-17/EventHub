@@ -166,12 +166,14 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ManageEventsController.cs" />
     <Compile Include="Controllers\ProfileController.cs" />
+    <Compile Include="Controllers\ReportsController.cs" />
     <Compile Include="Controllers\RegistrationsController.cs" />
     <Compile Include="Infrastructure\FutureDateAttribute.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\AttendanceReportViewModel.cs" />
     <Compile Include="Models\categorie.cs" />
     <Compile Include="Models\ConfirmationViewModel.cs" />
     <Compile Include="Models\ContractMessage.cs" />
@@ -278,6 +280,7 @@
     <Content Include="Views\ManageEvents\Edit.cshtml" />
     <Content Include="Views\ManageEvents\Details.cshtml" />
     <Content Include="Views\ManageEvents\Delete.cshtml" />
+    <Content Include="Views\Reports\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
