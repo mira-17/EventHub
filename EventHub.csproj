@@ -164,6 +164,7 @@
     <Compile Include="Controllers\BookingController.cs" />
     <Compile Include="Controllers\EventsController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\MessagesController.cs" />
     <Compile Include="Controllers\ManageEventsController.cs" />
     <Compile Include="Controllers\ProfileController.cs" />
     <Compile Include="Controllers\ReportsController.cs" />
@@ -176,8 +177,10 @@
     <Compile Include="Models\AttendanceReportViewModel.cs" />
     <Compile Include="Models\categorie.cs" />
     <Compile Include="Models\ConfirmationViewModel.cs" />
+    <Compile Include="Models\ContactMessage.cs" />
     <Compile Include="Models\ContractMessage.cs" />
     <Compile Include="Models\DashboardViewModel.cs" />
+ 
     <Compile Include="Models\event.cs" />
     <Compile Include="Models\EventHubDB.cs" />
     <Compile Include="Models\IdentityModels.cs" />
@@ -222,6 +225,8 @@
     <Content Include="Content\images\theatre.jpg" />
     <Content Include="Content\images\workshop.jpg" />
     <Content Include="Content\style.css" />
+    <Content Include="Content\booking-styles.css" />
+    <Content Include="Content\admin.css" />
     <Content Include="Database\Eventmanagementdb.sql" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
@@ -271,16 +276,21 @@
     <Content Include="Views\Events\Index.cshtml" />
     <Content Include="Views\Profile\Index.cshtml" />
     <Content Include="Views\Registrations\MyRegistrations.cshtml" />
+    <Content Include="Views\Messages\Index.cshtml" />
+    <Content Include="Views\Messages\Details.cshtml" />
+    <Content Include="Views\Messages\Delete.cshtml" />
     <Content Include="Views\Booking\Checkout.cshtml" />
     <Content Include="Views\Booking\Confirmation.cshtml" />
     <Content Include="Views\Booking\SelectSeats.cshtml" />
     <Content Include="Views\Admin\Index.cshtml" />
+
     <Content Include="Views\ManageEvents\Index.cshtml" />
     <Content Include="Views\ManageEvents\Create.cshtml" />
     <Content Include="Views\ManageEvents\Edit.cshtml" />
     <Content Include="Views\ManageEvents\Details.cshtml" />
     <Content Include="Views\ManageEvents\Delete.cshtml" />
     <Content Include="Views\Reports\Index.cshtml" />
+
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

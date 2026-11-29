@@ -1,0 +1,92 @@
+/* =========================================================
+   Admin pages (Messages inbox)
+   Uses the same palette as style.css
+   ========================================================= */
+
+   .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFDF9;
+    border: 1px solid #E6D8C3;
+}
+
+    .admin-table th,
+    .admin-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #E6D8C3;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    .admin-table th {
+        background-color: #F4ECE1;
+        font-size: 0.8em;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #6E6164;
+    }
+
+    .admin-table tr:hover td {
+        background-color: #FBF6EE;
+    }
+
+.admin-actions {
+    white-space: nowrap;
+    text-align: right;
+}
+
+    .admin-actions .btn {
+        margin-left: 6px;
+        padding: 6px 14px;
+        font-size: 0.85em;
+    }
+
+/* Details and Delete cards */
+.admin-card {
+    max-width: 760px;
+}
+
+.admin-message {
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    background-color: #F4ECE1;
+    border-left: 4px solid #C8A24C;
+    border-radius: 6px;
+    white-space: pre-wrap;
+}
+
+.admin-card .btn {
+    margin-right: 10px;
+}
+
+/* Delete button (red instead of burgundy) */
+.btn-danger {
+    border-color: #A12C2C;
+}
+
+.btn-primary.btn-danger {
+    background-color: #A12C2C;
+    color: #FFFDF9;
+}
+
+    .btn-primary.btn-danger:hover {
+        background-color: #7F2020;
+        border-color: #7F2020;
+    }
+
+.btn-secondary.btn-danger {
+    color: #A12C2C;
+}
+
+    .btn-secondary.btn-danger:hover {
+        background-color: #FBEDED;
+    }
+
+@media only screen and (max-width: 900px) {
+    .admin-table th:nth-child(2),
+    .admin-table td:nth-child(2),
+    .admin-table th:nth-child(4),
+    .admin-table td:nth-child(4) {
+        display: none;
+    }
+}

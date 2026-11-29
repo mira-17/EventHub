@@ -1,0 +1,41 @@
+@model EventHub.Models.ContactMessage
+@{
+    ViewBag.Title = "Message";
+}
+
+<div class="page-header">
+    <div class="container">
+        <p class="eyebrow">ADMIN</p>
+        <h1>@Html.DisplayFor(m => m.subject)</h1>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="form-card admin-card">
+
+            <table class="details-table">
+                <tr>
+                    <th>NAME</th>
+                    <td>@Html.DisplayFor(m => m.name)</td>
+                </tr>
+                <tr>
+                    <th>EMAIL</th>
+                    <td><a href="mailto:@Model.email">@Html.DisplayFor(m => m.email)</a></td>
+                </tr>
+                <tr>
+                    <th>DATE</th>
+                    <td>@Model.sent_at.ToString("dd MMMM yyyy, HH:mm")</td>
+                </tr>
+            </table>
+
+            <h3>Message</h3>
+            <p class="admin-message">@Html.DisplayFor(m => m.message)</p>
+
+            <p>
+                @Html.ActionLink("Back to inbox", "Index", null, new { @class = "btn btn-primary" })
+                @Html.ActionLink("Delete", "Delete", new { id = Model.message_id }, new { @class = "btn btn-secondary btn-danger" })
+            </p>
+        </div>
+    </div>
+</section>
