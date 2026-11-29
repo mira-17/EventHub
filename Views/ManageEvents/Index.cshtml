@@ -1,0 +1,138 @@
+﻿@model IEnumerable<EventHub.Models.Event>
+
+@{
+    ViewBag.Title = "Manage Events";
+    var regCounts = (Dictionary<int, int>)ViewBag.RegCounts;
+    DateTime now = ViewBag.Now;
+}
+
+<section class="page-header">
+    <div class="container">
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> <span class="me-crumb-current">Manage Events</span></div>
+        <h1>Manage Events</h1>
+        <p class="lead">Add, edit and remove events, and see how full each one is.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        @if (ViewBag.Success != null)
+        {
+            <div class="me-alert me-alert-success">@ViewBag.Success</div>
+        }
+
+        @* Toolbar: search and filters on the left, Add Event on the right *@
+        <div class="admin-panel me-toolbar">
+            @Html.ActionLink("+ Add Event", "Create", "ManageEvents", null, new { @class = "btn btn-primary me-add-btn" })
+
+            @using (Html.BeginForm("Index", "ManageEvents", FormMethod.Get, new { @class = "me-filter-form" }))
+            {
+                <div class="form-group me-filter me-filter-wide">
+                    @Html.Label("searchString", "Keyword")
+                    @Html.TextBox("searchString", (string)ViewBag.CurrentFilter, new { placeholder = "Event title" })
+                </div>
+                <div class="form-group me-filter">
+                    @Html.Label("categoryId", "Category")
+                    @Html.DropDownList("categoryId", (SelectList)ViewBag.Categories, "All categories")
+                </div>
+                <div class="form-group me-filter">
+                    @Html.Label("status", "Status")
+                    @Html.DropDownList("status", (SelectList)ViewBag.Statuses)
+                </div>
+                <div class="me-filter me-filter-buttons">
+                    <input type="submit" value="Search" class="btn btn-primary" />
+                    @Html.ActionLink("Reset", "Index", "ManageEvents", null, new { @class = "btn btn-secondary" })
+                </div>
+            }
+            <div class="clear"></div>
+        </div>
+
+        <p class="me-count">Showing @Model.Count() @(Model.Count() == 1 ? "event" : "events")</p>
+
+        <div class="me-table-wrap">
+            <table class="admin-table me-table">
+                <tr>
+                    <th class="me-col-thumb"></th>
+                    <th>@Html.DisplayNameFor(m => m.title)</th>
+                    <th>@Html.DisplayNameFor(m => m.event_date)</th>
+                    <th class="me-col-venue">@Html.DisplayNameFor(m => m.venue_id)</th>
+                    <th>@Html.DisplayNameFor(m => m.price)</th>
+                    <th>Registered / Capacity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="me-empty">
+                            No events match your search.
+                            @Html.ActionLink("Clear the filters", "Index", "ManageEvents")
+                        </td>
+                    </tr>
+                }
+
+                @foreach (var item in Model)
+                {
+                    int registered = regCounts.ContainsKey(item.event_id) ? regCounts[item.event_id] : 0;
+                    int percent = item.capacity > 0 ? Math.Min(100, registered * 100 / item.capacity) : 0;
+                    bool isPast = item.event_date < now;
+                    bool soldOut = !isPast && registered >= item.capacity;
+
+                    <tr>
+                        <td class="me-col-thumb">
+                            <img class="me-thumb" src="@Url.Content(item.PictureUrl)" alt="@item.title" />
+                        </td>
+                        <td>
+                            <span class="me-title">@Html.ActionLink(item.title, "Details", "ManageEvents", new { id = item.event_id }, null)</span>
+                            <span class="me-sub">@Html.DisplayFor(m => item.Category.name)</span>
+                        </td>
+                        <td class="me-num">@Html.DisplayFor(m => item.event_date)</td>
+                        <td class="me-col-venue">@Html.DisplayFor(m => item.Venue.name)</td>
+                        <td class="me-num">
+                            @if (item.price == 0)
+                            {
+                                <span>Free</span>
+                            }
+                            else
+                            {
+                                @Html.DisplayFor(m => item.price)
+                            }
+                        </td>
+                        <td class="me-num">
+                            @registered / @Html.DisplayFor(m => item.capacity)
+                            <div class="me-bar">
+                                <div class="me-bar-fill" style="width: @(percent)%;"></div>
+                            </div>
+                        </td>
+                        <td>
+                            @if (isPast)
+                            {
+                                <span class="me-badge me-badge-past">Past</span>
+                            }
+                            else if (soldOut)
+                            {
+                                <span class="me-badge me-badge-soldout">Sold out</span>
+                            }
+                            else
+                            {
+                                <span class="me-badge me-badge-upcoming">Upcoming</span>
+                            }
+                        </td>
+                        <td class="me-actions">
+                            @Html.ActionLink("Details", "Details", "ManageEvents", new { id = item.event_id }, new { @class = "me-btn" })
+                            @Html.ActionLink("Edit", "Edit", "ManageEvents", new { id = item.event_id }, new { @class = "me-btn" })
+                            @Html.ActionLink("Delete", "Delete", "ManageEvents", new { id = item.event_id }, new { @class = "me-btn me-btn-danger" })
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+        <div class="me-page-nav">
+            @Html.ActionLink("← Back to Admin Dashboard", "Index", "Admin", null, new { @class = "btn btn-secondary" })
+        </div>
+
+    </div>
+</section>

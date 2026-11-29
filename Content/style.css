@@ -2152,4 +2152,700 @@ main {
         width: 94%;
         margin-right: 0;
     }
+
+}
+
+
+/* ============================================================
+   17b. Manage Events (Index, Add/Edit, Details, Delete) - Task B
+   ============================================================ */
+
+/* Small "Back to ..." link above the page title */
+.me-back {
+    margin: 0 0 10px 0;
+    font-size: 0.9em;
+}
+
+    .me-back a {
+        color: #6E6164;
+        text-decoration: none;
+    }
+
+        .me-back a:hover {
+            color: #7B1E2D;
+        }
+
+/* Success and error boxes */
+.me-alert {
+    margin: 0 0 20px 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.me-alert-success {
+    background-color: #EAF3EC;
+    border: 1px solid #B9D8C0;
+    color: #2F6B3A;
+}
+
+.me-alert-error {
+    margin-top: 20px;
+    background-color: #F7E6E8;
+    border: 1px solid #7B1E2D;
+    color: #7B1E2D;
+}
+
+/* ---------- Toolbar: search and filters ---------- */
+.admin-panel.me-toolbar {
+    width: 100%;
+    float: none;
+    padding: 20px 20px 0 20px;
+    background-color: #F4ECE1;
+    border: 1px solid #E6D8C3;
+    border-radius: 8px;
+}
+
+.me-add-btn {
+    float: right;
+    margin: 27px 0 20px 0;
+}
+
+.me-filter-form {
+    float: left;
+    width: 78%;
+}
+
+.me-filter {
+    float: left;
+    width: 22%;
+    margin-right: 2%;
+}
+
+.me-filter-wide {
+    width: 30%;
+}
+
+.me-filter .form-group label,
+.me-filter label {
+    font-size: 0.85em;
+}
+
+.me-filter input,
+.me-filter select {
+    padding: 9px 12px;
+}
+
+.me-filter-buttons {
+    width: auto;
+    margin: 27px 0 20px 0;
+}
+
+    .me-filter-buttons .btn {
+        margin-right: 6px;
+    }
+
+.me-count {
+    margin: 20px 0 10px 0;
+    font-size: 0.9em;
+    color: #6E6164;
+}
+
+/* ---------- Events table ---------- */
+.me-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #E6D8C3;
+    border-radius: 8px;
+}
+
+.me-table td {
+    vertical-align: middle;
+}
+
+.me-thumb {
+    display: block;
+    width: 64px;
+    height: 44px;
+    border-radius: 6px;
+}
+
+.me-title {
+    display: block;
+    font-weight: 600;
+}
+
+.me-sub {
+    display: block;
+    font-size: 0.82em;
+    color: #6E6164;
+}
+
+.me-num {
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    white-space: nowrap;
+}
+
+.me-empty {
+    padding: 30px 10px;
+    text-align: center;
+    color: #6E6164;
+}
+
+/* Registered / Capacity bar: sand track, burgundy fill (width set inline) */
+.me-bar {
+    width: 100px;
+    height: 6px;
+    margin-top: 6px;
+    background-color: #E6D8C3;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.me-bar-fill {
+    height: 6px;
+    background-color: #7B1E2D;
+    border-radius: 3px;
+}
+
+/* Status badges */
+.me-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.me-badge-upcoming {
+    background-color: #FFFDF9;
+    border: 1px solid #C8A24C;
+    color: #9A7A2E;
+}
+
+.me-badge-past {
+    background-color: #EFEAE6;
+    border: 1px solid #D6CEC8;
+    color: #6E6164;
+}
+
+.me-badge-soldout {
+    background-color: #7B1E2D;
+    border: 1px solid #7B1E2D;
+    color: #FFFFFF;
+}
+
+/* Small action buttons: Details, Edit, Delete */
+.me-actions {
+    white-space: nowrap;
+}
+
+.admin-table a.me-btn {
+    display: inline-block;
+    margin: 2px 2px 2px 0;
+    padding: 5px 10px;
+    border: 1px solid #E6D8C3;
+    border-radius: 5px;
+    background-color: #FFFDF9;
+    color: #2A2023;
+    font-size: 0.82em;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .admin-table a.me-btn:hover {
+        border-color: #C8A24C;
+        background-color: #F4ECE1;
+    }
+
+.admin-table a.me-btn-danger {
+    border-color: #7B1E2D;
+    color: #7B1E2D;
+}
+
+    .admin-table a.me-btn-danger:hover {
+        border-color: #7B1E2D;
+        background-color: #7B1E2D;
+        color: #FFFFFF;
+    }
+
+/* ---------- Add / Edit form ---------- */
+.me-form-card {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.me-form-title {
+    margin-top: 0;
+}
+
+.me-info-line {
+    margin: -6px 0 20px 0;
+    font-size: 0.9em;
+    color: #6E6164;
+}
+
+.me-form-section {
+    margin-bottom: 24px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #E6D8C3;
+}
+
+.me-form-section-last {
+    border-bottom: none;
+}
+
+.me-section-title {
+    margin: 0 0 14px 0;
+    font-size: 1.05em;
+    color: #5C1521;
+}
+
+.me-hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.82em;
+    color: #6E6164;
+}
+
+.me-form-buttons {
+    margin-top: 10px;
+}
+
+    .me-form-buttons .btn {
+        margin-right: 8px;
+    }
+
+/* ---------- Delete ---------- */
+.me-delete-card .me-details-table {
+    margin-bottom: 20px;
+}
+
+.me-warning {
+    margin: 0 0 16px 0;
+    font-weight: 600;
+    color: #7B1E2D;
+}
+
+.btn.me-btn-delete {
+    background-color: #FFFDF9;
+    border-color: #7B1E2D;
+    color: #7B1E2D;
+}
+
+    .btn.me-btn-delete:hover {
+        background-color: #7B1E2D;
+        color: #FFFFFF;
+    }
+
+/* ---------- Details ---------- */
+.me-details-photo {
+    float: left;
+    width: 40%;
+}
+
+    .me-details-photo img {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+    }
+
+.me-details-info {
+    float: right;
+    width: 56%;
+}
+
+.me-details-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .me-details-table th {
+        width: 32%;
+        padding: 10px 10px 10px 0;
+        border-bottom: 1px solid #E6D8C3;
+        text-align: left;
+        vertical-align: top;
+        font-size: 0.9em;
+        font-weight: 600;
+        color: #6E6164;
+    }
+
+    .me-details-table td {
+        padding: 10px 0;
+        border-bottom: 1px solid #E6D8C3;
+        color: #2A2023;
+    }
+
+.me-details-buttons {
+    margin-top: 24px;
+}
+
+    .me-details-buttons .btn {
+        margin: 0 8px 8px 0;
+    }
+
+/* ---------- Tablets ---------- */
+@media (max-width: 900px) {
+    .me-add-btn {
+        float: none;
+        display: inline-block;
+        margin: 0 0 16px 0;
+    }
+
+    .me-filter-form {
+        float: none;
+        width: 100%;
+    }
+
+    .me-filter,
+    .me-filter-wide {
+        width: 48%;
+    }
+
+    .me-filter-buttons {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .me-details-photo,
+    .me-details-info {
+        float: none;
+        width: 100%;
+    }
+
+    .me-details-photo {
+        margin-bottom: 24px;
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+    .me-filter,
+    .me-filter-wide {
+        float: none;
+        width: 100%;
+        margin-right: 0;
+    }
+
+    /* hide the photo and venue columns */
+    .me-col-thumb,
+    .me-col-venue {
+        display: none;
+    }
+
+    /* the form becomes one column */
+    .me-form-card .form-half {
+        float: none;
+        width: 100%;
+    }
+}
+
+
+/* 17b. Manage Events: breadcrumb trail and back links */
+.me-breadcrumb {
+    margin: 0 0 14px 0;
+    font-size: 0.9em;
+    color: #6E6164;
+}
+
+    .me-breadcrumb a {
+        color: #7B1E2D;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .me-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+.me-crumb-sep {
+    margin: 0 6px;
+    color: #C8A24C;
+}
+
+.me-crumb-current {
+    color: #2A2023;
+}
+
+.me-page-nav {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #E6D8C3;
+    font-size: 0.95em;
+}
+
+a.me-back-link {
+    color: #7B1E2D;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    a.me-back-link:hover {
+        text-decoration: underline;
+    }
+
+@media (max-width: 600px) {
+    .me-breadcrumb {
+        font-size: 0.82em;
+    }
+
+    .me-form-buttons .btn,
+    .me-details-buttons .btn {
+        display: block;
+        margin: 0 0 8px 0;
+        text-align: center;
+    }
+}
+
+
+/* 17b. Manage Events: picture upload */
+.me-current-pic {
+    margin-bottom: 16px;
+}
+
+    .me-current-pic img {
+        float: left;
+        width: 160px;
+        height: 100px;
+        margin-right: 16px;
+        border-radius: 8px;
+    }
+
+    .me-current-pic .me-hint {
+        padding-top: 36px;
+    }
+
+.form-group input[type="file"] {
+    padding: 9px 12px;
+    background-color: #FFFDF9;
+}
+
+.form-group.me-check input,
+.form-group.me-check label {
+    display: inline;
+    width: auto;
+    margin: 0 6px 0 0;
+    padding: 0;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .me-current-pic img {
+        float: none;
+        display: block;
+        margin: 0 0 8px 0;
+    }
+
+    .me-current-pic .me-hint {
+        padding-top: 0;
+    }
+}
+
+
+/* 17b. Manage Events: Add/Edit form in two columns so it fits on one screen */
+.me-form-card.me-form-wide {
+    max-width: 1100px;
+    padding: 28px 32px;
+}
+
+.me-form-col {
+    width: 48%;
+}
+
+.me-form-col-left {
+    float: left;
+}
+
+.me-form-col-right {
+    float: right;
+}
+
+.me-form-wide .me-form-section {
+    margin-bottom: 16px;
+}
+
+.me-form-wide .form-group {
+    margin-bottom: 14px;
+}
+
+.me-form-wide .form-group textarea {
+    height: 96px;
+}
+
+.me-form-wide .me-current-pic img {
+    width: 120px;
+    height: 76px;
+}
+
+.me-form-wide .me-current-pic .me-hint {
+    padding-top: 24px;
+}
+
+.me-form-wide .me-form-buttons {
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px solid #E6D8C3;
+}
+
+@media (max-width: 900px) {
+    .me-form-col-left,
+    .me-form-col-right {
+        float: none;
+        width: 100%;
+    }
+}
+
+
+/* 17b. Manage Events: Edit picture - upload field next to the current picture */
+.me-pic-thumb {
+    float: left;
+    width: 140px;
+    margin-right: 16px;
+}
+
+    .me-pic-thumb img {
+        display: block;
+        width: 140px;
+        height: 92px;
+        border-radius: 8px;
+    }
+
+    .me-pic-thumb .me-hint {
+        text-align: center;
+    }
+
+/* overflow: hidden makes this box take all the width left next to the picture */
+.me-pic-upload {
+    overflow: hidden;
+}
+
+    .me-pic-upload .form-group {
+        margin-bottom: 8px;
+    }
+
+@media (max-width: 600px) {
+    .me-pic-thumb {
+        float: none;
+        margin: 0 0 12px 0;
+    }
+}
+
+
+/* 17b. Manage Events: Edit picture row (picture left, upload right, same height) */
+.me-pic-section {
+    padding-top: 16px;
+    margin-bottom: 8px;
+    border-top: 1px solid #E6D8C3;
+}
+
+.me-pic-big img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: 190px;
+    border-radius: 10px;
+}
+
+.me-pic-big .me-hint {
+    margin-top: 6px;
+}
+
+.me-form-wide .me-form-col-right .me-form-section-last {
+    margin-bottom: 0;
+}
+
+
+/* 17b. Manage Events: Edit picture row centred (picture a bit smaller, upload box in the middle) */
+.me-pic-section .me-section-title {
+    text-align: center;
+}
+
+.me-pic-big {
+    text-align: center;
+}
+
+    .me-pic-big img {
+        width: 280px;
+        max-width: 100%;
+        height: 165px;
+        margin: 0 auto;
+    }
+
+/* the picture block is about 190px tall, so the upload box gets top padding to sit in its middle */
+.me-upload-box {
+    width: 90%;
+    margin: 0 auto;
+    padding-top: 36px;
+    text-align: center;
+}
+
+    .me-upload-box .form-group label {
+        text-align: center;
+    }
+
+    .me-upload-box .form-group.me-check label {
+        display: inline;
+    }
+
+@media (max-width: 900px) {
+    .me-upload-box {
+        width: 100%;
+        padding-top: 16px;
+    }
+}
+
+
+/* 17b. Manage Events: Edit picture group - picture and upload box side by side,
+   24px apart, centred in the form and lined up on their middles (inline-block, no flexbox) */
+.me-pic-section .me-section-title {
+    text-align: left;
+}
+
+.me-pic-group {
+    text-align: center;
+}
+
+    .me-pic-group .me-pic-big,
+    .me-pic-group .me-upload-box {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .me-pic-group .me-pic-big {
+        width: 280px;
+        margin-right: 24px;
+    }
+
+    .me-pic-group .me-upload-box {
+        width: 360px;
+        margin: 0;
+        padding-top: 0;
+        text-align: left;
+    }
+
+        .me-pic-group .me-upload-box .form-group label {
+            text-align: left;
+        }
+
+@media (max-width: 900px) {
+    .me-pic-group .me-pic-big,
+    .me-pic-group .me-upload-box {
+        display: block;
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto 16px auto;
+    }
+}
+
+
+/* 17b. Manage Events: picture group lined up with the left edge of the form */
+.me-pic-group {
+    text-align: left;
+}
+
+/* a little more space between the picture and the upload box */
+.me-pic-group .me-pic-big {
+    margin-right: 48px;
+}
 }

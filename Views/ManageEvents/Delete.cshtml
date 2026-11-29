@@ -1,0 +1,82 @@
+﻿@model EventHub.Models.Event
+
+@{
+    ViewBag.Title = "Delete Event";
+}
+
+<section class="page-header">
+    <div class="container">
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> @Html.ActionLink("Manage Events", "Index", "ManageEvents") <span class="me-crumb-sep">›</span> @Html.ActionLink(Model.title ?? "Event", "Details", "ManageEvents", new { id = Model.event_id }, null) <span class="me-crumb-sep">›</span> <span class="me-crumb-current">Delete</span></div>
+        <h1>Delete Event</h1>
+        <p class="lead">Check the event below before you delete it.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="form-card me-form-card me-delete-card">
+            <h2 class="admin-heading me-form-title">@Html.DisplayFor(m => m.title)</h2>
+
+            <table class="me-details-table">
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.category_id)</th>
+                    <td>@Html.DisplayFor(m => m.Category.name)</td>
+                </tr>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.event_date)</th>
+                    <td class="me-num">@Html.DisplayFor(m => m.event_date)</td>
+                </tr>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.venue_id)</th>
+                    <td>@Html.DisplayFor(m => m.Venue.name)</td>
+                </tr>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.price)</th>
+                    <td class="me-num">
+                        @if (Model.price == 0)
+                        {
+                            <span>Free</span>
+                        }
+                        else
+                        {
+                            @Html.DisplayFor(m => m.price)
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.capacity)</th>
+                    <td class="me-num">@Html.DisplayFor(m => m.capacity)</td>
+                </tr>
+            </table>
+
+            @if (ViewBag.Error != null)
+            {
+                @* The event has registrations: block the delete and do not show the button *@
+                <div class="me-alert me-alert-error">@ViewBag.Error</div>
+                <div class="me-form-buttons">
+                    @Html.ActionLink("← Back to details", "Details", "ManageEvents", new { id = Model.event_id }, new { @class = "btn btn-secondary" })
+                    @Html.ActionLink("Back to Manage Events", "Index", "ManageEvents", null, new { @class = "btn btn-secondary" })
+                </div>
+            }
+            else
+            {
+                <p class="me-warning">Are you sure you want to delete this event? This can't be undone.</p>
+
+                using (Html.BeginForm("Delete", "ManageEvents", new { id = Model.event_id }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="error-msg">
+                        @Html.ValidationSummary(true)
+                    </div>
+
+                    <div class="me-form-buttons">
+                        <input type="submit" value="Delete Event" class="btn me-btn-delete" />
+                        @Html.ActionLink("← Back to details", "Details", "ManageEvents", new { id = Model.event_id }, new { @class = "btn btn-secondary" })
+                        @Html.ActionLink("Cancel", "Index", "ManageEvents", null, new { @class = "btn btn-secondary" })
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>

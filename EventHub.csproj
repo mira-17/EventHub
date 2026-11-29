@@ -164,8 +164,10 @@
     <Compile Include="Controllers\BookingController.cs" />
     <Compile Include="Controllers\EventsController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ManageEventsController.cs" />
     <Compile Include="Controllers\ProfileController.cs" />
     <Compile Include="Controllers\RegistrationsController.cs" />
+    <Compile Include="Infrastructure\FutureDateAttribute.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -271,6 +273,13 @@
     <Content Include="Views\Booking\Confirmation.cshtml" />
     <Content Include="Views\Booking\SelectSeats.cshtml" />
     <Content Include="Views\Admin\Index.cshtml" />
+
+    <Content Include="Views\ManageEvents\Index.cshtml" />
+    <Content Include="Views\ManageEvents\Create.cshtml" />
+    <Content Include="Views\ManageEvents\Edit.cshtml" />
+    <Content Include="Views\ManageEvents\Details.cshtml" />
+    <Content Include="Views\ManageEvents\Delete.cshtml" />
+
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -174,6 +174,7 @@ CREATE TABLE Events (
     category_id INT               NOT NULL,
     venue_id    INT               NOT NULL,
     user_id     NVARCHAR(128)     NOT NULL,          -- AspNetUsers.Id of the admin who created the event
+    image_path  NVARCHAR(255)     NULL,              -- uploaded picture, NULL = default picture of the category
     CONSTRAINT PK_Events PRIMARY KEY (event_id),
     CONSTRAINT CK_Events_price    CHECK (price >= 0),
     CONSTRAINT CK_Events_capacity CHECK (capacity > 0),

@@ -46,23 +46,13 @@
             @foreach (var item in Model)
             {
                 count++;
-                string img;
-                switch (item.Category.name)
-                {
-                    case "Concerts": img = "concert.jpg"; break;
-                    case "Workshops": img = "workshop.jpg"; break;
-                    case "Seminars": img = "seminar.jpg"; break;
-                    case "Theatre": img = "theatre.jpg"; break;
-                    default: img = item.Category.name.ToLower().Replace(" ", "-") + ".jpg"; break;
-                }
-
                 bool isFree = item.price == 0;
                 string action = (item.Category.name == "Workshops" || item.Category.name == "Seminars") ? "RESERVE" : "PURCHASE";
 
                 <div class="col-4">
                     <div class="card" id="card@(count)" onmouseover="liftCard(@count)" onmouseout="dropCard(@count)">
                         <div class="event-media">
-                            <img src="~/Content/images/@img" alt="@item.title" />
+                            <img src="@Url.Content(item.PictureUrl)" alt="@item.title" />
                             <p class="tag">@item.Category.name</p>
                         </div>
                         <div class="event-body">
