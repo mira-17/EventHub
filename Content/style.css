@@ -2848,4 +2848,454 @@ a.me-back-link {
 .me-pic-group .me-pic-big {
     margin-right: 48px;
 }
+
+
+/* ============================================================
+   17c. Attendance Reports (Reports/Index) - Alla
+   Reuses the Manage Events classes (me-*) and the dashboard
+   stat cards; only the extra bits are here.
+   ============================================================ */
+
+/* Event picker: drop-down wide, search box, button */
+.rp-picker-form {
+    width: 100%;
+}
+
+.me-filter.rp-filter-event {
+    width: 44%;
+}
+
+.me-filter.rp-filter-search {
+    width: 26%;
+}
+
+/* Chosen event: small picture on the left, title and facts on the right */
+.rp-event {
+    margin: 30px 0 10px 0;
+    padding: 18px;
+    background-color: #FFFDF9;
+    border: 1px solid #E6D8C3;
+    border-radius: 12px;
+}
+
+.rp-event-pic {
+    float: left;
+    width: 150px;
+    height: 100px;
+    margin-right: 20px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.rp-event-info {
+    overflow: hidden;   /* takes the width left next to the picture */
+}
+
+.rp-event-title {
+    margin: 4px 0 8px 0;
+    font-size: 1.5em;
+    color: #2A2023;
+}
+
+    .rp-event-title .me-badge {
+        margin-left: 8px;
+        vertical-align: middle;
+        font-family: 'Inter', sans-serif;
+    }
+
+.rp-event-meta {
+    margin: 0 0 10px 0;
+    color: #6E6164;
+    font-size: 0.95em;
+}
+
+.rp-event-links {
+    font-size: 0.9em;
+}
+
+/* Stat cards */
+.rp-stats {
+    margin-top: 20px;
+}
+
+    .rp-stats .stat-card {
+        min-height: 92px;
+    }
+
+.rp-of {
+    font-size: 0.55em;
+    font-weight: 500;
+    color: #6E6164;
+}
+
+.rp-money {
+    font-size: 1.35em;
+    line-height: 1.33;  /* same height as the bigger numbers */
+}
+
+.me-bar.rp-stat-bar {
+    width: 70%;
+    margin: 8px auto 0 auto;
+}
+
+/* Heading of the attendee list with Download / Print on the right */
+.rp-list-head .admin-heading {
+    float: left;
+}
+
+.rp-list-actions {
+    float: right;
+    margin-top: 26px;
+}
+
+    .rp-list-actions .btn {
+        margin-left: 8px;
+    }
+
+.rp-heading-small {
+    font-size: 1.2em;
+}
+
+/* Attendee table */
+.rp-col-no {
+    width: 36px;
+    color: #6E6164;
+}
+
+.rp-table a.me-sub {
+    color: #6E6164;
+    text-decoration: none;
+}
+
+    .rp-table a.me-sub:hover {
+        color: #7B1E2D;
+        text-decoration: underline;
+    }
+
+.rp-seats {
+    max-width: 220px;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    font-size: 0.9em;
+}
+
+.rp-badge-paid {
+    background-color: #EAF3EC;
+    border: 1px solid #B9D8C0;
+    color: #2F6B3A;
+}
+
+.rp-badge-unpaid {
+    background-color: #F7E6E8;
+    border: 1px solid #7B1E2D;
+    color: #7B1E2D;
+}
+
+.admin-table tr.rp-total td {
+    background-color: #F4ECE1;
+    border-top: 2px solid #E6D8C3;
+    font-weight: 600;
+}
+
+.rp-table-cancelled td {
+    color: #6E6164;
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+    .me-filter.rp-filter-event,
+    .me-filter.rp-filter-search {
+        width: 48%;
+    }
+
+    .rp-col-phone {
+        display: none;
+    }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    .me-filter.rp-filter-event,
+    .me-filter.rp-filter-search {
+        float: none;
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .rp-event-pic {
+        float: none;
+        display: block;
+        width: 100%;
+        height: 160px;
+        margin: 0 0 14px 0;
+    }
+
+    .rp-list-head .admin-heading,
+    .rp-list-actions {
+        float: none;
+    }
+
+    .rp-list-actions {
+        margin: 0 0 10px 0;
+    }
+
+        .rp-list-actions .btn {
+            margin: 0 8px 0 0;
+        }
+
+    .rp-col-no,
+    .rp-col-date {
+        display: none;
+    }
+}
+
+/* Print: only the report (no menu, footer, picker or buttons) */
+@media print {
+    #header,
+    #footer,
+    .me-breadcrumb,
+    .page-header .lead,
+    .rp-toolbar,
+    .rp-list-actions,
+    .rp-event-links,
+    .me-page-nav {
+        display: none !important;
+    }
+
+    .page-header,
+    .section {
+        padding: 10px 0;
+        background: none;
+        border: none;
+    }
+
+    .rp-col-phone,
+    .rp-col-date {
+        display: table-cell !important;
+    }
+
+    .me-table-wrap {
+        overflow: visible;
+        border: none;
+    }
+
+    .admin-table th {
+        background-color: #FFFFFF;
+        color: #2A2023;
+        border-bottom: 2px solid #2A2023;
+    }
+
+    .stat-card {
+        border-top-width: 2px;
+    }
+}
+
+
+/* 17c. Attendance Reports: event drop-down styled like the other inputs,
+   with our own arrow (the browser arrow is hidden) */
+.form-group select.rp-select {
+    height: 44px;
+    padding: 0 40px 0 14px;
+    background-color: #FFFFFF;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237B1E2D' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    border: 1px solid #E6D8C3;
+    border-radius: 6px;
+    font-size: 0.95em;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    text-overflow: ellipsis;
+}
+
+    .form-group select.rp-select:hover {
+        border-color: #C8A24C;
+    }
+
+    .form-group select.rp-select:focus {
+        outline: none;
+        border-color: #7B1E2D;
+        box-shadow: 0 0 0 3px rgba(123, 30, 45, 0.12);
+    }
+
+    /* the list that opens (browsers allow only a little styling here) */
+    .rp-select optgroup {
+        font-style: normal;
+        font-weight: 700;
+        color: #7B1E2D;
+        background-color: #F4ECE1;
+    }
+
+    .rp-select option {
+        padding: 6px 10px;
+        font-weight: 400;
+        color: #2A2023;
+        background-color: #FFFFFF;
+    }
+
+/* search box the same height as the drop-down */
+.rp-filter-search input {
+    height: 44px;
+}
+
+
+/* 17c. Attendance Reports: our own event list (built by the script in Reports/Index).
+   The browser's own list is always blue, so this one uses the site colours and font. */
+.rp-dd {
+    position: relative;
+}
+
+.rp-dd-button {
+    display: block;
+    width: 100%;
+    height: 44px;
+    padding: 0 40px 0 14px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237B1E2D' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    border: 1px solid #E6D8C3;
+    border-radius: 6px;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    font-size: 0.95em;
+    color: #2A2023;
+    text-align: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+    .rp-dd-button:hover {
+        border-color: #C8A24C;
+    }
+
+    .rp-dd-button:focus,
+    .rp-dd-open .rp-dd-button {
+        outline: none;
+        border-color: #7B1E2D;
+        box-shadow: 0 0 0 3px rgba(123, 30, 45, 0.12);
+    }
+
+.rp-dd-placeholder {
+    color: #8A7D80;
+}
+
+/* the list that opens under the box */
+.rp-dd-list {
+    display: none;
+    position: absolute;
+    z-index: 50;
+    top: 48px;
+    left: 0;
+    right: 0;
+    min-width: 320px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 0 0 6px 0;
+    background-color: #FFFDF9;
+    border: 1px solid #E6D8C3;
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(42, 32, 35, 0.16);
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+}
+
+.rp-dd-open .rp-dd-list {
+    display: block;
+}
+
+/* "Upcoming events (4)" / "Past events (7)" */
+.rp-dd-group {
+    position: sticky;
+    top: 0;
+    padding: 8px 14px 6px 14px;
+    background-color: #F4ECE1;
+    border-bottom: 1px solid #E6D8C3;
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7B1E2D;
+}
+
+.rp-dd-option {
+    padding: 9px 14px;
+    border-left: 3px solid transparent;
+    font-size: 0.92em;
+    color: #2A2023;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* the three columns: date, title, seats */
+.rp-dd-date {
+    display: inline-block;
+    width: 100px;
+    color: #6E6164;
+    font-variant-numeric: tabular-nums;
+}
+
+.rp-dd-title {
+    font-weight: 500;
+}
+
+.rp-dd-seats {
+    float: right;
+    margin-left: 14px;
+    font-size: 0.88em;
+    color: #9A7A2E;
+}
+
+.rp-dd-button .rp-dd-seats {
+    display: none;     /* the closed box shows only date and title */
+}
+
+.rp-dd-soldout .rp-dd-seats {
+    color: #7B1E2D;
+    font-weight: 600;
+}
+
+/* the event that is open now */
+.rp-dd-option.rp-dd-selected {
+    border-left-color: #C8A24C;
+    background-color: #F4ECE1;
+}
+
+    .rp-dd-option.rp-dd-selected .rp-dd-title {
+        font-weight: 600;
+    }
+
+/* mouse over / arrow keys: burgundy instead of the browser blue */
+.rp-dd-option.rp-dd-active {
+    background-color: #7B1E2D;
+    border-left-color: #C8A24C;
+}
+
+    .rp-dd-option.rp-dd-active span {
+        color: #FFFFFF;
+    }
+
+.rp-dd-empty {
+    padding: 14px;
+    color: #6E6164;
+}
+
+@media (max-width: 600px) {
+    .rp-dd-list {
+        min-width: 0;
+    }
+
+    .rp-dd-seats {
+        display: none;
+    }
+}
+
+@media print {
+    .rp-dd {
+        display: none;
+    }
+
 }

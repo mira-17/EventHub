@@ -1,0 +1,537 @@
+﻿@model EventHub.Models.AttendanceReportViewModel
+
+@{
+    ViewBag.Title = Model.Event == null ? "Attendance Reports" : "Attendees - " + Model.Event.title;
+    bool hasEvent = Model.Event != null;
+    bool isFree = hasEvent && Model.Event.price == 0;
+    bool searching = !string.IsNullOrWhiteSpace(Model.Search);
+    int no = 0;   // row number in the attendee list
+}
+
+<section class="page-header">
+    <div class="container">
+        <div class="me-breadcrumb">
+            @Html.ActionLink("Admin Dashboard", "Index", "Admin")
+            <span class="me-crumb-sep">›</span>
+            @if (hasEvent)
+            {
+                @Html.ActionLink("Attendance Reports", "Index", "Reports", new { id = "" }, null)
+                <span class="me-crumb-sep">›</span>
+                <span class="me-crumb-current">@Model.Event.title</span>
+            }
+            else
+            {
+                <span class="me-crumb-current">Attendance Reports</span>
+            }
+        </div>
+        <h1>Attendance Reports</h1>
+        <p class="lead">Pick an event to see who is coming, how full it is and how much it has earned.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="me-alert me-alert-error">@ViewBag.Error</div>
+        }
+
+        @* Event picker (GET form, so the report has its own link: /Reports?id=5) *@
+        <div class="admin-panel me-toolbar rp-toolbar">
+            @using (Html.BeginForm("Index", "Reports", FormMethod.Get, new { @class = "rp-picker-form", id = "reportForm" }))
+            {
+                <div class="form-group me-filter rp-filter-event">
+                    <label for="eventPicker">Event</label>
+                    @Html.DropDownList("id", Model.EventList, "Choose an event...", new { id = "eventPicker", @class = "rp-select" })
+                </div>
+                if (hasEvent)
+                {
+                    <div class="form-group me-filter rp-filter-search">
+                        @Html.Label("search", "Search attendees")
+                        @Html.TextBox("search", Model.Search, new { placeholder = "Name or email" })
+                    </div>
+                }
+                <div class="me-filter me-filter-buttons">
+                    <input type="submit" value="Show report" class="btn btn-primary" />
+                    @if (searching)
+                    {
+                        @Html.ActionLink("Clear search", "Index", "Reports", new { id = Model.SelectedEventId }, new { @class = "btn btn-secondary" })
+                    }
+                </div>
+            }
+            <div class="clear"></div>
+        </div>
+
+        @if (!hasEvent)
+        {
+            @* ---------- No event chosen yet: every event at a glance ---------- *@
+            <h2 class="admin-heading">All events at a glance</h2>
+
+            <div class="me-table-wrap">
+                <table class="admin-table me-table">
+                    <tr>
+                        <th>Event</th>
+                        <th>Date</th>
+                        <th>Tickets / Capacity</th>
+                        <th>Revenue</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+
+                    @if (Model.Overview.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6" class="me-empty">
+                                There are no events yet.
+                                @Html.ActionLink("Add an event", "Create", "ManageEvents")
+                            </td>
+                        </tr>
+                    }
+
+                    @foreach (var row in Model.Overview)
+                    {
+                        <tr>
+                            <td>
+                                <span class="me-title">@Html.ActionLink(row.Title, "Index", "Reports", new { id = row.EventId }, null)</span>
+                                <span class="me-sub">@row.Category</span>
+                            </td>
+                            <td class="me-num">@row.Date.ToString("dd MMM yyyy, HH:mm")</td>
+                            <td class="me-num">
+                                @row.TicketsSold / @row.Capacity
+                                <div class="me-bar">
+                                    <div class="me-bar-fill" style="width: @(row.Percent)%;"></div>
+                                </div>
+                            </td>
+                            <td class="me-num">@row.Revenue.ToString("0.00") TL</td>
+                            <td>
+                                @if (row.IsPast)
+                                {
+                                    <span class="me-badge me-badge-past">Past</span>
+                                }
+                                else if (row.TicketsSold >= row.Capacity)
+                                {
+                                    <span class="me-badge me-badge-soldout">Sold out</span>
+                                }
+                                else
+                                {
+                                    <span class="me-badge me-badge-upcoming">Upcoming</span>
+                                }
+                            </td>
+                            <td class="me-actions">
+                                @Html.ActionLink("View attendees", "Index", "Reports", new { id = row.EventId }, new { @class = "me-btn" })
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        }
+        else
+        {
+            @* ---------- The chosen event ---------- *@
+            <div class="rp-event">
+                <img class="rp-event-pic" src="@Url.Content(Model.Event.PictureUrl)" alt="@Model.Event.title" />
+                <div class="rp-event-info">
+                    <h2 class="rp-event-title">
+                        @Model.Event.title
+                        @if (Model.IsPast)
+                        {
+                            <span class="me-badge me-badge-past">Past</span>
+                        }
+                        else if (Model.SeatsLeft == 0)
+                        {
+                            <span class="me-badge me-badge-soldout">Sold out</span>
+                        }
+                        else
+                        {
+                            <span class="me-badge me-badge-upcoming">Upcoming</span>
+                        }
+                    </h2>
+                    <p class="rp-event-meta">
+                        @Html.DisplayFor(m => m.Event.Category.name)
+                        <span class="me-crumb-sep">·</span>
+                        @Html.DisplayFor(m => m.Event.event_date)
+                        <span class="me-crumb-sep">·</span>
+                        @Html.DisplayFor(m => m.Event.Venue.name)
+                        <span class="me-crumb-sep">·</span>
+                        @if (isFree)
+                        {
+                            <span>Free</span>
+                        }
+                        else
+                        {
+                            @Html.DisplayFor(m => m.Event.price)<span> per ticket</span>
+                        }
+                    </p>
+                    <div class="rp-event-links">
+                        @Html.ActionLink("Event details", "Details", "ManageEvents", new { id = Model.Event.event_id }, new { @class = "me-back-link" })
+                        <span class="me-crumb-sep">|</span>
+                        @Html.ActionLink("Edit event", "Edit", "ManageEvents", new { id = Model.Event.event_id }, new { @class = "me-back-link" })
+                    </div>
+                </div>
+                <div class="clear"></div>
+            </div>
+
+            @* Summary numbers (same cards as the Admin Dashboard) *@
+            <div class="admin-stats rp-stats">
+                <div class="stat-card">
+                    <div class="stat-number">@Html.DisplayFor(m => m.AttendeeCount)</div>
+                    <div class="stat-label">@Html.DisplayNameFor(m => m.AttendeeCount)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">@Model.TicketsSold<span class="rp-of"> / @Model.Event.capacity</span></div>
+                    <div class="stat-label">@Html.DisplayNameFor(m => m.TicketsSold)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">@Model.CapacityPercent%</div>
+                    <div class="stat-label">@Html.DisplayNameFor(m => m.CapacityPercent)</div>
+                    <div class="me-bar rp-stat-bar">
+                        <div class="me-bar-fill" style="width: @(Model.CapacityPercent)%;"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">@Html.DisplayFor(m => m.SeatsLeft)</div>
+                    <div class="stat-label">@Html.DisplayNameFor(m => m.SeatsLeft)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number rp-money">@Html.DisplayFor(m => m.Revenue)</div>
+                    <div class="stat-label">@Html.DisplayNameFor(m => m.Revenue)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">@Html.DisplayFor(m => m.CancelledCount)</div>
+                    <div class="stat-label">@Html.DisplayNameFor(m => m.CancelledCount) tickets</div>
+                </div>
+                <div class="clear"></div>
+            </div>
+
+            @* ---------- Attendee list ---------- *@
+            <div class="rp-list-head">
+                <h2 class="admin-heading">Attendee list</h2>
+                <div class="rp-list-actions">
+                    @Html.ActionLink("Download CSV", "Export", "Reports", new { id = Model.Event.event_id }, new { @class = "btn btn-secondary" })
+                    <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+                </div>
+                <div class="clear"></div>
+            </div>
+
+            <p class="me-count">
+                @if (searching)
+                {
+                    <span>@Model.Attendees.Count of @Model.AttendeeCount @(Model.AttendeeCount == 1 ? "attendee" : "attendees") match "@Model.Search"</span>
+                }
+                else
+                {
+                    <span>@Model.AttendeeCount @(Model.AttendeeCount == 1 ? "attendee" : "attendees") with @Model.TicketsSold @(Model.TicketsSold == 1 ? "ticket" : "tickets")</span>
+                }
+            </p>
+
+            <div class="me-table-wrap">
+                <table class="admin-table me-table rp-table">
+                    <tr>
+                        <th class="rp-col-no">#</th>
+                        <th>Attendee</th>
+                        <th class="rp-col-phone">Phone</th>
+                        @if (!isFree)
+                        {
+                            <th>Seats</th>
+                        }
+                        <th>Tickets</th>
+                        @if (!isFree)
+                        {
+                            <th>Paid</th>
+                        }
+                        <th>Payment</th>
+                        <th class="rp-col-date">Booked on</th>
+                    </tr>
+
+                    @if (Model.Attendees.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="8" class="me-empty">
+                                @if (searching)
+                                {
+                                    <span>No attendee matches your search.</span>
+                                    @Html.ActionLink("Show everyone", "Index", "Reports", new { id = Model.Event.event_id }, null)
+                                }
+                                else
+                                {
+                                    <span>Nobody has booked this event yet.</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+
+                    @foreach (var a in Model.Attendees)
+                    {
+                        no++;
+                        <tr>
+                            <td class="me-num rp-col-no">@no</td>
+                            <td>
+                                <span class="me-title">@a.Name</span>
+                                @if (!string.IsNullOrEmpty(a.Email))
+                                {
+                                    <a class="me-sub" href="mailto:@a.Email">@a.Email</a>
+                                }
+                            </td>
+                            <td class="me-num rp-col-phone">@(string.IsNullOrEmpty(a.Phone) ? "—" : a.Phone)</td>
+                            @if (!isFree)
+                            {
+                                <td class="rp-seats">@(string.IsNullOrEmpty(a.Seats) ? "—" : a.Seats)</td>
+                            }
+                            <td class="me-num">@a.Tickets</td>
+                            @if (!isFree)
+                            {
+                                <td class="me-num">@a.AmountPaid.ToString("0.00") TL</td>
+                            }
+                            <td>
+                                @if (a.PaymentStatus == "Paid")
+                                {
+                                    <span class="me-badge rp-badge-paid">Paid</span>
+                                }
+                                else if (a.PaymentStatus == "Free")
+                                {
+                                    <span class="me-badge me-badge-upcoming">Free</span>
+                                }
+                                else
+                                {
+                                    <span class="me-badge rp-badge-unpaid">@a.PaymentStatus</span>
+                                }
+                            </td>
+                            <td class="me-num rp-col-date">@a.BookedOn.ToString("dd MMM yyyy, HH:mm")</td>
+                        </tr>
+                    }
+
+                    @if (Model.Attendees.Count > 0)
+                    {
+                        <tr class="rp-total">
+                            <td class="rp-col-no"></td>
+                            <td>Total</td>
+                            <td class="rp-col-phone"></td>
+                            @if (!isFree)
+                            {
+                                <td></td>
+                            }
+                            <td class="me-num">@(Model.Attendees.Sum(a => a.Tickets))</td>
+                            @if (!isFree)
+                            {
+                                <td class="me-num">@(Model.Attendees.Sum(a => a.AmountPaid).ToString("0.00")) TL</td>
+                            }
+                            <td></td>
+                            <td class="rp-col-date"></td>
+                        </tr>
+                    }
+                </table>
+            </div>
+
+            @* ---------- Cancelled bookings (only when there are some) ---------- *@
+            if (Model.CancelledAttendees.Count > 0)
+            {
+                <h2 class="admin-heading rp-heading-small">Cancelled bookings</h2>
+                <div class="me-table-wrap">
+                    <table class="admin-table me-table rp-table rp-table-cancelled">
+                        <tr>
+                            <th>Attendee</th>
+                            @if (!isFree)
+                            {
+                                <th>Seats</th>
+                            }
+                            <th>Tickets</th>
+                            <th class="rp-col-date">Booked on</th>
+                        </tr>
+                        @foreach (var a in Model.CancelledAttendees)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="me-title">@a.Name</span>
+                                    <span class="me-sub">@a.Email</span>
+                                </td>
+                                @if (!isFree)
+                                {
+                                    <td class="rp-seats">@(string.IsNullOrEmpty(a.Seats) ? "—" : a.Seats)</td>
+                                }
+                                <td class="me-num">@a.Tickets</td>
+                                <td class="me-num rp-col-date">@a.BookedOn.ToString("dd MMM yyyy, HH:mm")</td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            }
+        }
+
+        <div class="me-page-nav">
+            @if (hasEvent)
+            {
+                @Html.ActionLink("← All events", "Index", "Reports", new { id = "" }, new { @class = "me-back-link" })
+                <span class="me-crumb-sep">|</span>
+                @Html.ActionLink("Manage Events", "Index", "ManageEvents", null, new { @class = "me-back-link" })
+                <span class="me-crumb-sep">|</span>
+                @Html.ActionLink("Admin Dashboard", "Index", "Admin", null, new { @class = "me-back-link" })
+            }
+            else
+            {
+                @Html.ActionLink("← Back to Admin Dashboard", "Index", "Admin", null, new { @class = "btn btn-secondary" })
+            }
+        </div>
+
+    </div>
+</section>
+
+@section scripts {
+    <script>
+        // Event picker: the browser's own drop-down list can't be coloured (it is always blue on Windows),
+        // so we build our own list in the site's colours and font from the <select>.
+        // The <select> stays in the form (hidden) and is what gets sent, so the page also works without JavaScript.
+        (function () {
+            var select = document.getElementById("eventPicker");
+            var form = document.getElementById("reportForm");
+            if (!select || !form) { return; }
+
+            var wrap = document.createElement("div");
+            wrap.className = "rp-dd";
+
+            var button = document.createElement("button");
+            button.type = "button";
+            button.id = "eventPickerButton";
+            button.className = "rp-dd-button";
+            button.setAttribute("aria-haspopup", "listbox");
+            button.setAttribute("aria-expanded", "false");
+
+            var list = document.createElement("div");
+            list.className = "rp-dd-list";
+            list.setAttribute("role", "listbox");
+
+            var options = [];      // the clickable rows, in order
+            var active = -1;       // row marked by the arrow keys
+
+            // "05 Dec 2026  ·  Jazz Night  ·  12 / 50 booked" -> three columns
+            function fillParts(target, text) {
+                var parts = text.split("  ·  ");
+                target.innerHTML = "";
+                if (parts.length < 3) {
+                    var only = document.createElement("span");
+                    only.className = "rp-dd-title";
+                    only.textContent = text;
+                    target.appendChild(only);
+                    return;
+                }
+                var names = ["rp-dd-date", "rp-dd-title", "rp-dd-seats"];
+                for (var i = 0; i < 3; i++) {
+                    var span = document.createElement("span");
+                    span.className = names[i];
+                    span.textContent = parts[i];
+                    target.appendChild(span);
+                }
+            }
+
+            function addOption(opt) {
+                if (opt.value === "") { return; }     // the "Choose an event..." line
+                var row = document.createElement("div");
+                row.className = "rp-dd-option" + (opt.selected ? " rp-dd-selected" : "");
+                row.setAttribute("role", "option");
+                row.setAttribute("data-value", opt.value);
+                fillParts(row, opt.text);
+                if (opt.text.indexOf("Sold out") >= 0) { row.className += " rp-dd-soldout"; }
+                row.onclick = function () { choose(opt.value); };
+                row.onmouseenter = function () { setActive(options.indexOf(row)); };
+                list.appendChild(row);
+                options.push(row);
+            }
+
+            for (var c = 0; c < select.children.length; c++) {
+                var child = select.children[c];
+                if (child.tagName === "OPTGROUP") {
+                    var head = document.createElement("div");
+                    head.className = "rp-dd-group";
+                    head.textContent = child.label;
+                    list.appendChild(head);
+                    for (var o = 0; o < child.children.length; o++) { addOption(child.children[o]); }
+                } else {
+                    addOption(child);
+                }
+            }
+
+            if (options.length === 0) {
+                var empty = document.createElement("div");
+                empty.className = "rp-dd-empty";
+                empty.textContent = "There are no events yet.";
+                list.appendChild(empty);
+            }
+
+            // text on the closed box
+            var current = select.options[select.selectedIndex];
+            if (current && current.value !== "") {
+                fillParts(button, current.text);
+            } else {
+                var placeholder = document.createElement("span");
+                placeholder.className = "rp-dd-placeholder";
+                placeholder.textContent = "Choose an event...";
+                button.appendChild(placeholder);
+            }
+
+            function open() {
+                wrap.className = "rp-dd rp-dd-open";
+                button.setAttribute("aria-expanded", "true");
+                var sel = list.querySelector(".rp-dd-selected");
+                setActive(sel ? options.indexOf(sel) : 0);
+            }
+
+            function close() {
+                wrap.className = "rp-dd";
+                button.setAttribute("aria-expanded", "false");
+            }
+
+            function setActive(index) {
+                if (index < 0 || index >= options.length) { return; }
+                if (active >= 0) { options[active].className = options[active].className.replace(" rp-dd-active", ""); }
+                active = index;
+                options[active].className += " rp-dd-active";
+                // keep the marked row in view
+                var row = options[active];
+                if (row.offsetTop < list.scrollTop + 30) { list.scrollTop = row.offsetTop - 30; }
+                else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) {
+                    list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight;
+                }
+            }
+
+            function choose(value) {
+                select.value = value;
+                var search = document.getElementById("search");
+                if (search) { search.value = ""; }   // new event = new search
+                close();
+                form.submit();
+            }
+
+            button.onclick = function () {
+                if (wrap.className.indexOf("rp-dd-open") >= 0) { close(); } else { open(); }
+            };
+
+            button.onkeydown = function (e) {
+                var isOpen = wrap.className.indexOf("rp-dd-open") >= 0;
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (!isOpen) { open(); return; }
+                    setActive(active + (e.key === "ArrowDown" ? 1 : -1));
+                } else if (e.key === "Enter" && isOpen && active >= 0) {
+                    e.preventDefault();
+                    choose(options[active].getAttribute("data-value"));
+                } else if (e.key === "Escape" || e.key === "Tab") {
+                    close();
+                }
+            };
+
+            // click anywhere else closes the list
+            document.addEventListener("click", function (e) {
+                if (!wrap.contains(e.target)) { close(); }
+            });
+
+            select.style.display = "none";
+            select.parentNode.insertBefore(wrap, select);
+            wrap.appendChild(button);
+            wrap.appendChild(list);
+
+            // the "Event" label now points at the new box
+            var label = document.querySelector('label[for="eventPicker"]');
+            if (label) { label.setAttribute("for", "eventPickerButton"); }
+        })();
+    </script>
+}
