@@ -77,7 +77,21 @@ namespace EventHub.Controllers
             switch (result)
             {
                 case SignInStatus.Success:
-                    return RedirectToLocal(returnUrl);
+                    // Back to the page the user tried to open before logging in (e.g. Event Details)
+                    if (Url.IsLocalUrl(returnUrl))
+                    {
+                        return Redirect(returnUrl);
+                    }
+
+                    // Week 11 slide 14: send each role to its own start page.
+                    // User.IsInRole does not work yet in this request (the login cookie is
+                    // only read on the next request), so we ask the UserManager instead.
+                    var signedInUser = await UserManager.FindByEmailAsync(model.Email);
+                    if (await UserManager.IsInRoleAsync(signedInUser.Id, MyConstants.RoleAdmin))
+                    {
+                        return RedirectToAction("Index", "Admin");
+                    }
+                    return RedirectToAction("Index", "Home");
                 case SignInStatus.LockedOut:
                     return View("Lockout");
                 case SignInStatus.RequiresVerification:
@@ -113,9 +127,9 @@ namespace EventHub.Controllers
                 return View(model);
             }
 
-            // The following code protects for brute force attacks against the two factor codes. 
-            // If a user enters incorrect codes for a specified amount of time then the user account 
-            // will be locked out for a specified amount of time. 
+            // The following code protects for brute force attacks against the two factor codes.
+            // If a user enters incorrect codes for a specified amount of time then the user account
+            // will be locked out for a specified amount of time.
             // You can configure the account lockout settings in IdentityConfig
             var result = await SignInManager.TwoFactorSignInAsync(model.Provider, model.Code, isPersistent: model.RememberMe, rememberBrowser: model.RememberBrowser);
             switch (result)

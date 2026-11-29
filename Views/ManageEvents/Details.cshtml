@@ -1,0 +1,91 @@
+﻿@model EventHub.Models.Event
+
+@{
+    ViewBag.Title = "Event Details";
+}
+
+<section class="page-header">
+    <div class="container">
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> @Html.ActionLink("Manage Events", "Index", "ManageEvents") <span class="me-crumb-sep">›</span> <span class="me-crumb-current">@Model.title</span></div>
+        <h1>@Html.DisplayFor(m => m.title)</h1>
+        <p class="lead">@Html.DisplayFor(m => m.Category.name) · @Html.DisplayFor(m => m.Venue.name)</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="me-details">
+            <div class="me-details-photo">
+                <img src="@Url.Content(Model.PictureUrl)" alt="@Model.title" />
+            </div>
+
+            <div class="me-details-info">
+                <table class="me-details-table">
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.title)</th>
+                        <td>@Html.DisplayFor(m => m.title)</td>
+                    </tr>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.category_id)</th>
+                        <td>@Html.DisplayFor(m => m.Category.name)</td>
+                    </tr>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.description)</th>
+                        <td>@Html.DisplayFor(m => m.description)</td>
+                    </tr>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.event_date)</th>
+                        <td class="me-num">@Html.DisplayFor(m => m.event_date)</td>
+                    </tr>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.venue_id)</th>
+                        <td>@Html.DisplayFor(m => m.Venue.name) (@Html.DisplayFor(m => m.Venue.capacity) seats)</td>
+                    </tr>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.price)</th>
+                        <td class="me-num">
+                            @if (Model.price == 0)
+                            {
+                                <span>Free</span>
+                            }
+                            else
+                            {
+                                @Html.DisplayFor(m => m.price)
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.capacity)</th>
+                        <td class="me-num">@Html.DisplayFor(m => m.capacity)</td>
+                    </tr>
+                    <tr>
+                        <th>Registered</th>
+                        <td class="me-num">@ViewBag.Registered</td>
+                    </tr>
+                    <tr>
+                        <th>Seats left</th>
+                        <td class="me-num">@ViewBag.SeatsLeft</td>
+                    </tr>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.user_id)</th>
+                        <td>@ViewBag.CreatedBy</td>
+                    </tr>
+                </table>
+
+                <div class="me-details-buttons">
+                    @Html.ActionLink("Edit", "Edit", "ManageEvents", new { id = Model.event_id }, new { @class = "btn btn-primary" })
+                    @Html.ActionLink("Delete", "Delete", "ManageEvents", new { id = Model.event_id }, new { @class = "btn btn-secondary" })
+                    @* Alla's Attendance Reports page *@
+                    @Html.ActionLink("View attendees", "Index", "Reports", new { id = Model.event_id }, new { @class = "btn btn-secondary" })
+                </div>
+
+                <div class="me-page-nav">
+                    @Html.ActionLink("← Back to Manage Events", "Index", "ManageEvents", null, new { @class = "me-back-link" })
+                    <span class="me-crumb-sep">|</span>
+                    @Html.ActionLink("Admin Dashboard", "Index", "Admin", null, new { @class = "me-back-link" })
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+</section>

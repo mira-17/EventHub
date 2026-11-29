@@ -1,4 +1,4 @@
-@model EventHub.Models.Event
+﻿@model EventHub.Models.Event
 @{
     ViewBag.Title = Model.title;
 
@@ -8,15 +8,6 @@
     bool isFree = Model.price == 0;
     bool soldOut = seatsLeft <= 0;
 
-    string img;
-    switch (Model.Category.name)
-    {
-        case "Concerts": img = "concert.jpg"; break;
-        case "Workshops": img = "workshop.jpg"; break;
-        case "Seminars": img = "seminar.jpg"; break;
-        case "Theatre": img = "theatre.jpg"; break;
-        default: img = Model.Category.name.ToLower().Replace(" ", "-") + ".jpg"; break;
-    }
 }
 
 <div class="page-header">
@@ -32,7 +23,7 @@
 
             <div class="details-main">
                 <div class="details-photo">
-                    <img class="rounded-image" src="~/Content/images/@img" alt="@Model.title" />
+                    <img class="rounded-image" src="@Url.Content(Model.PictureUrl)" alt="@Model.title" />
                 </div>
                 <p class="details-description">@Model.description</p>
             </div>
