@@ -1,0 +1,43 @@
+@model EventHub.Models.ContactMessage
+@{
+    ViewBag.Title = "Delete Message";
+}
+
+<div class="page-header">
+    <div class="container">
+        <p class="eyebrow">ADMIN</p>
+        <h1>Delete message</h1>
+        <p class="lead">Are you sure you want to delete this message? This cannot be undone.</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="form-card admin-card">
+
+            <table class="details-table">
+                <tr>
+                    <th>NAME</th>
+                    <td>@Html.DisplayFor(m => m.name)</td>
+                </tr>
+                <tr>
+                    <th>SUBJECT</th>
+                    <td>@Html.DisplayFor(m => m.subject)</td>
+                </tr>
+                <tr>
+                    <th>DATE</th>
+                    <td>@Model.sent_at.ToString("dd MMMM yyyy, HH:mm")</td>
+                </tr>
+            </table>
+
+            @using (Html.BeginForm("Delete", "Messages", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.message_id)
+
+                <input type="submit" value="Yes, delete" class="btn btn-primary btn-danger" />
+                @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-secondary" })
+            }
+        </div>
+    </div>
+</section>

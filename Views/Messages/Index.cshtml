@@ -1,0 +1,53 @@
+@model IEnumerable<EventHub.Models.ContactMessage>
+@{
+    ViewBag.Title = "Messages";
+}
+
+<div class="page-header">
+    <div class="container">
+        <p class="eyebrow">ADMIN</p>
+        <h1>Messages Inbox</h1>
+        <p class="lead">Messages sent through the contact form.</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+
+        @if (TempData["Notice"] != null)
+        {
+            <p class="notice-msg">@TempData["Notice"]</p>
+        }
+
+        @if (!Model.Any())
+        {
+            <p class="empty-msg">Your inbox is empty.</p>
+        }
+        else
+        {
+            <table class="admin-table">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.name)</td>
+                        <td>@Html.DisplayFor(modelItem => item.email)</td>
+                        <td>@Html.DisplayFor(modelItem => item.subject)</td>
+                        <td>@item.sent_at.ToString("dd MMM yyyy, HH:mm")</td>
+                        <td class="admin-actions">
+                            @Html.ActionLink("Open", "Details", new { id = item.message_id }, new { @class = "btn btn-secondary" })
+                            @Html.ActionLink("Delete", "Delete", new { id = item.message_id }, new { @class = "btn btn-secondary btn-danger" })
+                        </td>
+                    </tr>
+                }
+            </table>
+        }
+    </div>
+</section>
