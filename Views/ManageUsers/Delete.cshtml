@@ -1,0 +1,69 @@
+@model EventHub.Models.UserListItem
+
+@{
+    ViewBag.Title = "Delete User";
+    string name = string.IsNullOrEmpty(Model.FullName) ? Model.Email : Model.FullName;
+}
+
+<section class="page-header">
+    <div class="container">
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> @Html.ActionLink("Manage Users", "Index", "ManageUsers") <span class="me-crumb-sep">›</span> <span class="me-crumb-current">Delete</span></div>
+        <h1>Delete User</h1>
+        <p class="lead">Check the user below before you delete the account.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="form-card me-form-card me-delete-card">
+            <h2 class="admin-heading me-form-title">@name</h2>
+
+            <table class="me-details-table">
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.Email)</th>
+                    <td>@Html.DisplayFor(m => m.Email)</td>
+                </tr>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.Phone)</th>
+                    <td class="me-num">@(string.IsNullOrEmpty(Model.Phone) ? "-" : Model.Phone)</td>
+                </tr>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.Role)</th>
+                    <td>@(string.IsNullOrEmpty(Model.Role) ? "No role" : Model.Role)</td>
+                </tr>
+                <tr>
+                    <th>Events created</th>
+                    <td class="me-num">@Model.EventCount</td>
+                </tr>
+                <tr>
+                    <th>Registrations</th>
+                    <td class="me-num">@Model.RegistrationCount</td>
+                </tr>
+            </table>
+
+            @if (ViewBag.Error != null)
+            {
+                @* Blocked: events or registrations, own account, or the only admin. No delete button. *@
+                <div class="me-alert me-alert-error">@ViewBag.Error</div>
+                <div class="me-form-buttons">
+                    @Html.ActionLink("Edit this user", "Edit", "ManageUsers", new { id = Model.Id }, new { @class = "btn btn-secondary" })
+                    @Html.ActionLink("Back to Manage Users", "Index", "ManageUsers", null, new { @class = "btn btn-secondary" })
+                </div>
+            }
+            else
+            {
+                <p class="me-warning">Are you sure you want to delete this account? This can't be undone.</p>
+
+                using (Html.BeginForm("Delete", "ManageUsers", new { id = Model.Id }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="me-form-buttons">
+                        <input type="submit" value="Delete User" class="btn me-btn-delete" />
+                        @Html.ActionLink("Cancel", "Index", "ManageUsers", null, new { @class = "btn btn-secondary" })
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
