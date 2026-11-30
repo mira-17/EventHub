@@ -1,0 +1,86 @@
+@model EventHub.Models.UserEditViewModel
+
+@{
+    ViewBag.Title = "Edit User";
+}
+
+<section class="page-header">
+    <div class="container">
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> @Html.ActionLink("Manage Users", "Index", "ManageUsers") <span class="me-crumb-sep">›</span> <span class="me-crumb-current">Edit</span></div>
+        <h1>Edit User</h1>
+        <p class="lead">Change the details below. Leave the password empty to keep the current one.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="form-card me-form-card">
+            <h2 class="admin-heading me-form-title">Edit User: @(Model.FullName ?? Model.Email)</h2>
+            <p class="me-info-line">
+                @Model.EventCount @(Model.EventCount == 1 ? "event" : "events") created
+                · @Model.RegistrationCount @(Model.RegistrationCount == 1 ? "registration" : "registrations")
+            </p>
+
+            @using (Html.BeginForm("Edit", "ManageUsers", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.Id)
+
+                <div class="error-msg">
+                    @Html.ValidationSummary(true)
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.FullName)
+                    @Html.TextBoxFor(m => m.FullName, new { placeholder = "e.g. John Doe" })
+                    <div class="error-msg">@Html.ValidationMessageFor(m => m.FullName)</div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Email)
+                    @Html.TextBoxFor(m => m.Email, new { type = "email" })
+                    <span class="me-hint">The user logs in with this email</span>
+                    <div class="error-msg">@Html.ValidationMessageFor(m => m.Email)</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group form-half">
+                        @Html.LabelFor(m => m.Phone)
+                        @Html.TextBoxFor(m => m.Phone, new { placeholder = "05XXXXXXXXX" })
+                        <div class="error-msg">@Html.ValidationMessageFor(m => m.Phone)</div>
+                    </div>
+
+                    <div class="form-group form-half">
+                        @Html.LabelFor(m => m.Role)
+                        @Html.DropDownListFor(m => m.Role, (SelectList)ViewBag.RoleList, "Choose a role")
+                        <div class="error-msg">@Html.ValidationMessageFor(m => m.Role)</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group form-half">
+                        @Html.LabelFor(m => m.NewPassword)
+                        @Html.PasswordFor(m => m.NewPassword)
+                        <span class="me-hint">Leave empty to keep the current password</span>
+                        <div class="error-msg">@Html.ValidationMessageFor(m => m.NewPassword)</div>
+                    </div>
+
+                    <div class="form-group form-half">
+                        @Html.LabelFor(m => m.ConfirmNewPassword)
+                        @Html.PasswordFor(m => m.ConfirmNewPassword)
+                        <div class="error-msg">@Html.ValidationMessageFor(m => m.ConfirmNewPassword)</div>
+                    </div>
+                </div>
+
+                <div class="me-form-buttons">
+                    <input type="submit" value="Save User" class="btn btn-primary" />
+                    @Html.ActionLink("Cancel", "Index", "ManageUsers", null, new { @class = "btn btn-secondary" })
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

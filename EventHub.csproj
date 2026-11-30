@@ -166,6 +166,7 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\MessagesController.cs" />
     <Compile Include="Controllers\ManageEventsController.cs" />
+    <Compile Include="Controllers\ManageUsersController.cs" />
     <Compile Include="Controllers\ProfileController.cs" />
     <Compile Include="Controllers\ReportsController.cs" />
     <Compile Include="Controllers\RegistrationsController.cs" />
@@ -178,12 +179,12 @@
     <Compile Include="Models\categorie.cs" />
     <Compile Include="Models\ConfirmationViewModel.cs" />
     <Compile Include="Models\ContactMessage.cs" />
-    <Compile Include="Models\ContractMessage.cs" />
     <Compile Include="Models\DashboardViewModel.cs" />
  
     <Compile Include="Models\event.cs" />
     <Compile Include="Models\EventHubDB.cs" />
     <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\ManageUsersViewModels.cs" />
     <Compile Include="Models\MyConstants.cs" />
     <Compile Include="Models\payment.cs" />
     <Compile Include="Models\PaymentViewModel.cs" />
@@ -285,6 +286,10 @@
     <Content Include="Views\Admin\Index.cshtml" />
 
     <Content Include="Views\ManageEvents\Index.cshtml" />
+    <Content Include="Views\ManageUsers\Index.cshtml" />
+    <Content Include="Views\ManageUsers\Create.cshtml" />
+    <Content Include="Views\ManageUsers\Edit.cshtml" />
+    <Content Include="Views\ManageUsers\Delete.cshtml" />
     <Content Include="Views\ManageEvents\Create.cshtml" />
     <Content Include="Views\ManageEvents\Edit.cshtml" />
     <Content Include="Views\ManageEvents\Details.cshtml" />

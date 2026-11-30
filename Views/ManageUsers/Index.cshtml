@@ -1,0 +1,116 @@
+@model EventHub.Models.ManageUsersIndexViewModel
+
+@{
+    ViewBag.Title = "Manage Users";
+}
+
+<section class="page-header">
+    <div class="container">
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> <span class="me-crumb-current">Manage Users</span></div>
+        <h1>Manage Users</h1>
+        <p class="lead">Add, edit and remove user accounts. A user who has events or registrations can't be deleted.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        @if (ViewBag.Success != null)
+        {
+            <div class="me-alert me-alert-success">@ViewBag.Success</div>
+        }
+
+        @* Toolbar: search and role filter on the left, Add User on the right *@
+        <div class="admin-panel me-toolbar">
+            @Html.ActionLink("+ Add User", "Create", "ManageUsers", null, new { @class = "btn btn-primary me-add-btn" })
+
+            @using (Html.BeginForm("Index", "ManageUsers", FormMethod.Get, new { @class = "me-filter-form" }))
+            {
+                <div class="form-group me-filter me-filter-wide">
+                    @Html.Label("searchString", "Keyword")
+                    @Html.TextBox("searchString", Model.SearchString, new { placeholder = "Name or email" })
+                </div>
+                <div class="form-group me-filter">
+                    @Html.Label("roleFilter", "Role")
+                    @Html.DropDownList("roleFilter", Model.RoleOptions)
+                </div>
+                <div class="me-filter me-filter-buttons">
+                    <input type="submit" value="Search" class="btn btn-primary" />
+                    @Html.ActionLink("Reset", "Index", "ManageUsers", null, new { @class = "btn btn-secondary" })
+                </div>
+            }
+            <div class="clear"></div>
+        </div>
+
+        <p class="me-count">
+            Showing @Model.Users.Count @(Model.Users.Count == 1 ? "user" : "users")
+            · @Model.TotalUsers in total: @Model.AdminCount @(Model.AdminCount == 1 ? "admin" : "admins"),
+            @Model.AttendeeCount @(Model.AttendeeCount == 1 ? "attendee" : "attendees")
+        </p>
+
+        <div class="me-table-wrap">
+            <table class="admin-table me-table">
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Events</th>
+                    <th>Registrations</th>
+                    <th>Actions</th>
+                </tr>
+
+                @if (!Model.Users.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="me-empty">
+                            No users match your search.
+                            @Html.ActionLink("Clear the filters", "Index", "ManageUsers")
+                        </td>
+                    </tr>
+                }
+
+                @foreach (var item in Model.Users)
+                {
+                    <tr>
+                        <td>
+                            <span class="me-title">
+                                @(string.IsNullOrEmpty(item.FullName) ? item.Email : item.FullName)
+                                @if (item.IsCurrentUser)
+                                {
+                                    <span class="me-badge me-badge-past">You</span>
+                                }
+                            </span>
+                            <span class="me-sub">@item.Email</span>
+                        </td>
+                        <td class="me-num">@(string.IsNullOrEmpty(item.Phone) ? "-" : item.Phone)</td>
+                        <td>
+                            @if (item.Role == EventHub.Models.MyConstants.RoleAdmin)
+                            {
+                                <span class="me-badge me-badge-soldout">Admin</span>
+                            }
+                            else if (item.Role == EventHub.Models.MyConstants.RoleAttendee)
+                            {
+                                <span class="me-badge me-badge-upcoming">Attendee</span>
+                            }
+                            else
+                            {
+                                <span class="me-badge me-badge-past">No role</span>
+                            }
+                        </td>
+                        <td class="me-num">@item.EventCount</td>
+                        <td class="me-num">@item.RegistrationCount</td>
+                        <td class="me-actions">
+                            @Html.ActionLink("Edit", "Edit", "ManageUsers", new { id = item.Id }, new { @class = "me-btn" })
+                            @Html.ActionLink("Delete", "Delete", "ManageUsers", new { id = item.Id }, new { @class = "me-btn me-btn-danger", title = item.CanDelete ? "Delete this user" : item.DeleteBlockedReason })
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+        <div class="me-page-nav">
+            @Html.ActionLink("← Back to Admin Dashboard", "Index", "Admin", null, new { @class = "btn btn-secondary" })
+        </div>
+
+    </div>
+</section>
