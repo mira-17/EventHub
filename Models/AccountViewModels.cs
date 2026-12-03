@@ -55,7 +55,7 @@ namespace EventHub.Models
     {
         [Required(ErrorMessage = "{0} is required")]
         [StringLength(100, MinimumLength = 3, ErrorMessage = "{0} must be between {2} and {1} characters")]
-s        [RegularExpression(@"^[A-Z][a-z]+( [A-Z][a-z]+)*$",
+        [RegularExpression(@"^[A-Z][a-z]+( [A-Z][a-z]+)*$",
             ErrorMessage = "Each word must start with a capital letter followed by small letters, e.g. John Doe")]
         [Display(Name = "Full Name")]
         public string FullName { get; set; }
