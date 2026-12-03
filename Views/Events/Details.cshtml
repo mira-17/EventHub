@@ -8,6 +8,8 @@
     bool isFree = Model.price == 0;
     bool soldOut = seatsLeft <= 0;
 
+    bool isAdmin = User.IsInRole(EventHub.Models.MyConstants.RoleAdmin);
+
 }
 
 <div class="page-header">
@@ -72,11 +74,16 @@
 
                     @if (isPast)
                     {
-                        <input type="button" class="btn btn-disabled btn-block" value="EVENT HAS PASSED" disabled="disabled" />
+                        <input type="button" class="btn btn-disabled btn-block" value="Event Has Passed" disabled="disabled" />
+                    }
+                    else if (isAdmin)
+                    {
+                        <input type="button" class="btn btn-disabled btn-block" value="Admins can't book " disabled="disabled" />
+                        <p class="details-back">@Html.ActionLink("Edit in Manage Events", "Edit", "ManageEvents", new { id = Model.event_id }, null)</p>
                     }
                     else if (alreadyRegistered)
                     {
-                        <input type="button" class="btn btn-disabled btn-block" value="YOU ARE REGISTERED" disabled="disabled" />
+                        <input type="button" class="btn btn-disabled btn-block" value="You Are Registered" disabled="disabled" />
                         <p class="details-back">@Html.ActionLink("View my registrations", "MyRegistrations", "Registrations")</p>
                     }
                     else if (soldOut)
@@ -94,7 +101,7 @@
                     }
                     else
                     {
-                        @Html.ActionLink("SELECT SEATS", "SelectSeats", "Booking", new { id = Model.event_id }, new { @class = "btn btn-primary btn-lg btn-block" })
+                        @Html.ActionLink("Select Seats", "SelectSeats", "Booking", new { id = Model.event_id }, new { @class = "btn btn-primary btn-lg btn-block" })
                     }
 
                     <p class="details-back">@Html.ActionLink("Back to events", "Index", "Events")</p>

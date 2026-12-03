@@ -10,7 +10,6 @@ namespace EventHub.Controllers
     {
         private EventHubDB db = new EventHubDB();
 
-        // Home page: the next 4 upcoming events from the database (Stage 7)
         public ActionResult Index()
         {
             var featured = db.Events
@@ -29,13 +28,15 @@ namespace EventHub.Controllers
             return View();
         }
 
-        // Shows the empty form
-        public ActionResult Contact()
+        // GET: /Home/Contact?sent=yes 
+        public ActionResult Contact(string sent)
         {
+            if (sent == "yes")
+                ViewBag.Success = "Your message has been received. We will contact you shortly.";
+
             return View();
         }
 
-        // Receives the submitted form (like Lab 09)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Contact(ContactMessage msg)
@@ -43,16 +44,13 @@ namespace EventHub.Controllers
             if (ModelState.IsValid)
             {
                 msg.sent_at = DateTime.Now;
-                db.ContactMessages.Add(msg);
+                db.ContactMessages.Add(msg);    
                 db.SaveChanges();
 
-                // Redirect after saving, so refreshing the page cannot send the same message again.
-                // TempData keeps the success text for the next page only.
-                TempData["Success"] = "Your message has been received. We will contact you shortly.";
-                return RedirectToAction("Contact");
+                return RedirectToAction("Contact", new { sent = "yes" });
             }
 
-            return View(msg);   // stay on the form and show the errors
+            return View(msg);   
         }
 
         protected override void Dispose(bool disposing)

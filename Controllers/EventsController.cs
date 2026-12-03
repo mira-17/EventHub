@@ -12,8 +12,7 @@ namespace EventHub.Controllers
     {
         private EventHubDB db = new EventHubDB();
 
-        // GET: /Events?searchString=jazz&categoryId=2
-        public ActionResult Index(string searchString, int? categoryId)
+         public ActionResult Index(string searchString, int? categoryId)
         {
             var events = db.Events
                            .Include(e => e.Category)
@@ -32,13 +31,20 @@ namespace EventHub.Controllers
                 events = events.Where(e => e.category_id == categoryId.Value);
             }
 
+            var list = events.OrderBy(e => e.event_date).ToList();
+
+            if (Request.IsAjaxRequest())
+            {
+                return PartialView("_EventList", list);
+            }
+
             ViewBag.Categories = new SelectList(
                 db.Categories.OrderBy(c => c.name),
                 "category_id", "name", categoryId);
 
             ViewBag.CurrentFilter = searchString;
 
-            return View(events.OrderBy(e => e.event_date).ToList());
+            return View(list);
         }
 
         // GET: /Events/Details/5
@@ -55,7 +61,7 @@ namespace EventHub.Controllers
         }
 
         // GET: /Events/Register?eventId=5
-        [Authorize]
+        [Authorize(Roles = MyConstants.RoleAttendee)]
         public ActionResult Register(int? eventId)
         {
             if (eventId == null)
@@ -66,7 +72,7 @@ namespace EventHub.Controllers
 
         // POST: /Events/Register
         [HttpPost]
-        [Authorize]
+        [Authorize(Roles = MyConstants.RoleAttendee)]
         [ValidateAntiForgeryToken]
         public ActionResult Register(int eventId)
         {

@@ -48,7 +48,7 @@ namespace EventHub.Controllers
 
             user.FullName = model.FullName;
             user.Email = model.Email;
-            user.UserName = model.Email;          // we log in by email, so UserName stays the same as Email
+            user.UserName = model.Email;          
             user.PhoneNumber = model.Phone;
 
             var result = UserManager.Update(user);
@@ -96,7 +96,6 @@ namespace EventHub.Controllers
             return Json(available, JsonRequestBehavior.AllowGet);
         }
 
-        // ---------- helpers ----------
 
         private ApplicationUser CurrentUser()
         {

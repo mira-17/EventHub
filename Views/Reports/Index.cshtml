@@ -5,18 +5,18 @@
     bool hasEvent = Model.Event != null;
     bool isFree = hasEvent && Model.Event.price == 0;
     bool searching = !string.IsNullOrWhiteSpace(Model.Search);
-    int no = 0;   // row number in the attendee list
+    int no = 0;   
 }
 
 <section class="page-header">
     <div class="container">
         <div class="me-breadcrumb">
             @Html.ActionLink("Admin Dashboard", "Index", "Admin")
-            <span class="me-crumb-sep">›</span>
+            <span class="me-crumb-sep">&rsaquo;</span>
             @if (hasEvent)
             {
                 @Html.ActionLink("Attendance Reports", "Index", "Reports", new { id = "" }, null)
-                <span class="me-crumb-sep">›</span>
+                <span class="me-crumb-sep">&rsaquo;</span>
                 <span class="me-crumb-current">@Model.Event.title</span>
             }
             else
@@ -37,13 +37,12 @@
             <div class="me-alert me-alert-error">@ViewBag.Error</div>
         }
 
-        @* Event picker (GET form, so the report has its own link: /Reports?id=5) *@
         <div class="admin-panel me-toolbar rp-toolbar">
             @using (Html.BeginForm("Index", "Reports", FormMethod.Get, new { @class = "rp-picker-form", id = "reportForm" }))
             {
                 <div class="form-group me-filter rp-filter-event">
                     <label for="eventPicker">Event</label>
-                    @Html.DropDownList("id", Model.EventList, "Choose an event...", new { id = "eventPicker", @class = "rp-select" })
+                    @Html.DropDownList("id", Model.EventList, "Choose an event...", new { id = "eventPicker", @class = "rp-select", onchange = "eventChanged()" })
                 </div>
                 if (hasEvent)
                 {
@@ -65,7 +64,6 @@
 
         @if (!hasEvent)
         {
-            @* ---------- No event chosen yet: every event at a glance ---------- *@
             <h2 class="admin-heading">All events at a glance</h2>
 
             <div class="me-table-wrap">
@@ -128,7 +126,6 @@
         }
         else
         {
-            @* ---------- The chosen event ---------- *@
             <div class="rp-event">
                 <img class="rp-event-pic" src="@Url.Content(Model.Event.PictureUrl)" alt="@Model.Event.title" />
                 <div class="rp-event-info">
@@ -149,11 +146,11 @@
                     </h2>
                     <p class="rp-event-meta">
                         @Html.DisplayFor(m => m.Event.Category.name)
-                        <span class="me-crumb-sep">·</span>
+                        <span class="me-crumb-sep">&middot;</span>
                         @Html.DisplayFor(m => m.Event.event_date)
-                        <span class="me-crumb-sep">·</span>
+                        <span class="me-crumb-sep">&middot;</span>
                         @Html.DisplayFor(m => m.Event.Venue.name)
-                        <span class="me-crumb-sep">·</span>
+                        <span class="me-crumb-sep">&middot;</span>
                         @if (isFree)
                         {
                             <span>Free</span>
@@ -172,7 +169,6 @@
                 <div class="clear"></div>
             </div>
 
-            @* Summary numbers (same cards as the Admin Dashboard) *@
             <div class="admin-stats rp-stats">
                 <div class="stat-card">
                     <div class="stat-number">@Html.DisplayFor(m => m.AttendeeCount)</div>
@@ -204,15 +200,11 @@
                 <div class="clear"></div>
             </div>
 
-            @* ---------- Attendee list ---------- *@
-            <div class="rp-list-head">
-                <h2 class="admin-heading">Attendee list</h2>
-                <div class="rp-list-actions">
-                    @Html.ActionLink("Download CSV", "Export", "Reports", new { id = Model.Event.event_id }, new { @class = "btn btn-secondary" })
-                    <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
-                </div>
-                <div class="clear"></div>
+            <div class="rp-list-actions">
+                @Html.ActionLink("Download CSV", "Export", "Reports", new { id = Model.Event.event_id }, new { @class = "btn btn-secondary" })
+                <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
             </div>
+            <h2 class="admin-heading">Attendee list</h2>
 
             <p class="me-count">
                 @if (searching)
@@ -273,10 +265,10 @@
                                     <a class="me-sub" href="mailto:@a.Email">@a.Email</a>
                                 }
                             </td>
-                            <td class="me-num rp-col-phone">@(string.IsNullOrEmpty(a.Phone) ? "—" : a.Phone)</td>
+                            <td class="me-num rp-col-phone">@(string.IsNullOrEmpty(a.Phone) ? "-" : a.Phone)</td>
                             @if (!isFree)
                             {
-                                <td class="rp-seats">@(string.IsNullOrEmpty(a.Seats) ? "—" : a.Seats)</td>
+                                <td class="rp-seats">@(string.IsNullOrEmpty(a.Seats) ? "-" : a.Seats)</td>
                             }
                             <td class="me-num">@a.Tickets</td>
                             @if (!isFree)
@@ -323,7 +315,6 @@
                 </table>
             </div>
 
-            @* ---------- Cancelled bookings (only when there are some) ---------- *@
             if (Model.CancelledAttendees.Count > 0)
             {
                 <h2 class="admin-heading rp-heading-small">Cancelled bookings</h2>
@@ -347,7 +338,7 @@
                                 </td>
                                 @if (!isFree)
                                 {
-                                    <td class="rp-seats">@(string.IsNullOrEmpty(a.Seats) ? "—" : a.Seats)</td>
+                                    <td class="rp-seats">@(string.IsNullOrEmpty(a.Seats) ? "-" : a.Seats)</td>
                                 }
                                 <td class="me-num">@a.Tickets</td>
                                 <td class="me-num rp-col-date">@a.BookedOn.ToString("dd MMM yyyy, HH:mm")</td>
@@ -378,160 +369,12 @@
 
 @section scripts {
     <script>
-        // Event picker: the browser's own drop-down list can't be coloured (it is always blue on Windows),
-        // so we build our own list in the site's colours and font from the <select>.
-        // The <select> stays in the form (hidden) and is what gets sent, so the page also works without JavaScript.
-        (function () {
-            var select = document.getElementById("eventPicker");
-            var form = document.getElementById("reportForm");
-            if (!select || !form) { return; }
-
-            var wrap = document.createElement("div");
-            wrap.className = "rp-dd";
-
-            var button = document.createElement("button");
-            button.type = "button";
-            button.id = "eventPickerButton";
-            button.className = "rp-dd-button";
-            button.setAttribute("aria-haspopup", "listbox");
-            button.setAttribute("aria-expanded", "false");
-
-            var list = document.createElement("div");
-            list.className = "rp-dd-list";
-            list.setAttribute("role", "listbox");
-
-            var options = [];      // the clickable rows, in order
-            var active = -1;       // row marked by the arrow keys
-
-            // "05 Dec 2026  ·  Jazz Night  ·  12 / 50 booked" -> three columns
-            function fillParts(target, text) {
-                var parts = text.split("  ·  ");
-                target.innerHTML = "";
-                if (parts.length < 3) {
-                    var only = document.createElement("span");
-                    only.className = "rp-dd-title";
-                    only.textContent = text;
-                    target.appendChild(only);
-                    return;
-                }
-                var names = ["rp-dd-date", "rp-dd-title", "rp-dd-seats"];
-                for (var i = 0; i < 3; i++) {
-                    var span = document.createElement("span");
-                    span.className = names[i];
-                    span.textContent = parts[i];
-                    target.appendChild(span);
-                }
+        function eventChanged() {
+            var search = document.getElementById("search");
+            if (search) {
+                search.value = "";
             }
-
-            function addOption(opt) {
-                if (opt.value === "") { return; }     // the "Choose an event..." line
-                var row = document.createElement("div");
-                row.className = "rp-dd-option" + (opt.selected ? " rp-dd-selected" : "");
-                row.setAttribute("role", "option");
-                row.setAttribute("data-value", opt.value);
-                fillParts(row, opt.text);
-                if (opt.text.indexOf("Sold out") >= 0) { row.className += " rp-dd-soldout"; }
-                row.onclick = function () { choose(opt.value); };
-                row.onmouseenter = function () { setActive(options.indexOf(row)); };
-                list.appendChild(row);
-                options.push(row);
-            }
-
-            for (var c = 0; c < select.children.length; c++) {
-                var child = select.children[c];
-                if (child.tagName === "OPTGROUP") {
-                    var head = document.createElement("div");
-                    head.className = "rp-dd-group";
-                    head.textContent = child.label;
-                    list.appendChild(head);
-                    for (var o = 0; o < child.children.length; o++) { addOption(child.children[o]); }
-                } else {
-                    addOption(child);
-                }
-            }
-
-            if (options.length === 0) {
-                var empty = document.createElement("div");
-                empty.className = "rp-dd-empty";
-                empty.textContent = "There are no events yet.";
-                list.appendChild(empty);
-            }
-
-            // text on the closed box
-            var current = select.options[select.selectedIndex];
-            if (current && current.value !== "") {
-                fillParts(button, current.text);
-            } else {
-                var placeholder = document.createElement("span");
-                placeholder.className = "rp-dd-placeholder";
-                placeholder.textContent = "Choose an event...";
-                button.appendChild(placeholder);
-            }
-
-            function open() {
-                wrap.className = "rp-dd rp-dd-open";
-                button.setAttribute("aria-expanded", "true");
-                var sel = list.querySelector(".rp-dd-selected");
-                setActive(sel ? options.indexOf(sel) : 0);
-            }
-
-            function close() {
-                wrap.className = "rp-dd";
-                button.setAttribute("aria-expanded", "false");
-            }
-
-            function setActive(index) {
-                if (index < 0 || index >= options.length) { return; }
-                if (active >= 0) { options[active].className = options[active].className.replace(" rp-dd-active", ""); }
-                active = index;
-                options[active].className += " rp-dd-active";
-                // keep the marked row in view
-                var row = options[active];
-                if (row.offsetTop < list.scrollTop + 30) { list.scrollTop = row.offsetTop - 30; }
-                else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) {
-                    list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight;
-                }
-            }
-
-            function choose(value) {
-                select.value = value;
-                var search = document.getElementById("search");
-                if (search) { search.value = ""; }   // new event = new search
-                close();
-                form.submit();
-            }
-
-            button.onclick = function () {
-                if (wrap.className.indexOf("rp-dd-open") >= 0) { close(); } else { open(); }
-            };
-
-            button.onkeydown = function (e) {
-                var isOpen = wrap.className.indexOf("rp-dd-open") >= 0;
-                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-                    e.preventDefault();
-                    if (!isOpen) { open(); return; }
-                    setActive(active + (e.key === "ArrowDown" ? 1 : -1));
-                } else if (e.key === "Enter" && isOpen && active >= 0) {
-                    e.preventDefault();
-                    choose(options[active].getAttribute("data-value"));
-                } else if (e.key === "Escape" || e.key === "Tab") {
-                    close();
-                }
-            };
-
-            // click anywhere else closes the list
-            document.addEventListener("click", function (e) {
-                if (!wrap.contains(e.target)) { close(); }
-            });
-
-            select.style.display = "none";
-            select.parentNode.insertBefore(wrap, select);
-            wrap.appendChild(button);
-            wrap.appendChild(list);
-
-            // the "Event" label now points at the new box
-            var label = document.querySelector('label[for="eventPicker"]');
-            if (label) { label.setAttribute("for", "eventPickerButton"); }
-        })();
+            document.getElementById("reportForm").submit();
+        }
     </script>
 }

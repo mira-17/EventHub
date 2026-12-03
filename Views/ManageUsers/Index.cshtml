@@ -1,4 +1,4 @@
-@model EventHub.Models.ManageUsersIndexViewModel
+﻿@model EventHub.Models.ManageUsersIndexViewModel
 
 @{
     ViewBag.Title = "Manage Users";
@@ -6,7 +6,7 @@
 
 <section class="page-header">
     <div class="container">
-        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> <span class="me-crumb-current">Manage Users</span></div>
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">&rsaquo;</span> <span class="me-crumb-current">Manage Users</span></div>
         <h1>Manage Users</h1>
         <p class="lead">Add, edit and remove user accounts. A user who has events or registrations can't be deleted.</p>
     </div>
@@ -20,7 +20,6 @@
             <div class="me-alert me-alert-success">@ViewBag.Success</div>
         }
 
-        @* Toolbar: search and role filter on the left, Add User on the right *@
         <div class="admin-panel me-toolbar">
             @Html.ActionLink("+ Add User", "Create", "ManageUsers", null, new { @class = "btn btn-primary me-add-btn" })
 
@@ -44,7 +43,7 @@
 
         <p class="me-count">
             Showing @Model.Users.Count @(Model.Users.Count == 1 ? "user" : "users")
-            · @Model.TotalUsers in total: @Model.AdminCount @(Model.AdminCount == 1 ? "admin" : "admins"),
+            &middot; @Model.TotalUsers in total: @Model.AdminCount @(Model.AdminCount == 1 ? "admin" : "admins"),
             @Model.AttendeeCount @(Model.AttendeeCount == 1 ? "attendee" : "attendees")
         </p>
 
@@ -101,7 +100,14 @@
                         <td class="me-num">@item.RegistrationCount</td>
                         <td class="me-actions">
                             @Html.ActionLink("Edit", "Edit", "ManageUsers", new { id = item.Id }, new { @class = "me-btn" })
-                            @Html.ActionLink("Delete", "Delete", "ManageUsers", new { id = item.Id }, new { @class = "me-btn me-btn-danger", title = item.CanDelete ? "Delete this user" : item.DeleteBlockedReason })
+                            @if (item.Role == EventHub.Models.MyConstants.RoleAdmin)
+                            {
+                                <a href="#" class="me-btn me-btn-danger" onclick="adminCannotBeDeleted(); return false;">Delete</a>
+                            }
+                            else
+                            {
+                                @Html.ActionLink("Delete", "Delete", "ManageUsers", new { id = item.Id }, new { @class = "me-btn me-btn-danger", title = item.CanDelete ? "Delete this user" : item.DeleteBlockedReason })
+                            }
                         </td>
                     </tr>
                 }
@@ -114,3 +120,11 @@
 
     </div>
 </section>
+
+@section Scripts {
+    <script>
+        function adminCannotBeDeleted() {
+            alert("Admin accounts can't be deleted. You can still edit them.");
+        }
+    </script>
+}

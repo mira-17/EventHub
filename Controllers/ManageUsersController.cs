@@ -12,12 +12,6 @@ using Microsoft.AspNet.Identity.Owin;
 
 namespace EventHub.Controllers
 {
-    // Manage Users (page 16): admins can view, add, edit and delete user records.
-    // Week 11: the whole controller is for the Admin role only.
-    //
-    // Users are in ASP.NET Identity (AspNetUsers), but their events and registrations are in
-    // EventHubDB and only point back to them with the user_id text. Deleting a user who still
-    // has events or registrations would leave those rows pointing at nobody, so it is not allowed.
     [Authorize(Roles = MyConstants.RoleAdmin)]
     public class ManageUsersController : Controller
     {
@@ -25,7 +19,6 @@ namespace EventHub.Controllers
         private ApplicationDbContext identityDb = new ApplicationDbContext();
         private ApplicationUserManager _userManager;
 
-        // Same way AccountController gets the Identity user manager
         public ApplicationUserManager UserManager
         {
             get { return _userManager ?? HttpContext.GetOwinContext().GetUserManager<ApplicationUserManager>(); }
@@ -34,7 +27,6 @@ namespace EventHub.Controllers
 
         private static readonly string[] Roles = { MyConstants.RoleAdmin, MyConstants.RoleAttendee };
 
-        // ---------- Index (Manage Users list) ----------
         // GET: /ManageUsers?searchString=ayse&roleFilter=Attendee&msg=created
         public ActionResult Index(string searchString, string roleFilter, string msg)
         {
@@ -66,7 +58,6 @@ namespace EventHub.Controllers
                 AttendeeCount = all.Count(u => u.Role == MyConstants.RoleAttendee)
             };
 
-            // Success message after a redirect from Create, Edit or Delete
             if (msg == "created")
                 ViewBag.Success = "The user was added.";
             else if (msg == "updated")
@@ -77,7 +68,6 @@ namespace EventHub.Controllers
             return View(model);
         }
 
-        // ---------- Create ----------
         // GET: /ManageUsers/Create
         public ActionResult Create()
         {
@@ -93,7 +83,6 @@ namespace EventHub.Controllers
             if (!Roles.Contains(model.Role))
                 ModelState.AddModelError("Role", "Please choose a role");
 
-            // [Remote] only runs in the browser, so check again here
             if (ModelState.IsValid && await UserManager.FindByEmailAsync(model.Email) != null)
                 ModelState.AddModelError("Email", "This email is already registered");
 
@@ -101,7 +90,7 @@ namespace EventHub.Controllers
             {
                 var user = new ApplicationUser
                 {
-                    UserName = model.Email,      // users log in with their email
+                    UserName = model.Email,     
                     Email = model.Email,
                     FullName = model.FullName,
                     PhoneNumber = model.Phone
@@ -122,7 +111,6 @@ namespace EventHub.Controllers
             return View(model);
         }
 
-        // ---------- Edit ----------
         // GET: /ManageUsers/Edit/{id}
         public async Task<ActionResult> Edit(string id)
         {
@@ -162,7 +150,6 @@ namespace EventHub.Controllers
             if (!Roles.Contains(model.Role))
                 ModelState.AddModelError("Role", "Please choose a role");
 
-            // The email must not belong to a different user
             if (ModelState.IsValid)
             {
                 ApplicationUser sameEmail = await UserManager.FindByEmailAsync(model.Email);
@@ -170,8 +157,6 @@ namespace EventHub.Controllers
                     ModelState.AddModelError("Email", "This email is already registered");
             }
 
-            // An admin can't remove their own Admin role (they would lose this page at once),
-            // and the last Admin can't become an Attendee (nobody could open the admin pages).
             if (roleChanged && currentRole == MyConstants.RoleAdmin)
             {
                 if (user.Id == User.Identity.GetUserId())
@@ -180,7 +165,6 @@ namespace EventHub.Controllers
                     ModelState.AddModelError("Role", "This is the only Admin, so the role can't be changed");
             }
 
-            // Check the new password before anything is saved
             bool changePassword = !string.IsNullOrEmpty(model.NewPassword);
             if (ModelState.IsValid && changePassword)
             {
@@ -194,7 +178,7 @@ namespace EventHub.Controllers
             {
                 user.FullName = model.FullName;
                 user.Email = model.Email;
-                user.UserName = model.Email;     // the login name follows the email
+                user.UserName = model.Email;    
                 user.PhoneNumber = model.Phone;
 
                 IdentityResult result = await UserManager.UpdateAsync(user);
@@ -223,7 +207,6 @@ namespace EventHub.Controllers
             return View(model);
         }
 
-        // ---------- Delete ----------
         // GET: /ManageUsers/Delete/{id}
         public async Task<ActionResult> Delete(string id)
         {
@@ -241,7 +224,6 @@ namespace EventHub.Controllers
         }
 
         // POST: /ManageUsers/Delete/{id}
-        // The rule is checked again here, so it can't be skipped by posting the form directly.
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> DeleteConfirmed(string id)
@@ -257,7 +239,7 @@ namespace EventHub.Controllers
             }
 
             ApplicationUser user = await UserManager.FindByIdAsync(id);
-            IdentityResult result = await UserManager.DeleteAsync(user);   // also removes the role rows
+            IdentityResult result = await UserManager.DeleteAsync(user);  
 
             if (!result.Succeeded)
             {
@@ -268,9 +250,7 @@ namespace EventHub.Controllers
             return RedirectToAction("Index", new { msg = "deleted" });
         }
 
-        // ---------- helpers ----------
 
-        // Every user with role and counts (one query per table, not one per user)
         private List<UserListItem> LoadUserRows()
         {
             Dictionary<string, string> roleNames = identityDb.Roles.ToDictionary(r => r.Id, r => r.Name);
@@ -287,7 +267,6 @@ namespace EventHub.Controllers
             string me = User.Identity.GetUserId();
             int admins = AdminCount();
 
-            // Include: load every user's role rows in the same query
             return identityDb.Users
                 .Include(u => u.Roles)
                 .ToList()
@@ -334,20 +313,18 @@ namespace EventHub.Controllers
                 IsCurrentUser = u.Id == currentUserId
             };
 
-            // The task's rule first, then the two safety rules
-            if (row.HasRecords)
+            if (role == MyConstants.RoleAdmin)
+                row.DeleteBlockedReason = "Admin accounts can't be deleted. You can still edit them.";
+            else if (row.HasRecords)
                 row.DeleteBlockedReason = "This user has " + Describe(row.EventCount, row.RegistrationCount)
                                         + " and can't be deleted.";
             else if (row.IsCurrentUser)
                 row.DeleteBlockedReason = "You can't delete your own account.";
-            else if (role == MyConstants.RoleAdmin && adminCount <= 1)
-                row.DeleteBlockedReason = "This is the only Admin, so it can't be deleted.";
 
             row.CanDelete = row.DeleteBlockedReason == null;
             return row;
         }
 
-        // "2 events and 1 registration"
         private static string Describe(int events, int registrations)
         {
             var parts = new List<string>();
@@ -371,9 +348,7 @@ namespace EventHub.Controllers
                 .Select(r => r.Users.Count)
                 .FirstOrDefault();
         }
-
-        // Not named "Role": when the ViewBag key matches the property name,
-        // DropDownListFor ignores the selected value (same fix as in ManageEvents)
+        
         private void FillRoleList(string selected)
         {
             ViewBag.RoleList = new SelectList(Roles, selected);

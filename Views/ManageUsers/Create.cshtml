@@ -6,7 +6,7 @@
 
 <section class="page-header">
     <div class="container">
-        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> @Html.ActionLink("Manage Users", "Index", "ManageUsers") <span class="me-crumb-sep">›</span> <span class="me-crumb-current">Add User</span></div>
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">&rsaquo;</span> @Html.ActionLink("Manage Users", "Index", "ManageUsers") <span class="me-crumb-sep">&rsaquo;</span> <span class="me-crumb-current">Add User</span></div>
         <h1>Add User</h1>
         <p class="lead">Create an account and choose its role. The user can log in with this email and password.</p>
     </div>
@@ -21,9 +21,8 @@
             {
                 @Html.AntiForgeryToken()
 
-                <div class="error-msg">
-                    @Html.ValidationSummary(true)
-                </div>
+               
+                @Html.ValidationSummary(false, "Please fix the fields marked in red:", new { @class = "form-errors" })
 
                 <div class="form-group">
                     @Html.LabelFor(m => m.FullName)

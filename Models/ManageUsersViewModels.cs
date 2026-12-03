@@ -4,13 +4,9 @@ using System.Web.Mvc;
 
 namespace EventHub.Models
 {
-    // Manage Users (page 16): view, add, edit and delete user records.
-    // Week 8 "View Models": users come from ASP.NET Identity (AspNetUsers), while their
-    // events and registrations are in EventHubDB. These classes put both together for the views.
-
-    // ---------- one row of the Manage Users list, also used by the Delete page ----------
     public class UserListItem
     {
+        [ScaffoldColumn(false)]
         public string Id { get; set; }
 
         [Display(Name = "Full Name")]
@@ -25,29 +21,28 @@ namespace EventHub.Models
         [Display(Name = "Role")]
         public string Role { get; set; }
 
-        // Events this user created (only admins create events)
         [Display(Name = "Events")]
         public int EventCount { get; set; }
 
-        // All registrations of this user, cancelled ones included
         [Display(Name = "Registrations")]
         public int RegistrationCount { get; set; }
 
-        // True for the admin who is logged in now
+        [ScaffoldColumn(false)]
         public bool IsCurrentUser { get; set; }
 
-        // Rule: a user who has events or registrations can't be deleted
+        [ScaffoldColumn(false)]
         public bool HasRecords
         {
             get { return EventCount > 0 || RegistrationCount > 0; }
         }
 
-        // Set by the controller: false when deleting is not allowed, with the reason
+        [ScaffoldColumn(false)]
         public bool CanDelete { get; set; }
+
+        [ScaffoldColumn(false)]
         public string DeleteBlockedReason { get; set; }
     }
 
-    // ---------- the Manage Users page: search box, role filter and the list ----------
     public class ManageUsersIndexViewModel
     {
         public string SearchString { get; set; }
@@ -60,8 +55,6 @@ namespace EventHub.Models
         public int AttendeeCount { get; set; }
     }
 
-    // ---------- Add User form ----------
-    // Same rules as the Sign Up form (RegisterViewModel), plus the role the admin chooses
     public class UserCreateViewModel
     {
         [Required(ErrorMessage = "{0} is required")]
@@ -100,10 +93,6 @@ namespace EventHub.Models
         public string ConfirmPassword { get; set; }
     }
 
-    // ---------- Edit User form ----------
-    // No [Remote] on Email: the user's own email would show as "already registered".
-    // The controller checks that the email is not used by a different user.
-    // Password is optional: leave it empty to keep the current password.
     public class UserEditViewModel
     {
         [HiddenInput(DisplayValue = false)]
@@ -141,8 +130,10 @@ namespace EventHub.Models
         [Display(Name = "Confirm New Password")]
         public string ConfirmNewPassword { get; set; }
 
-        // Shown on the form, not posted back
+        [ScaffoldColumn(false)]
         public int EventCount { get; set; }
+
+        [ScaffoldColumn(false)]
         public int RegistrationCount { get; set; }
     }
 }

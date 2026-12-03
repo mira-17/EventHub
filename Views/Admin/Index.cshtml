@@ -7,14 +7,13 @@
 <section class="page-header">
     <div class="container">
         <h1>Admin Dashboard</h1>
-        <p>A summary of events, attendees, registrations and messages.</p>
+        <p class="lead">A summary of events, attendees, registrations and messages.</p>
     </div>
 </section>
 
 <section class="section">
     <div class="container">
 
-        @* Summary numbers *@
         <div class="admin-stats">
             <div class="stat-card">
                 <div class="stat-number">@Html.DisplayFor(m => m.TotalEvents)</div>
@@ -37,13 +36,11 @@
                 <div class="stat-label">@Html.DisplayNameFor(m => m.TotalRevenue)</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">@Html.DisplayFor(m => m.MessageCount)</div>
-                <div class="stat-label">@Html.DisplayNameFor(m => m.MessageCount)</div>
+                <div class="stat-number">@Html.DisplayFor(m => m.NewMessageCount)</div>
+                <div class="stat-label">@Html.DisplayNameFor(m => m.NewMessageCount)</div>
             </div>
-            <div class="clear"></div>
         </div>
 
-        @* Links to the admin pages *@
         <h2 class="admin-heading">Management</h2>
         <div class="admin-links">
             <div class="admin-link-card">
@@ -63,63 +60,63 @@
             </div>
             <div class="admin-link-card">
                 <h3>Messages Inbox</h3>
-                <p>Read the messages sent from the Contact page.</p>
+                <p>Read and answer contact messages.</p>
                 @Html.ActionLink("Open", "Index", "Messages", null, new { @class = "btn btn-primary" })
             </div>
-            <div class="clear"></div>
         </div>
 
-        @* Next events and newest messages, side by side *@
         <div class="admin-panel admin-panel-left">
             <h2 class="admin-heading">Next Events</h2>
-            @if (Model.NextEvents.Count == 0)
-            {
-                <p>There are no upcoming events.</p>
-            }
-            else
-            {
-                <table class="admin-table">
+            <div class="me-table-wrap">
+                <table class="admin-table me-table">
                     <tr>
                         <th>Title</th>
                         <th>Date</th>
                         <th>Capacity</th>
                     </tr>
+                    @if (Model.NextEvents.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="3" class="me-empty">There are no upcoming events.</td>
+                        </tr>
+                    }
                     @foreach (var item in Model.NextEvents)
                     {
                         <tr>
-                            <td>@Html.ActionLink(item.title, "Details", "Events", new { id = item.event_id }, null)</td>
-                            <td>@item.event_date.ToString("dd MMM yyyy, HH:mm")</td>
-                            <td>@Html.DisplayFor(m => item.capacity)</td>
+                            <td>@Html.ActionLink(item.title, "Details", "ManageEvents", new { id = item.event_id }, null)</td>
+                            <td class="me-num">@item.event_date.ToString("dd MMM yyyy, HH:mm")</td>
+                            <td class="me-num">@Html.DisplayFor(m => item.capacity)</td>
                         </tr>
                     }
                 </table>
-            }
+            </div>
         </div>
 
         <div class="admin-panel admin-panel-right">
             <h2 class="admin-heading">Latest Messages</h2>
-            @if (Model.LatestMessages.Count == 0)
-            {
-                <p>No messages yet.</p>
-            }
-            else
-            {
-                <table class="admin-table">
+            <div class="me-table-wrap">
+                <table class="admin-table me-table">
                     <tr>
                         <th>From</th>
                         <th>Subject</th>
-                        <th>Sent</th>
+                        <th>Status</th>
                     </tr>
+                    @if (Model.LatestMessages.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="3" class="me-empty">No messages yet.</td>
+                        </tr>
+                    }
                     @foreach (var item in Model.LatestMessages)
                     {
                         <tr>
                             <td>@Html.DisplayFor(m => item.name)</td>
-                            <td>@Html.DisplayFor(m => item.subject)</td>
-                            <td>@item.sent_at.ToString("dd MMM yyyy")</td>
+                            <td>@Html.ActionLink(item.subject, "Details", "Messages", new { id = item.message_id }, null)</td>
+                            <td><span class="me-badge msg-badge-@item.status.ToLower()">@item.status</span></td>
                         </tr>
                     }
                 </table>
-            }
+            </div>
         </div>
         <div class="clear"></div>
 

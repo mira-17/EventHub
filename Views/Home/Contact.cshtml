@@ -1,7 +1,6 @@
 ﻿@model EventHub.Models.ContactMessage
 @{
     ViewBag.Title = "Contact Us";
-    string success = TempData["Success"] as string;
 }
 
 <div class="page-header">
@@ -16,53 +15,58 @@
         <div class="split">
             <div class="split-text">
                 <div class="form-card">
-                    @if (!string.IsNullOrEmpty(success))
+                   
+                    @if (ViewBag.Success != null)
                     {
-                        <div class="success-msg">@success</div>
+                        <div class="success-msg">@ViewBag.Success</div>
+                        <p>Thank you for writing to us. Our team usually answers within two working days.</p>
+                        @Html.ActionLink("Send another message", "Contact", "Home", null, new { @class = "btn btn-primary btn-lg btn-block" })
                     }
-
-                    @using (Html.BeginForm("Contact", "Home", FormMethod.Post, new { id = "contactForm" }))
+                    else
                     {
-                        @Html.AntiForgeryToken()
+                        using (Html.BeginForm("Contact", "Home", FormMethod.Post, new { id = "contactForm" }))
+                        {
+                            @Html.AntiForgeryToken()
 
-                        <div class="error-msg">
-                            @Html.ValidationSummary(true)
-                        </div>
+                            <div class="error-msg">
+                                @Html.ValidationSummary(true)
+                            </div>
 
-                        <div class="form-row">
-                            <div class="form-group form-half">
-                                @Html.LabelFor(m => m.name)
-                                @Html.TextBoxFor(m => m.name, new { placeholder = "Jane Doe" })
-                                <div class="error-msg">
-                                    @Html.ValidationMessageFor(m => m.name)
+                            <div class="form-row">
+                                <div class="form-group form-half">
+                                    @Html.LabelFor(m => m.name)
+                                    @Html.TextBoxFor(m => m.name, new { placeholder = "Jane Doe" })
+                                    <div class="error-msg">
+                                        @Html.ValidationMessageFor(m => m.name)
+                                    </div>
+                                </div>
+                                <div class="form-group form-half">
+                                    @Html.LabelFor(m => m.email)
+                                    @Html.TextBoxFor(m => m.email, new { placeholder = "name@example.com" })
+                                    <div class="error-msg">
+                                        @Html.ValidationMessageFor(m => m.email)
+                                    </div>
                                 </div>
                             </div>
-                            <div class="form-group form-half">
-                                @Html.LabelFor(m => m.email)
-                                @Html.TextBoxFor(m => m.email, new { placeholder = "name@example.com" })
+
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.subject)
+                                @Html.TextBoxFor(m => m.subject, new { placeholder = "How can we help?" })
                                 <div class="error-msg">
-                                    @Html.ValidationMessageFor(m => m.email)
+                                    @Html.ValidationMessageFor(m => m.subject)
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="form-group">
-                            @Html.LabelFor(m => m.subject)
-                            @Html.TextBoxFor(m => m.subject, new { placeholder = "How can we help?" })
-                            <div class="error-msg">
-                                @Html.ValidationMessageFor(m => m.subject)
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.message)
+                                @Html.TextAreaFor(m => m.message, new { placeholder = "Write your message here..." })
+                                <div class="error-msg">
+                                    @Html.ValidationMessageFor(m => m.message)
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="form-group">
-                            @Html.LabelFor(m => m.message)
-                            @Html.TextAreaFor(m => m.message, new { placeholder = "Write your message here..." })
-                            <div class="error-msg">
-                                @Html.ValidationMessageFor(m => m.message)
-                            </div>
-                        </div>
-
-                        <input type="submit" value="Send Message" class="btn btn-primary btn-lg btn-block" />
+                            <input type="submit" value="Send Message" class="btn btn-primary btn-lg btn-block" />
+                        }
                     }
                 </div>
             </div>

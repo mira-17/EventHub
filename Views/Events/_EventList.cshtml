@@ -1,0 +1,51 @@
+﻿@model IEnumerable<EventHub.Models.Event>
+
+@{
+    bool isAdmin = User.IsInRole(EventHub.Models.MyConstants.RoleAdmin);
+}
+
+@if (!Model.Any())
+{
+    <p class="empty-msg">No events match your search. @Html.ActionLink("Show all events", "Index", "Events")</p>
+}
+else
+{
+    <p class="events-count">@Model.Count() @(Model.Count() == 1 ? "event" : "events") found</p>
+
+    <div class="row">
+        @{ int count = 0; }
+        @foreach (var item in Model)
+        {
+            count++;
+            <div class="col-3">
+                <div class="card browse-card" id="card@(count)" onmouseover="liftCard(@count)" onmouseout="dropCard(@count)">
+                    <div class="event-media">
+                        <img src="@Url.Content(item.PictureUrl)" alt="@item.title" />
+                        <p class="tag">@item.Category.name</p>
+                    </div>
+                    <div class="event-body">
+                        <h3>@Html.ActionLink(item.title, "Details", "Events", new { id = item.event_id }, null)</h3>
+                        <p class="event-meta">@item.event_date.ToString("dd MMM yyyy, HH:mm")</p>
+                        <p class="event-meta venue-line">@item.Venue.name</p>
+                        <div class="event-footer">
+                            <span class="event-price">@(item.price == 0 ? "Free" : item.price.ToString("0") + " TL")</span>
+                            @if (isAdmin)
+                            {
+                                <span class="btn btn-disabled">Can't Book</span>
+                            }
+                            else if (item.price == 0)
+                            {
+                                @Html.ActionLink("Register", "Details", "Events", new { id = item.event_id }, new { @class = "btn btn-secondary", id = "cardBtn" + count, onmouseover = "fillBtn(" + count + ")", onmouseout = "emptyBtn(" + count + ")" })
+                            }
+                            else
+                            {
+                                string action = (item.Category.name == "Workshops" || item.Category.name == "Seminars") ? "Reserve" : "Purchase";
+                                @Html.ActionLink(action, "SelectSeats", "Booking", new { id = item.event_id }, new { @class = "btn btn-secondary", id = "cardBtn" + count, onmouseover = "fillBtn(" + count + ")", onmouseout = "emptyBtn(" + count + ")" })
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

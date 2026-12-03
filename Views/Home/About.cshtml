@@ -2,21 +2,66 @@
     ViewBag.Title = "About Us";
 }
 
-<div class="page-header">
+<div class="home-hero">
     <div class="container">
-        <h1>The Art of the Event</h1>
+        <div class="hero-content">
+            <p class="eyebrow"><span class="eyebrow-line"></span>ABOUT EVENTHUB</p>
+            <h1>The Art of the Event</h1>
+            <p class="hero-description">EventHub was created to elevate the standard of event management. We bridge the gap between world-class organizers and discerning attendees. We believe that every gathering, from a grand concert to an intimate workshop, should be an unforgettable experience.</p>
+
+            <div class="hero-meta">
+                <div class="hero-stat">
+                    <strong>1,200+</strong>
+                    <span>Events hosted</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>50k</strong>
+                    <span>Happy attendees</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>5</strong>
+                    <span>Event categories</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-media">
+            <img class="hero-image" src="~/Content/images/about.jpg" alt="Tables set for an evening event" />
+        </div>
     </div>
 </div>
 
 <div class="section">
     <div class="container">
-        <div class="split">
-            <div class="split-text">
-                <p class="lead">EventHub was created to elevate the standard of event management. We bridge the gap between world-class organizers and discerning attendees. We believe that every gathering, from a grand concert to an intimate workshop, should be an unforgettable experience.</p>
-                <p>For <strong>Attendees</strong>, we offer a seamless, exclusive browsing experience with dynamic filtering, easy registration, and secure seat selection for premium events. For <strong>Organizers and Admins</strong>, we provide powerful, intuitive tools to manage events, track registrations, and generate comprehensive reports with absolute precision.</p>
+        <div class="section-head">
+            <p class="eyebrow"><span class="eyebrow-line"></span>WHAT WE OFFER</p>
+            <h2>One place for everyone at the event</h2>
+        </div>
+
+        <div class="row">
+            <div class="col-2">
+                <div class="card step offer-card">
+                    <span class="step-number">A</span>
+                    <h3>For Attendees</h3>
+                    <ul class="offer-list">
+                        <li>Find events quickly with dynamic search and category filters</li>
+                        <li>Register for free events in one step</li>
+                        <li>Choose your seat and pay securely for premium events</li>
+                        <li>Keep every booking together under Registrations</li>
+                    </ul>
+                </div>
             </div>
-            <div class="split-media">
-                <img class="rounded-image" src="~/Content/images/about.jpg" alt="Guests at an elegant event" />
+            <div class="col-2">
+                <div class="card step offer-card">
+                    <span class="step-number">O</span>
+                    <h3>For Organizers</h3>
+                    <ul class="offer-list">
+                        <li>Create, edit and remove events from one dashboard</li>
+                        <li>Follow registrations and seats left for every event</li>
+                        <li>Download attendance reports for each event</li>
+                        <li>Read and answer messages from the Contact page</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
@@ -24,25 +69,64 @@
 
 <div class="section section-beige">
     <div class="container">
-        <div class="section-head section-head-center">
+        <div class="section-head">
+            <p class="eyebrow"><span class="eyebrow-line"></span>THE TEAM</p>
             <h2>The Visionaries</h2>
         </div>
 
         <div class="row">
             <div class="col-5">
-                <div class="card team-member" id="team1" onmouseover="liftTeam(1)" onmouseout="dropTeam(1)"><h3>Mira Zahra</h3><p>Project Coordination and Backend Architecture</p></div>
+                <div class="card team-member" id="team1" onmouseover="liftTeam(1)" onmouseout="dropTeam(1)">
+                    <div class="team-avatar">MZ</div>
+                    <h3>Mira Zahra</h3>
+                    <p>Project Coordination and Backend Architecture</p>
+                </div>
             </div>
             <div class="col-5">
-                <div class="card team-member" id="team2" onmouseover="liftTeam(2)" onmouseout="dropTeam(2)"><h3>Yomna Dvaidar</h3><p>Frontend Elegance and UI/UX Design</p></div>
+                <div class="card team-member" id="team2" onmouseover="liftTeam(2)" onmouseout="dropTeam(2)">
+                    <div class="team-avatar">YD</div>
+                    <h3>Yomna Dvaidar</h3>
+                    <p>Frontend Elegance and UI/UX Design</p>
+                </div>
             </div>
             <div class="col-5">
-                <div class="card team-member" id="team3" onmouseover="liftTeam(3)" onmouseout="dropTeam(3)"><h3>Rofida Hany Fouad Abdallah</h3><p>Database Integrity and Admin Panel</p></div>
+                <div class="card team-member" id="team3" onmouseover="liftTeam(3)" onmouseout="dropTeam(3)">
+                    <div class="team-avatar">RA</div>
+                    <h3>Rofida Abdallah</h3>
+                    <p>Database Integrity and Admin Panel</p>
+                </div>
             </div>
             <div class="col-5">
-                <div class="card team-member" id="team4" onmouseover="liftTeam(4)" onmouseout="dropTeam(4)"><h3>Alaa Ben Ghorbel</h3><p>Quality Assurance and Documentation</p></div>
+                <div class="card team-member" id="team4" onmouseover="liftTeam(4)" onmouseout="dropTeam(4)">
+                    <div class="team-avatar">AB</div>
+                    <h3>Alla Ben Ghorbel</h3>
+                    <p>Quality Assurance and Documentation</p>
+                </div>
             </div>
             <div class="col-5">
-                <div class="card team-member" id="team5" onmouseover="liftTeam(5)" onmouseout="dropTeam(5)"><h3>Huda Hassane</h3><p>Security Protocols and Validation</p></div>
+                <div class="card team-member" id="team5" onmouseover="liftTeam(5)" onmouseout="dropTeam(5)">
+                    <div class="team-avatar">HH</div>
+                    <h3>Huda Hassane</h3>
+                    <p>Security Protocols and Validation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="container">
+        <div class="cta-band">
+            <div class="cta-circle"></div>
+
+            <div class="cta-text">
+                <h2>Ready for your next event?</h2>
+                <p>Browse what is coming up, or send us a question.</p>
+            </div>
+
+            <div class="cta-actions">
+                <a href="@Url.Action("Index", "Events")" class="btn btn-accent btn-lg">Browse Events &rarr;</a>
+                @Html.ActionLink("Contact Us", "Contact", "Home", null, new { @class = "btn btn-light btn-lg" })
             </div>
         </div>
     </div>
@@ -52,7 +136,7 @@
     function liftTeam(n) {
         document.getElementById("team" + n).style.borderColor = "#C8A24C";
         document.getElementById("team" + n).style.marginTop = "-6px";
-        document.getElementById("team" + n).style.marginBottom = "6px";
+        document.getElementById("team" + n).style.marginBottom = "30px";
     }
 
     function dropTeam(n) {

@@ -8,12 +8,19 @@
     <div class="container">
         <h1>Browse Events</h1>
 
-        @using (Html.BeginForm("Index", "Events", FormMethod.Get))
+        @using (Ajax.BeginForm("Index", "Events", new AjaxOptions
+        {
+            HttpMethod = "GET",
+            UpdateTargetId = "eventList",
+            InsertionMode = InsertionMode.Replace,
+            LoadingElementId = "eventsLoading",
+            OnFailure = "searchFailed"
+        }, new { id = "searchForm" }))
         {
             <div class="search-bar">
                 <div class="search-field form-group">
                     @Html.Label("searchString", "Search")
-                    @Html.TextBox("searchString", (string)ViewBag.CurrentFilter, new { placeholder = "Event name or keyword" })
+                    @Html.TextBox("searchString", (string)ViewBag.CurrentFilter, new { placeholder = "Event name or keyword", autocomplete = "off" })
                 </div>
 
                 <div class="search-field form-group">
@@ -23,7 +30,7 @@
 
                 <div class="search-buttons">
                     <input type="submit" value="Search" class="btn btn-primary" />
-                    @Html.ActionLink("Reset", "Index", "Events", null, new { @class = "btn btn-secondary" })
+                    @Html.ActionLink("Reset", "Index", "Events", null, new { @class = "btn btn-secondary", id = "resetSearch" })
                 </div>
             </div>
         }
@@ -32,42 +39,39 @@
 
 <div class="section">
     <div class="container">
-        @if (!Model.Any())
-        {
-            <p class="empty-msg">No events match your search. @Html.ActionLink("Show all events", "Index", "Events")</p>
-        }
-        else
-        {
-            <div class="row">
-                @foreach (var item in Model)
-                {
-                    <div class="col-3">
-                        <div class="card browse-card">
-                            <div class="event-media">
-                                <img src="@Url.Content(item.PictureUrl)" alt="@item.title" />
-                                <p class="tag">@item.Category.name</p>
-                            </div>
-                            <div class="event-body">
-                                <h3>@Html.ActionLink(item.title, "Details", "Events", new { id = item.event_id }, null)</h3>
-                                <p class="event-meta">@item.event_date.ToString("dd MMM yyyy, HH:mm")</p>
-                                <p class="event-meta venue-line">@item.Venue.name</p>
-                                <div class="event-footer">
-                                    <span class="event-price">@(item.price == 0 ? "Free" : item.price.ToString("0") + " TL")</span>
-                                    @if (item.price == 0)
-                                    {
-                                        @Html.ActionLink("REGISTER", "Details", "Events", new { id = item.event_id }, new { @class = "btn btn-primary" })
-                                    }
-                                    else
-                                    {
-                                        string action = (item.Category.name == "Workshops" || item.Category.name == "Seminars") ? "RESERVE" : "PURCHASE";
-                                        @Html.ActionLink(action, "SelectSeats", "Booking", new { id = item.event_id }, new { @class = "btn btn-primary" })
-                                    }
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                }
-            </div>
-        }
+        <p id="eventsLoading" class="events-loading" style="display: none;">Searching...</p>
+
+        <div id="eventList">
+            @Html.Partial("_EventList", Model)
+        </div>
     </div>
 </div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryajax")
+    <script src="@Url.Content("~/Scripts/App/events-search.js")"></script>
+
+    <script>
+        function liftCard(n) {
+            document.getElementById("card" + n).style.borderColor = "#C8A24C";
+            document.getElementById("card" + n).style.marginTop = "-6px";
+            document.getElementById("card" + n).style.marginBottom = "30px";
+        }
+
+        function dropCard(n) {
+            document.getElementById("card" + n).style.borderColor = "";
+            document.getElementById("card" + n).style.marginTop = "";
+            document.getElementById("card" + n).style.marginBottom = "";
+        }
+
+        function fillBtn(n) {
+            document.getElementById("cardBtn" + n).style.backgroundColor = "#7B1E2D";
+            document.getElementById("cardBtn" + n).style.color = "#FFFDF9";
+        }
+
+        function emptyBtn(n) {
+            document.getElementById("cardBtn" + n).style.backgroundColor = "";
+            document.getElementById("cardBtn" + n).style.color = "";
+        }
+    </script>
+}

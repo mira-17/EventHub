@@ -17,9 +17,9 @@
 <div class="section">
     <div class="container">
 
-        @if (TempData["SuccessMessage"] != null)
+        @if (ViewBag.Success != null)
         {
-            <p class="notice-msg">@TempData["SuccessMessage"]</p>
+            <p class="notice-msg">@ViewBag.Success</p>
         }
 
         @if (!Model.Any())
@@ -48,11 +48,11 @@
 
                         <h3>@reg.Event.title</h3>
 
-                        <p class="event-meta">@reg.Event.event_date.ToString("ddd, dd MMM yyyy · HH:mm")</p>
+                        <p class="event-meta">@reg.Event.event_date.ToString("ddd, dd MMM yyyy") &middot; @reg.Event.event_date.ToString("HH:mm")</p>
 
                         <p class="event-meta">
                             @(string.IsNullOrEmpty(reg.seat_number) ? "General admission" : "Seat: " + reg.seat_number)
-                            ·
+                            &middot;
                             @(reg.payment_status ?? "Free event")
                         </p>
 

@@ -14,12 +14,11 @@ namespace EventHub.Models
 
         [Required]
         [StringLength(50)]
-        public string method { get; set; }      // e.g. Credit Card
+        public string method { get; set; }    
 
         [Required]
         public DateTime paid_at { get; set; }
 
-        // Foreign key
         public int registration_id { get; set; }
         [ForeignKey("registration_id")]
         public Registration Registration { get; set; }

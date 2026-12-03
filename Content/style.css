@@ -1,8 +1,4 @@
-﻿/* =========================================================
-   EventHub style sheet - burgundy and beige
-   ========================================================= */
-
-/* ---------- 1. Base ---------- */
+﻿/* ---------- 1. Base ---------- */
 * {
     box-sizing: border-box;
 }
@@ -731,11 +727,10 @@ main {
         margin-left: 12px;
     }
 
-/* Home: link to all events */
 .browse-more {
     clear: both;
-    text-align: center;
-    margin-top: 32px;
+    text-align: right;
+    margin-top: 24px;
 }
 
 
@@ -759,7 +754,49 @@ main {
     }
 
 
-/* ---------- 9. Forms (Contact, Login, Sign Up, Profile) ---------- */
+/* ---------- 8b. About page (Dec 3 redesign) ---------- */
+
+.col-2 {
+    float: left;
+    width: 50%;
+    padding: 0 12px;
+}
+
+.offer-card {
+    min-height: 300px;
+}
+
+.offer-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #6E6164;
+}
+
+    .offer-list li {
+        margin-bottom: 8px;
+    }
+
+.team-avatar {
+    width: 64px;
+    height: 64px;
+    line-height: 64px;
+    margin: 0 auto 16px auto;
+    border-radius: 50%;
+    background-color: #7B1E2D;
+    border: 3px solid #F4ECE1;
+    color: #FFFDF9;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.3em;
+    font-weight: 700;
+}
+
+.team-member {
+    min-height: 260px;
+    margin-bottom: 24px;
+}
+
+
+/* ---------- 9. Forms  ---------- */
 .form-card {
     background-color: #FFFDF9;
     border: 1px solid #E6D8C3;
@@ -833,10 +870,14 @@ main {
     }
 
 .success-msg {
-    margin-top: 14px;
+    margin: 0 0 20px 0;
+    padding: 12px 14px;
+    background-color: #EEF5EC;
+    border: 1px solid #CFE3CA;
+    border-radius: 6px;
     font-weight: 600;
     color: #2F6B3A;
-    text-align: center;
+    text-align: left;
 }
 
 .form-footer {
@@ -912,6 +953,28 @@ main {
     border: 1px solid #CFE3CA;
     border-radius: 6px;
     text-align: left;
+}
+
+.auth-form .validation-summary-errors ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.auth-form .validation-summary-errors li {
+    margin: 0 0 20px 0;
+    padding: 12px 14px;
+    background-color: #F7E6E8;
+    border: 1px solid #E3B8BE;
+    border-radius: 6px;
+    font-size: 1.15em; 
+    font-weight: 600;
+    color: #7B1E2D;
+    text-align: left;
+}
+
+.auth-form .validation-summary-valid {
+    display: none;
 }
 
 .form-options {
@@ -1276,16 +1339,12 @@ main {
 
 /* ---------- 16. Booking pages: Checkout layout ---------- */
 
-/* Page container: centered, with space on both sides */
 .booking-page {
     max-width: 1140px;
     margin: 0 auto;
     padding: 40px 24px 60px 24px;
 }
 
-/* Two columns: summary 2/5 on the left, payment form on the right.
-   display: table makes both columns the same height,
-   and the empty middle cell is the 24px gap. */
 .checkout-layout {
     display: table;
     width: 100%;
@@ -1298,8 +1357,6 @@ main {
     vertical-align: middle;
 }
 
-/* The left cell is the summary card itself (it sets the height).
-   The payment card sits inside the right cell and is only as tall as the form. */
 .checkout-side,
 .checkout-payment-card {
     background-color: #FFFDF9;
@@ -1320,7 +1377,6 @@ main {
     width: 24px;
 }
 
-/* Small burgundy label above the title */
 .booking-page .event-tag {
     color: #7B1E2D;
     font-size: 0.8em;
@@ -1336,12 +1392,10 @@ main {
     margin: 0;
 }
 
-/* The summary sits inside the left card, so it needs no box of its own */
 .checkout-summary {
     margin: 0;
 }
 
-/* In the narrow left column the photo sits on top of the details */
 .checkout-photo {
     height: 200px;
     margin-bottom: 18px;
@@ -1355,7 +1409,6 @@ main {
     margin: 0;
 }
 
-/* Small category label above the event name */
 .checkout-kicker {
     color: #C8A24C;
     font-size: 0.75em;
@@ -1378,7 +1431,6 @@ main {
     font-size: 0.95em;
 }
 
-/* Each seat as a small pill */
 .seat-chips {
     margin: 14px 0 4px 0;
 }
@@ -1395,7 +1447,6 @@ main {
     border-radius: 20px;
 }
 
-/* Price lines: label on the left, amount on the right */
 .checkout-lines {
     margin-top: 10px;
     border-top: 1px solid #E6D8C3;
@@ -1477,7 +1528,6 @@ main {
     font-size: 0.9em;
 }
 
-/* Expiry and CVV side by side */
 .checkout-half {
     float: left;
     width: 48%;
@@ -1489,8 +1539,6 @@ main {
 
 
 /* ---------- 18. Booking pages: buttons ---------- */
-
-/* Burgundy button, used on Select Seats and Checkout */
 .booking-btn {
     display: block;
     width: 100%;
@@ -1511,7 +1559,6 @@ main {
         background-color: #5C1521;
     }
 
-/* Outline button for "Back to seat selection" */
 .booking-btn-outline {
     display: block;
     width: 100%;
@@ -1532,7 +1579,6 @@ main {
         color: #5C1521;
     }
 
-/* Checkout: buttons right under the card fields */
 .checkout-actions {
     margin-top: 26px;
 }
@@ -1541,7 +1587,6 @@ main {
         margin-top: 0;
     }
 
-/* "View my registrations" button on Booking Confirmed */
 .btn-wide {
     display: block;
     width: 100%;
@@ -1565,12 +1610,10 @@ main {
     box-shadow: 0 4px 14px rgba(42, 32, 35, 0.10);
 }
 
-    /* Select Seats needs a wider card so a whole row of seats fits on one line */
     .auth-wrapper.seat-page {
         max-width: 1140px;
     }
 
-    /* Same label + title as the Checkout page */
     .auth-wrapper .event-tag {
         color: #7B1E2D;
         font-size: 0.8em;
@@ -1643,7 +1686,6 @@ main {
     border-color: #E6D8C3;
 }
 
-/* Stage bar */
 .seat-screen {
     width: 70%;
     margin: 22px auto 26px auto;
@@ -1659,7 +1701,6 @@ main {
     color: #6E6164;
 }
 
-/* The seat map scrolls sideways on small screens instead of wrapping rows */
 .seat-map {
     margin: 0 0 24px 0;
     text-align: center;
@@ -1671,7 +1712,6 @@ main {
     white-space: nowrap;
 }
 
-/* Row letter at the start of each row */
 .seat-row-label {
     display: inline-block;
     width: 24px;
@@ -1698,7 +1738,6 @@ main {
         opacity: 0;
     }
 
-/* Gap in the middle of each row, like an aisle */
 .seat-aisle {
     display: inline-block;
     width: 24px;
@@ -1745,7 +1784,6 @@ main {
     cursor: not-allowed;
 }
 
-/* Live count and total */
 .seat-summary {
     margin: 0 0 20px 0;
     padding: 14px 16px;
@@ -1772,7 +1810,6 @@ main {
         font-weight: 500;
     }
 
-/* .status-registered is a green block on My Registrations; here it is green text */
 .details-table td.status-registered {
     background-color: transparent;
     font-weight: 600;
@@ -1850,6 +1887,7 @@ main {
         padding: 8px 12px;
     }
 
+    .col-2,
     .hero-content,
     .hero-media,
     .split-text,
@@ -1992,7 +2030,6 @@ main {
         padding: 0;
     }
 
-    /* Expiry and CVV stacked */
     .checkout-half {
         float: none;
         width: 100%;
@@ -2013,10 +2050,7 @@ main {
     }
 }
 
-/* ============================================================
-   17. Admin pages (Dashboard, Manage Events, Manage Users,
-       Attendance Reports, Messages Inbox)
-   ============================================================ */
+/* ---------------------- 23. Admin pages ---------------------*/
 
 .admin-heading {
     font-family: 'Playfair Display', serif;
@@ -2025,15 +2059,16 @@ main {
     margin: 30px 0 15px 0;
 }
 
-/* Summary numbers: 6 cards in one row (float), cleared with <div class="clear"> */
 .admin-stats {
     margin-bottom: 10px;
+    text-align: center;
 }
 
 .stat-card {
-    float: left;
-    width: 14.6%;
-    margin-right: 2%;
+    display: inline-block;
+    vertical-align: top;
+    width: 15%;
+    margin: 0 0.6% 15px 0.6%;
     padding: 20px 0;
     background-color: #FFFDF9;
     border: 1px solid #E6D8C3;
@@ -2042,28 +2077,33 @@ main {
     text-align: center;
 }
 
-.stat-number {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.8em;
-    font-weight: 600;
-    color: #2A2023;
+    .stat-card .stat-number {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.8em;
+        font-weight: 600;
+        color: #2A2023;
+    }
+
+    .stat-card .stat-label {
+        margin-top: 5px;
+        font-size: 0.9em;
+        color: #6E6164;
+    }
+
+.admin-links {
+    text-align: center;
 }
 
-.stat-label {
-    margin-top: 5px;
-    font-size: 0.9em;
-    color: #6E6164;
-}
-
-/* Links to the four management pages */
 .admin-link-card {
-    float: left;
-    width: 19.5%;
-    margin-right: 2%;
-    padding: 1.5%;
+    display: inline-block;
+    vertical-align: top;
+    width: 22%;
+    margin: 0 0.8% 15px 0.8%;
+    padding: 20px;
     background-color: #F4ECE1;
     border: 1px solid #E6D8C3;
     border-radius: 8px;
+    text-align: left;
 }
 
     .admin-link-card:hover {
@@ -2076,12 +2116,12 @@ main {
     }
 
     .admin-link-card p {
+        min-height: 3.2em;
         margin: 0 0 15px 0;
         color: #6E6164;
         font-size: 0.95em;
     }
 
-/* Next Events and Latest Messages side by side */
 .admin-panel {
     width: 49%;
 }
@@ -2094,7 +2134,6 @@ main {
     float: right;
 }
 
-/* Tables on all admin pages */
 .admin-table {
     width: 100%;
     border-collapse: collapse;
@@ -2123,16 +2162,13 @@ main {
         color: #7B1E2D;
     }
 
-/* Tablets: 3 stat cards and 2 link cards per row, panels stacked */
 @media (max-width: 900px) {
     .stat-card {
-        width: 30%;
-        margin-bottom: 15px;
+        width: 31%;
     }
 
     .admin-link-card {
-        width: 44%;
-        margin-bottom: 15px;
+        width: 46%;
     }
 
     .admin-panel {
@@ -2141,26 +2177,17 @@ main {
     }
 }
 
-/* Phones: everything one per row */
 @media (max-width: 600px) {
-    .stat-card {
-        width: 100%;
-        margin-right: 0;
-    }
-
+    .stat-card,
     .admin-link-card {
-        width: 94%;
-        margin-right: 0;
+        width: 100%;
+        margin: 0 0 15px 0;
     }
-
 }
 
 
-/* ============================================================
-   17b. Manage Events (Index, Add/Edit, Details, Delete) - Task B
-   ============================================================ */
+/* ================================ 23b. Manage Events (Index, Add/Edit, Details, Delete) ================================= */
 
-/* Small "Back to ..." link above the page title */
 .me-back {
     margin: 0 0 10px 0;
     font-size: 0.9em;
@@ -2175,7 +2202,6 @@ main {
             color: #7B1E2D;
         }
 
-/* Success and error boxes */
 .me-alert {
     margin: 0 0 20px 0;
     padding: 12px 16px;
@@ -2196,7 +2222,6 @@ main {
     color: #7B1E2D;
 }
 
-/* ---------- Toolbar: search and filters ---------- */
 .admin-panel.me-toolbar {
     width: 100%;
     float: none;
@@ -2218,12 +2243,12 @@ main {
 
 .me-filter {
     float: left;
-    width: 22%;
+    width: 20%;
     margin-right: 2%;
 }
 
 .me-filter-wide {
-    width: 30%;
+    width: 26%;
 }
 
 .me-filter .form-group label,
@@ -2251,7 +2276,6 @@ main {
     color: #6E6164;
 }
 
-/* ---------- Events table ---------- */
 .me-table-wrap {
     overflow-x: auto;
     border: 1px solid #E6D8C3;
@@ -2291,7 +2315,6 @@ main {
     color: #6E6164;
 }
 
-/* Registered / Capacity bar: sand track, burgundy fill (width set inline) */
 .me-bar {
     width: 100px;
     height: 6px;
@@ -2307,7 +2330,6 @@ main {
     border-radius: 3px;
 }
 
-/* Status badges */
 .me-badge {
     display: inline-block;
     padding: 3px 10px;
@@ -2335,7 +2357,6 @@ main {
     color: #FFFFFF;
 }
 
-/* Small action buttons: Details, Edit, Delete */
 .me-actions {
     white-space: nowrap;
 }
@@ -2369,7 +2390,6 @@ main {
         color: #FFFFFF;
     }
 
-/* ---------- Add / Edit form ---------- */
 .me-form-card {
     max-width: 760px;
     margin: 0 auto;
@@ -2416,7 +2436,6 @@ main {
         margin-right: 8px;
     }
 
-/* ---------- Delete ---------- */
 .me-delete-card .me-details-table {
     margin-bottom: 20px;
 }
@@ -2438,7 +2457,6 @@ main {
         color: #FFFFFF;
     }
 
-/* ---------- Details ---------- */
 .me-details-photo {
     float: left;
     width: 40%;
@@ -2485,7 +2503,6 @@ main {
         margin: 0 8px 8px 0;
     }
 
-/* ---------- Tablets ---------- */
 @media (max-width: 900px) {
     .me-add-btn {
         float: none;
@@ -2519,7 +2536,6 @@ main {
     }
 }
 
-/* ---------- Phones ---------- */
 @media (max-width: 600px) {
     .me-filter,
     .me-filter-wide {
@@ -2528,13 +2544,11 @@ main {
         margin-right: 0;
     }
 
-    /* hide the photo and venue columns */
     .me-col-thumb,
     .me-col-venue {
         display: none;
     }
 
-    /* the form becomes one column */
     .me-form-card .form-half {
         float: none;
         width: 100%;
@@ -2542,7 +2556,7 @@ main {
 }
 
 
-/* 17b. Manage Events: breadcrumb trail and back links */
+/* 23b. Manage Events: breadcrumb trail and back links */
 .me-breadcrumb {
     margin: 0 0 14px 0;
     font-size: 0.9em;
@@ -2599,7 +2613,6 @@ a.me-back-link {
 }
 
 
-/* 17b. Manage Events: picture upload */
 .me-current-pic {
     margin-bottom: 16px;
 }
@@ -2643,7 +2656,6 @@ a.me-back-link {
 }
 
 
-/* 17b. Manage Events: Add/Edit form in two columns so it fits on one screen */
 .me-form-card.me-form-wide {
     max-width: 1100px;
     padding: 28px 32px;
@@ -2669,9 +2681,9 @@ a.me-back-link {
     margin-bottom: 14px;
 }
 
-.me-form-wide .form-group textarea {
-    height: 96px;
-}
+    .me-form-wide .form-group textarea {
+        height: 96px;
+    }
 
 .me-form-wide .me-current-pic img {
     width: 120px;
@@ -2696,114 +2708,18 @@ a.me-back-link {
     }
 }
 
-
-/* 17b. Manage Events: Edit picture - upload field next to the current picture */
-.me-pic-thumb {
-    float: left;
-    width: 140px;
-    margin-right: 16px;
-}
-
-    .me-pic-thumb img {
-        display: block;
-        width: 140px;
-        height: 92px;
-        border-radius: 8px;
-    }
-
-    .me-pic-thumb .me-hint {
-        text-align: center;
-    }
-
-/* overflow: hidden makes this box take all the width left next to the picture */
-.me-pic-upload {
-    overflow: hidden;
-}
-
-    .me-pic-upload .form-group {
-        margin-bottom: 8px;
-    }
-
-@media (max-width: 600px) {
-    .me-pic-thumb {
-        float: none;
-        margin: 0 0 12px 0;
-    }
-}
-
-
-/* 17b. Manage Events: Edit picture row (picture left, upload right, same height) */
 .me-pic-section {
     padding-top: 16px;
     margin-bottom: 8px;
     border-top: 1px solid #E6D8C3;
 }
 
-.me-pic-big img {
-    display: block;
-    width: 100%;
-    max-width: 320px;
-    height: 190px;
-    border-radius: 10px;
-}
-
-.me-pic-big .me-hint {
-    margin-top: 6px;
-}
-
 .me-form-wide .me-form-col-right .me-form-section-last {
     margin-bottom: 0;
 }
 
-
-/* 17b. Manage Events: Edit picture row centred (picture a bit smaller, upload box in the middle) */
-.me-pic-section .me-section-title {
-    text-align: center;
-}
-
-.me-pic-big {
-    text-align: center;
-}
-
-    .me-pic-big img {
-        width: 280px;
-        max-width: 100%;
-        height: 165px;
-        margin: 0 auto;
-    }
-
-/* the picture block is about 190px tall, so the upload box gets top padding to sit in its middle */
-.me-upload-box {
-    width: 90%;
-    margin: 0 auto;
-    padding-top: 36px;
-    text-align: center;
-}
-
-    .me-upload-box .form-group label {
-        text-align: center;
-    }
-
-    .me-upload-box .form-group.me-check label {
-        display: inline;
-    }
-
-@media (max-width: 900px) {
-    .me-upload-box {
-        width: 100%;
-        padding-top: 16px;
-    }
-}
-
-
-/* 17b. Manage Events: Edit picture group - picture and upload box side by side,
-   24px apart, centred in the form and lined up on their middles (inline-block, no flexbox) */
-.me-pic-section .me-section-title {
-    text-align: left;
-}
-
 .me-pic-group {
-    text-align: center;
+    text-align: left;
 }
 
     .me-pic-group .me-pic-big,
@@ -2813,50 +2729,43 @@ a.me-back-link {
     }
 
     .me-pic-group .me-pic-big {
-        width: 280px;
-        margin-right: 24px;
+        width: 40%;
+        margin-right: 5%;
+        text-align: center;
     }
 
-    .me-pic-group .me-upload-box {
-        width: 360px;
-        margin: 0;
-        padding-top: 0;
+.me-pic-big img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.me-pic-big .me-hint {
+    margin-top: 6px;
+}
+
+.me-pic-group .me-upload-box {
+    width: 53%;
+    text-align: left;
+}
+
+    .me-pic-group .me-upload-box .form-group label {
         text-align: left;
     }
 
-        .me-pic-group .me-upload-box .form-group label {
-            text-align: left;
-        }
-
-@media (max-width: 900px) {
+@media (max-width: 600px) {
     .me-pic-group .me-pic-big,
     .me-pic-group .me-upload-box {
         display: block;
         width: 100%;
-        max-width: 360px;
-        margin: 0 auto 16px auto;
+        margin: 0 0 16px 0;
     }
 }
 
 
-/* 17b. Manage Events: picture group lined up with the left edge of the form */
-.me-pic-group {
-    text-align: left;
-}
+/* =================================== 23c. Attendance Reports (Reports/Index) - Reuses the Manage Events classes and the dashboard stat cards; only the extra bits are here. ================================================= */
 
-/* a little more space between the picture and the upload box */
-.me-pic-group .me-pic-big {
-    margin-right: 48px;
-}
-
-
-/* ============================================================
-   17c. Attendance Reports (Reports/Index) - Alla
-   Reuses the Manage Events classes (me-*) and the dashboard
-   stat cards; only the extra bits are here.
-   ============================================================ */
-
-/* Event picker: drop-down wide, search box, button */
 .rp-picker-form {
     width: 100%;
 }
@@ -2869,7 +2778,6 @@ a.me-back-link {
     width: 26%;
 }
 
-/* Chosen event: small picture on the left, title and facts on the right */
 .rp-event {
     margin: 30px 0 10px 0;
     padding: 18px;
@@ -2888,7 +2796,7 @@ a.me-back-link {
 }
 
 .rp-event-info {
-    overflow: hidden;   /* takes the width left next to the picture */
+    overflow: hidden; 
 }
 
 .rp-event-title {
@@ -2913,13 +2821,12 @@ a.me-back-link {
     font-size: 0.9em;
 }
 
-/* Stat cards */
 .rp-stats {
     margin-top: 20px;
 }
 
     .rp-stats .stat-card {
-        min-height: 92px;
+        height: 118px;
     }
 
 .rp-of {
@@ -2930,7 +2837,7 @@ a.me-back-link {
 
 .rp-money {
     font-size: 1.35em;
-    line-height: 1.33;  /* same height as the bigger numbers */
+    line-height: 1.33; 
 }
 
 .me-bar.rp-stat-bar {
@@ -2938,14 +2845,11 @@ a.me-back-link {
     margin: 8px auto 0 auto;
 }
 
-/* Heading of the attendee list with Download / Print on the right */
-.rp-list-head .admin-heading {
-    float: left;
-}
-
 .rp-list-actions {
-    float: right;
-    margin-top: 26px;
+    margin: 30px 0 0 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E6D8C3;
+    text-align: right;
 }
 
     .rp-list-actions .btn {
@@ -2956,7 +2860,6 @@ a.me-back-link {
     font-size: 1.2em;
 }
 
-/* Attendee table */
 .rp-col-no {
     width: 36px;
     color: #6E6164;
@@ -3029,17 +2932,12 @@ a.me-back-link {
         margin: 0 0 14px 0;
     }
 
-    .rp-list-head .admin-heading,
     .rp-list-actions {
-        float: none;
-    }
-
-    .rp-list-actions {
-        margin: 0 0 10px 0;
+        text-align: left;
     }
 
         .rp-list-actions .btn {
-            margin: 0 8px 0 0;
+            margin: 0 8px 8px 0;
         }
 
     .rp-col-no,
@@ -3048,7 +2946,6 @@ a.me-back-link {
     }
 }
 
-/* Print: only the report (no menu, footer, picker or buttons) */
 @media print {
     #header,
     #footer,
@@ -3090,212 +2987,111 @@ a.me-back-link {
 }
 
 
-/* 17c. Attendance Reports: event drop-down styled like the other inputs,
-   with our own arrow (the browser arrow is hidden) */
-.form-group select.rp-select {
-    height: 44px;
-    padding: 0 40px 0 14px;
-    background-color: #FFFFFF;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237B1E2D' stroke-width='2'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    border: 1px solid #E6D8C3;
-    border-radius: 6px;
-    font-size: 0.95em;
-    cursor: pointer;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    text-overflow: ellipsis;
+/* ======================================= 23d. Messages Inbox - Reuses the me-* classes; only the extra bits are here. =============================================== */
+.msg-tabs {
+    margin-bottom: 6px;
 }
 
-    .form-group select.rp-select:hover {
-        border-color: #C8A24C;
-    }
-
-    .form-group select.rp-select:focus {
-        outline: none;
-        border-color: #7B1E2D;
-        box-shadow: 0 0 0 3px rgba(123, 30, 45, 0.12);
-    }
-
-    /* the list that opens (browsers allow only a little styling here) */
-    .rp-select optgroup {
-        font-style: normal;
-        font-weight: 700;
-        color: #7B1E2D;
-        background-color: #F4ECE1;
-    }
-
-    .rp-select option {
-        padding: 6px 10px;
-        font-weight: 400;
-        color: #2A2023;
-        background-color: #FFFFFF;
-    }
-
-/* search box the same height as the drop-down */
-.rp-filter-search input {
-    height: 44px;
-}
-
-
-/* 17c. Attendance Reports: our own event list (built by the script in Reports/Index).
-   The browser's own list is always blue, so this one uses the site colours and font. */
-.rp-dd {
-    position: relative;
-}
-
-.rp-dd-button {
-    display: block;
-    width: 100%;
-    height: 44px;
-    padding: 0 40px 0 14px;
-    overflow: hidden;
-    background-color: #FFFFFF;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237B1E2D' stroke-width='2'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    border: 1px solid #E6D8C3;
-    border-radius: 6px;
-    font-family: "Inter", Arial, Helvetica, sans-serif;
-    font-size: 0.95em;
-    color: #2A2023;
-    text-align: left;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    cursor: pointer;
-}
-
-    .rp-dd-button:hover {
-        border-color: #C8A24C;
-    }
-
-    .rp-dd-button:focus,
-    .rp-dd-open .rp-dd-button {
-        outline: none;
-        border-color: #7B1E2D;
-        box-shadow: 0 0 0 3px rgba(123, 30, 45, 0.12);
-    }
-
-.rp-dd-placeholder {
-    color: #8A7D80;
-}
-
-/* the list that opens under the box */
-.rp-dd-list {
-    display: none;
-    position: absolute;
-    z-index: 50;
-    top: 48px;
-    left: 0;
-    right: 0;
-    min-width: 320px;
-    max-height: 340px;
-    overflow-y: auto;
-    padding: 0 0 6px 0;
-    background-color: #FFFDF9;
-    border: 1px solid #E6D8C3;
-    border-radius: 8px;
-    box-shadow: 0 10px 28px rgba(42, 32, 35, 0.16);
-    font-family: "Inter", Arial, Helvetica, sans-serif;
-}
-
-.rp-dd-open .rp-dd-list {
-    display: block;
-}
-
-/* "Upcoming events (4)" / "Past events (7)" */
-.rp-dd-group {
-    position: sticky;
-    top: 0;
-    padding: 8px 14px 6px 14px;
-    background-color: #F4ECE1;
-    border-bottom: 1px solid #E6D8C3;
-    font-size: 0.75em;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #7B1E2D;
-}
-
-.rp-dd-option {
-    padding: 9px 14px;
-    border-left: 3px solid transparent;
-    font-size: 0.92em;
-    color: #2A2023;
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* the three columns: date, title, seats */
-.rp-dd-date {
+a.msg-tab {
     display: inline-block;
-    width: 100px;
+    margin: 0 6px 8px 0;
+    padding: 6px 14px;
+    border: 1px solid #E6D8C3;
+    border-radius: 20px;
+    background-color: #FFFDF9;
+    color: #2A2023;
+    font-size: 0.9em;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    a.msg-tab:hover {
+        border-color: #C8A24C;
+    }
+
+    a.msg-tab.msg-tab-active {
+        background-color: #7B1E2D;
+        border-color: #7B1E2D;
+        color: #FFFDF9;
+    }
+
+.msg-badge-new {
+    background-color: #7B1E2D;
+    border: 1px solid #7B1E2D;
+    color: #FFFDF9;
+}
+
+.msg-badge-replied {
+    background-color: #EAF3EC;
+    border: 1px solid #B9D8C0;
+    color: #2F6B3A;
+}
+
+.msg-badge-ignored {
+    background-color: #EFEAE6;
+    border: 1px solid #D6CEC8;
     color: #6E6164;
-    font-variant-numeric: tabular-nums;
 }
 
-.rp-dd-title {
-    font-weight: 500;
-}
-
-.rp-dd-seats {
-    float: right;
-    margin-left: 14px;
-    font-size: 0.88em;
-    color: #9A7A2E;
-}
-
-.rp-dd-button .rp-dd-seats {
-    display: none;     /* the closed box shows only date and title */
-}
-
-.rp-dd-soldout .rp-dd-seats {
-    color: #7B1E2D;
+.admin-table tr.msg-row-new td {
     font-weight: 600;
 }
 
-/* the event that is open now */
-.rp-dd-option.rp-dd-selected {
-    border-left-color: #C8A24C;
-    background-color: #F4ECE1;
+.msg-title {
+    margin-top: 24px;
 }
 
-    .rp-dd-option.rp-dd-selected .rp-dd-title {
+.admin-message {
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    background-color: #F4ECE1;
+    border-left: 4px solid #C8A24C;
+    border-radius: 6px;
+    white-space: pre-wrap;
+}
+
+.msg-inline-form {
+    display: inline;
+}
+
+    .msg-inline-form .btn {
+        margin-right: 8px;
+    }
+
+
+/* ========================================= 23e. Admin forms (Add/Edit Event, Add/Edit User): errors easy to see ============================================= */
+
+.form-errors.validation-summary-errors {
+    margin: 0 0 22px 0;
+    padding: 14px 16px;
+    background-color: #F7E6E8;
+    border: 1px solid #E3B8BE;
+    border-left: 4px solid #A12C2C;
+    border-radius: 6px;
+    color: #7B1E2D;
+}
+
+    .form-errors.validation-summary-errors span {
+        display: block;
+        margin-bottom: 6px;
         font-weight: 600;
     }
 
-/* mouse over / arrow keys: burgundy instead of the browser blue */
-.rp-dd-option.rp-dd-active {
-    background-color: #7B1E2D;
-    border-left-color: #C8A24C;
+    .form-errors.validation-summary-errors ul {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 0.95em;
+    }
+
+.form-errors.validation-summary-valid {
+    display: none;
 }
 
-    .rp-dd-option.rp-dd-active span {
-        color: #FFFFFF;
-    }
-
-.rp-dd-empty {
-    padding: 14px;
-    color: #6E6164;
+.form-group .input-validation-error {
+    border-color: #A12C2C;
+    background-color: #FDF5F6;
 }
 
-@media (max-width: 600px) {
-    .rp-dd-list {
-        min-width: 0;
-    }
-
-    .rp-dd-seats {
-        display: none;
-    }
-}
-
-@media print {
-    .rp-dd {
-        display: none;
-    }
-
+.form-card .field-validation-error {
+    font-weight: 600;
 }

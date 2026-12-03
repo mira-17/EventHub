@@ -51,13 +51,11 @@ namespace EventHub.Models
         public bool RememberMe { get; set; }
     }
 
-    // The Sign Up page (old SignUpViewModel fields, with Identity's property names)
     public class RegisterViewModel
     {
         [Required(ErrorMessage = "{0} is required")]
         [StringLength(100, MinimumLength = 3, ErrorMessage = "{0} must be between {2} and {1} characters")]
-        // Each word: one capital letter, then small letters, English letters only (e.g. John Doe)
-        [RegularExpression(@"^[A-Z][a-z]+( [A-Z][a-z]+)*$",
+s        [RegularExpression(@"^[A-Z][a-z]+( [A-Z][a-z]+)*$",
             ErrorMessage = "Each word must start with a capital letter followed by small letters, e.g. John Doe")]
         [Display(Name = "Full Name")]
         public string FullName { get; set; }

@@ -6,7 +6,7 @@
 
 <section class="page-header">
     <div class="container">
-        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> @Html.ActionLink("Manage Users", "Index", "ManageUsers") <span class="me-crumb-sep">›</span> <span class="me-crumb-current">Edit</span></div>
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">&rsaquo;</span> @Html.ActionLink("Manage Users", "Index", "ManageUsers") <span class="me-crumb-sep">&rsaquo;</span> <span class="me-crumb-current">Edit</span></div>
         <h1>Edit User</h1>
         <p class="lead">Change the details below. Leave the password empty to keep the current one.</p>
     </div>
@@ -18,7 +18,7 @@
             <h2 class="admin-heading me-form-title">Edit User: @(Model.FullName ?? Model.Email)</h2>
             <p class="me-info-line">
                 @Model.EventCount @(Model.EventCount == 1 ? "event" : "events") created
-                · @Model.RegistrationCount @(Model.RegistrationCount == 1 ? "registration" : "registrations")
+                &middot; @Model.RegistrationCount @(Model.RegistrationCount == 1 ? "registration" : "registrations")
             </p>
 
             @using (Html.BeginForm("Edit", "ManageUsers", FormMethod.Post))
@@ -26,9 +26,8 @@
                 @Html.AntiForgeryToken()
                 @Html.HiddenFor(m => m.Id)
 
-                <div class="error-msg">
-                    @Html.ValidationSummary(true)
-                </div>
+               
+                @Html.ValidationSummary(false, "Please fix the fields marked in red:", new { @class = "form-errors" })
 
                 <div class="form-group">
                     @Html.LabelFor(m => m.FullName)

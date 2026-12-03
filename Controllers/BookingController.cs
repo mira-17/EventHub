@@ -8,17 +8,13 @@ using Microsoft.AspNet.Identity;
 
 namespace EventHub.Controllers
 {
-    // Week 11: [Authorize] on the whole controller (the slide's CheckoutController example).
-    // A logged-out user is sent to Login and comes back to the same page afterwards.
-    [Authorize]
+    [Authorize(Roles = MyConstants.RoleAttendee)]
     public class BookingController : Controller
     {
         private EventHubDB db = new EventHubDB();
 
-        // Seats are drawn 10 per row: A1..A10, B1..B10, and so on.
         private const int SeatsPerRow = 10;
 
-        // ---------- Seat Selection ----------
         // GET: /Booking/SelectSeats/5
         public ActionResult SelectSeats(int? id, string seats)
         {
@@ -35,7 +31,7 @@ namespace EventHub.Controllers
             return View(BuildModel(ev, SplitSeats(seats)));
         }
 
-        // POST: /Booking/SelectSeats  -> chosen seats go to Checkout
+        // POST: /Booking/SelectSeats 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult SelectSeats(int id, string[] seats)
@@ -80,7 +76,6 @@ namespace EventHub.Controllers
             return RedirectToAction("Checkout", new { id = ev.event_id, seats = string.Join(",", chosen) });
         }
 
-        // ---------- Checkout ----------
         // GET: /Booking/Checkout/5?seats=A3,A4
         public ActionResult Checkout(int? id, string seats)
         {
@@ -115,7 +110,7 @@ namespace EventHub.Controllers
             return View(model);
         }
 
-        // POST: /Booking/Checkout  -> validate card, save one Registration + Payment per seat
+        // POST: /Booking/Checkout 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Checkout(PaymentViewModel model)
@@ -132,14 +127,12 @@ namespace EventHub.Controllers
             List<string> chosen = SplitSeats(model.Seats);
             model.Seats = string.Join(",", chosen);
 
-            // price and total always come from the database, never from the form
             FillSummary(model, ev);
 
             List<string> validSeats = BuildSeats(ev.capacity);
             if (chosen.Count == 0 || chosen.Any(s => !validSeats.Contains(s)))
                 return RedirectToAction("SelectSeats", new { id = ev.event_id });
 
-            // someone may have booked one of these seats while this user was typing
             List<string> taken = TakenSeats(ev.event_id);
             List<string> clash = chosen.Where(s => taken.Contains(s)).ToList();
             if (clash.Count > 0)
@@ -149,7 +142,6 @@ namespace EventHub.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            // one Registration row per seat, each with its own Payment
             foreach (string seat in chosen)
             {
                 var registration = new Registration
@@ -165,7 +157,7 @@ namespace EventHub.Controllers
 
                 db.Payments.Add(new Payment
                 {
-                    Registration = registration,   // EF fills registration_id when saving
+                    Registration = registration,   
                     amount = ev.price,
                     method = "Credit Card",
                     paid_at = DateTime.Now
@@ -176,7 +168,6 @@ namespace EventHub.Controllers
             return RedirectToAction("Confirmation", new { id = ev.event_id, seats = model.Seats });
         }
 
-        // ---------- Booking Confirmation ----------
         // GET: /Booking/Confirmation/5?seats=A3,A4
         public ActionResult Confirmation(int? id, string seats)
         {
@@ -221,7 +212,6 @@ namespace EventHub.Controllers
             return View(model);
         }
 
-        // ---------- helpers ----------
 
         private Event LoadEvent(int eventId)
         {
@@ -231,7 +221,6 @@ namespace EventHub.Controllers
                      .FirstOrDefault(e => e.event_id == eventId);
         }
 
-        // paid, not in the past, and not sold out
         private bool CanBook(Event ev)
         {
             if (ev.price <= 0)

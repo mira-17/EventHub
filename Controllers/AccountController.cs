@@ -52,7 +52,6 @@ namespace EventHub.Controllers
             }
         }
 
-        //
         // GET: /Account/Login
         [AllowAnonymous]
         public ActionResult Login(string returnUrl)
@@ -61,7 +60,6 @@ namespace EventHub.Controllers
             return View();
         }
 
-        //
         // POST: /Account/Login
         [HttpPost]
         [AllowAnonymous]
@@ -73,21 +71,23 @@ namespace EventHub.Controllers
                 return View(model);
             }
 
+            var account = await UserManager.FindByEmailAsync(model.Email);
+            if (account == null)
+            {
+                ModelState.AddModelError("", "This account does not exist.");
+                return View(model);
+            }
+
             var result = await SignInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, shouldLockout: false);
             switch (result)
             {
                 case SignInStatus.Success:
-                    // Back to the page the user tried to open before logging in (e.g. Event Details)
                     if (Url.IsLocalUrl(returnUrl))
                     {
                         return Redirect(returnUrl);
                     }
 
-                    // Week 11 slide 14: send each role to its own start page.
-                    // User.IsInRole does not work yet in this request (the login cookie is
-                    // only read on the next request), so we ask the UserManager instead.
-                    var signedInUser = await UserManager.FindByEmailAsync(model.Email);
-                    if (await UserManager.IsInRoleAsync(signedInUser.Id, MyConstants.RoleAdmin))
+                    if (await UserManager.IsInRoleAsync(account.Id, MyConstants.RoleAdmin))
                     {
                         return RedirectToAction("Index", "Admin");
                     }
@@ -98,12 +98,11 @@ namespace EventHub.Controllers
                     return RedirectToAction("SendCode", new { ReturnUrl = returnUrl, RememberMe = model.RememberMe });
                 case SignInStatus.Failure:
                 default:
-                    ModelState.AddModelError("", "Wrong email or password.");
+                    ModelState.AddModelError("", "The password is wrong. Please try again.");
                     return View(model);
             }
         }
 
-        //
         // GET: /Account/VerifyCode
         [AllowAnonymous]
         public async Task<ActionResult> VerifyCode(string provider, string returnUrl, bool rememberMe)
@@ -115,7 +114,6 @@ namespace EventHub.Controllers
             return View(new VerifyCodeViewModel { Provider = provider, ReturnUrl = returnUrl, RememberMe = rememberMe });
         }
 
-        //
         // POST: /Account/VerifyCode
         [HttpPost]
         [AllowAnonymous]
@@ -127,10 +125,7 @@ namespace EventHub.Controllers
                 return View(model);
             }
 
-            // The following code protects for brute force attacks against the two factor codes.
-            // If a user enters incorrect codes for a specified amount of time then the user account
-            // will be locked out for a specified amount of time.
-            // You can configure the account lockout settings in IdentityConfig
+           
             var result = await SignInManager.TwoFactorSignInAsync(model.Provider, model.Code, isPersistent: model.RememberMe, rememberBrowser: model.RememberBrowser);
             switch (result)
             {
@@ -145,7 +140,6 @@ namespace EventHub.Controllers
             }
         }
 
-        //
         // GET: /Account/Register  (the Sign Up page)
         [AllowAnonymous]
         public ActionResult Register()
@@ -153,7 +147,6 @@ namespace EventHub.Controllers
             return View();
         }
 
-        //
         // POST: /Account/Register
         [HttpPost]
         [AllowAnonymous]
@@ -172,7 +165,6 @@ namespace EventHub.Controllers
                 var result = await UserManager.CreateAsync(user, model.Password);
                 if (result.Succeeded)
                 {
-                    // Every new user is an Attendee. Added before SignInAsync so the role is in the login cookie.
                     await UserManager.AddToRoleAsync(user.Id, MyConstants.RoleAttendee);
 
                     await SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
@@ -185,8 +177,7 @@ namespace EventHub.Controllers
             return View(model);
         }
 
-        //
-        // GET: /Account/IsEmailAvailable  → used by [Remote] on RegisterViewModel.Email (Week 10)
+        // GET: /Account/IsEmailAvailable 
         [AllowAnonymous]
         public JsonResult IsEmailAvailable(string email)
         {
@@ -194,7 +185,6 @@ namespace EventHub.Controllers
             return Json(available, JsonRequestBehavior.AllowGet);
         }
 
-        //
         // GET: /Account/ConfirmEmail
         [AllowAnonymous]
         public async Task<ActionResult> ConfirmEmail(string userId, string code)
@@ -207,7 +197,6 @@ namespace EventHub.Controllers
             return View(result.Succeeded ? "ConfirmEmail" : "Error");
         }
 
-        //
         // GET: /Account/ForgotPassword
         [AllowAnonymous]
         public ActionResult ForgotPassword()
@@ -215,7 +204,6 @@ namespace EventHub.Controllers
             return View();
         }
 
-        //
         // POST: /Account/ForgotPassword
         [HttpPost]
         [AllowAnonymous]
@@ -227,16 +215,13 @@ namespace EventHub.Controllers
                 var user = await UserManager.FindByNameAsync(model.Email);
                 if (user == null || !(await UserManager.IsEmailConfirmedAsync(user.Id)))
                 {
-                    // Don't reveal that the user does not exist or is not confirmed
                     return View("ForgotPasswordConfirmation");
                 }
             }
 
-            // If we got this far, something failed, redisplay form
             return View(model);
         }
 
-        //
         // GET: /Account/ForgotPasswordConfirmation
         [AllowAnonymous]
         public ActionResult ForgotPasswordConfirmation()
@@ -244,7 +229,6 @@ namespace EventHub.Controllers
             return View();
         }
 
-        //
         // GET: /Account/ResetPassword
         [AllowAnonymous]
         public ActionResult ResetPassword(string code)
@@ -252,7 +236,6 @@ namespace EventHub.Controllers
             return code == null ? View("Error") : View();
         }
 
-        //
         // POST: /Account/ResetPassword
         [HttpPost]
         [AllowAnonymous]
@@ -266,7 +249,6 @@ namespace EventHub.Controllers
             var user = await UserManager.FindByNameAsync(model.Email);
             if (user == null)
             {
-                // Don't reveal that the user does not exist
                 return RedirectToAction("ResetPasswordConfirmation", "Account");
             }
             var result = await UserManager.ResetPasswordAsync(user.Id, model.Code, model.Password);
@@ -278,7 +260,6 @@ namespace EventHub.Controllers
             return View();
         }
 
-        //
         // GET: /Account/ResetPasswordConfirmation
         [AllowAnonymous]
         public ActionResult ResetPasswordConfirmation()
@@ -286,7 +267,6 @@ namespace EventHub.Controllers
             return View();
         }
 
-        //
         // GET: /Account/SendCode
         [AllowAnonymous]
         public async Task<ActionResult> SendCode(string returnUrl, bool rememberMe)
@@ -301,7 +281,6 @@ namespace EventHub.Controllers
             return View(new SendCodeViewModel { Providers = factorOptions, ReturnUrl = returnUrl, RememberMe = rememberMe });
         }
 
-        //
         // POST: /Account/SendCode
         [HttpPost]
         [AllowAnonymous]
@@ -312,8 +291,6 @@ namespace EventHub.Controllers
             {
                 return View();
             }
-
-            // Generate the token and send it
             if (!await SignInManager.SendTwoFactorCodeAsync(model.SelectedProvider))
             {
                 return View("Error");
@@ -321,7 +298,6 @@ namespace EventHub.Controllers
             return RedirectToAction("VerifyCode", new { Provider = model.SelectedProvider, ReturnUrl = model.ReturnUrl, RememberMe = model.RememberMe });
         }
 
-        //
         // GET: /Account/LogOff
         // GET (not POST) so the layout can use Html.ActionLink, like our old Logout link
         public ActionResult LogOff()

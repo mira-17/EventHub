@@ -8,10 +8,6 @@ using EventHub.Models;
 
 namespace EventHub.Controllers
 {
-    // Attendance Reports (Alla's task).
-    // The admin picks an event from a drop-down and sees who booked it (from Registrations),
-    // with counts, capacity used and revenue. The list can also be downloaded as a CSV file.
-    // Week 11: the whole controller is for the Admin role only.
     [Authorize(Roles = MyConstants.RoleAdmin)]
     public class ReportsController : Controller
     {
@@ -20,10 +16,10 @@ namespace EventHub.Controllers
 
         private const string Cancelled = "Cancelled";
 
-        // ---------- Index ----------
-        // GET: /Reports                     -> picker + all events at a glance
-        // GET: /Reports/Index/5             -> attendee list of event 5 (link from Manage Events)
-        // GET: /Reports?id=5&search=ali     -> same, filtered by name or email
+       
+        // GET: /Reports                     
+        // GET: /Reports/Index/5             
+        // GET: /Reports?id=5&search=ali     
         public ActionResult Index(int? id, string search)
         {
             var model = new AttendanceReportViewModel();
@@ -44,7 +40,6 @@ namespace EventHub.Controllers
 
             if (ev == null)
             {
-                // Unknown id (e.g. the event was deleted): go back to the picker with a message
                 ViewBag.Error = "That event could not be found. Please pick another one.";
                 model.SelectedEventId = null;
                 model.Overview = BuildOverview();
@@ -53,7 +48,6 @@ namespace EventHub.Controllers
 
             FillReport(model, ev);
 
-            // The search only filters the table; the numbers at the top stay for the whole event
             if (!string.IsNullOrWhiteSpace(search))
             {
                 string key = search.Trim().ToLower();
@@ -68,8 +62,7 @@ namespace EventHub.Controllers
             return View(model);
         }
 
-        // ---------- Export ----------
-        // GET: /Reports/Export/5  -> attendees-<title>.csv (opens in Excel)
+        // GET: /Reports/Export/5 
         public ActionResult Export(int? id)
         {
             if (id == null)
@@ -96,16 +89,13 @@ namespace EventHub.Controllers
             foreach (AttendeeRow a in model.CancelledAttendees)
                 csv.AppendLine(CsvRow(a, Cancelled));
 
-            // UTF-8 with BOM so Excel shows Turkish letters (ç, ğ, ş ...) correctly
             byte[] bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv.ToString())).ToArray();
             string fileName = "attendees-" + SafeFileName(ev.title) + ".csv";
 
             return File(bytes, "text/csv", fileName);
         }
 
-        // ---------- Helpers ----------
 
-        // Loads the attendee lists and the numbers of one event into the model
         private void FillReport(AttendanceReportViewModel model, Event ev)
         {
             model.Event = ev;
@@ -116,13 +106,11 @@ namespace EventHub.Controllers
                                                  .Where(r => r.event_id == ev.event_id)
                                                  .ToList();
 
-            // Money paid per registration (one Payment per seat)
             Dictionary<int, decimal> paidByRegistration = db.Payments
                 .Where(p => p.Registration.event_id == ev.event_id)
                 .GroupBy(p => p.registration_id)
                 .ToDictionary(g => g.Key, g => g.Sum(p => p.amount));
 
-            // Names and emails come from ASP.NET Identity (AspNetUsers), a different context
             List<string> userIds = registrations.Select(r => r.user_id).Distinct().ToList();
             Dictionary<string, ApplicationUser> users = identityDb.Users
                 .Where(u => userIds.Contains(u.Id))
@@ -144,7 +132,6 @@ namespace EventHub.Controllers
                                             ? paidByRegistration[r.registration_id] : 0);
         }
 
-        // One row per person: their seats, tickets and money together
         private List<AttendeeRow> BuildRows(List<Registration> registrations,
                                             Dictionary<string, ApplicationUser> users,
                                             Dictionary<int, decimal> paid,
@@ -157,7 +144,7 @@ namespace EventHub.Controllers
                     ApplicationUser user = users.ContainsKey(g.Key) ? users[g.Key] : null;
                     var seats = g.Where(r => !string.IsNullOrEmpty(r.seat_number))
                                  .Select(r => r.seat_number)
-                                 .OrderBy(s => s.Length).ThenBy(s => s);   // A2 before A10
+                                 .OrderBy(s => s.Length).ThenBy(s => s);  
 
                     string payment;
                     if (price == 0)
@@ -187,9 +174,7 @@ namespace EventHub.Controllers
                 .ToList();
         }
 
-        // Drop-down: upcoming events first (soonest on top), then past events (newest on top).
-        // Each option reads "05 Dec 2026  ·  Jazz Night  ·  12 / 50 booked", so the dates line up.
-        private List<SelectListItem> EventDropDown(int? selectedId)
+         private List<SelectListItem> EventDropDown(int? selectedId)
         {
             DateTime now = DateTime.Now;
 
@@ -205,7 +190,6 @@ namespace EventHub.Controllers
             var upcomingEvents = events.Where(e => e.event_date >= now).OrderBy(e => e.event_date).ToList();
             var pastEvents = events.Where(e => e.event_date < now).OrderByDescending(e => e.event_date).ToList();
 
-            // the group names show how many events are in each group
             var upcoming = new SelectListGroup { Name = "Upcoming events (" + upcomingEvents.Count + ")" };
             var past = new SelectListGroup { Name = "Past events (" + pastEvents.Count + ")" };
 
@@ -231,19 +215,17 @@ namespace EventHub.Controllers
         private static SelectListItem Item(int id, string title, DateTime date, string seats,
                                            SelectListGroup group, int? selectedId)
         {
-            // very long titles are cut so the drop-down does not get too wide
             string shortTitle = title.Length > 45 ? title.Substring(0, 42).TrimEnd() + "..." : title;
 
             return new SelectListItem
             {
                 Value = id.ToString(),
-                Text = date.ToString("dd MMM yyyy") + "  ·  " + shortTitle + "  ·  " + seats,
+                Text = date.ToString("dd MMM yyyy") + " - " + shortTitle + " - " + seats,
                 Group = group,
                 Selected = selectedId == id
             };
         }
 
-        // All events with tickets sold and revenue, for the page before an event is picked
         private List<EventSummaryRow> BuildOverview()
         {
             DateTime now = DateTime.Now;
@@ -274,7 +256,6 @@ namespace EventHub.Controllers
                 })
                 .ToList();
 
-            // same order as the drop-down
             return rows.Where(r => !r.IsPast).OrderBy(r => r.Date)
                        .Concat(rows.Where(r => r.IsPast).OrderByDescending(r => r.Date))
                        .ToList();
@@ -291,7 +272,6 @@ namespace EventHub.Controllers
                 status);
         }
 
-        // Puts a value in quotes when it has a comma, quote or new line
         private static string Csv(string value)
         {
             if (string.IsNullOrEmpty(value))

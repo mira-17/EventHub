@@ -10,10 +10,10 @@ namespace EventHub.Models
         public int registration_id { get; set; }
 
         [StringLength(20)]
-        public string seat_number { get; set; }      // empty for free events
+        public string seat_number { get; set; }      
 
         [StringLength(50)]
-        public string payment_status { get; set; }   // Paid / Unpaid, empty for free events
+        public string payment_status { get; set; }   
 
         [Required]
         public DateTime registered_at { get; set; }
@@ -22,7 +22,6 @@ namespace EventHub.Models
         [StringLength(50)]
         public string status { get; set; }
 
-        // Identity user id (AspNetUsers.Id) of the attendee
         [Required]
         [StringLength(128)]
         public string user_id { get; set; }

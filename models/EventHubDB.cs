@@ -6,11 +6,9 @@ namespace EventHub.Models
     {
         public EventHubDB() : base("name=EventHubDB")
         {
-            // The database already exists (Rofida's script), so EF must not try to create or change it
             Database.SetInitializer<EventHubDB>(null);
         }
 
-        // Users and roles now come from ASP.NET Identity (AspNetUsers, AspNetRoles)
         public DbSet<Category> Categories { get; set; }
         public DbSet<Venue> Venues { get; set; }
         public DbSet<Event> Events { get; set; }

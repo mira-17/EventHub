@@ -7,22 +7,25 @@ using Microsoft.AspNet.Identity;
 
 namespace EventHub.Controllers
 {
-    // Week 11: [Authorize] on the whole controller, only logged-in users can see or cancel registrations
-    [Authorize]
+    [Authorize(Roles = MyConstants.RoleAttendee)]
     public class RegistrationsController : Controller
     {
         private EventHubDB db = new EventHubDB();
 
-        // GET: /Registrations  → send to the real page
+        // GET: /Registrations  
         public ActionResult Index()
         {
             return RedirectToAction("MyRegistrations");
         }
 
         // GET: Registrations/MyRegistrations
-        public ActionResult MyRegistrations()
+        // GET: Registrations/MyRegistrations?msg=cancelled 
+        public ActionResult MyRegistrations(string msg)
         {
             string userId = User.Identity.GetUserId();
+
+            if (msg == "cancelled")
+                ViewBag.Success = "Your registration has been successfully cancelled.";
 
             var registrations = db.Registrations
                                   .Include(r => r.Event)
@@ -40,14 +43,14 @@ namespace EventHub.Controllers
         {
             string userId = User.Identity.GetUserId();
 
-            // only the owner can cancel their own registration
             var reg = db.Registrations.FirstOrDefault(r => r.registration_id == id && r.user_id == userId);
 
             if (reg != null && reg.status != "Cancelled")
             {
                 reg.status = "Cancelled";
                 db.SaveChanges();
-                TempData["SuccessMessage"] = "Your registration has been successfully cancelled.";
+
+                return RedirectToAction("MyRegistrations", new { msg = "cancelled" });
             }
 
             return RedirectToAction("MyRegistrations");

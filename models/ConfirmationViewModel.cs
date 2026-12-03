@@ -9,7 +9,7 @@ namespace EventHub.Models
         public string EventTitle { get; set; }
         public DateTime EventDate { get; set; }
         public string VenueName { get; set; }
-        public string Seats { get; set; }          // "A3, A4"
+        public string Seats { get; set; }          
         public int NumberOfSeats { get; set; }
         public decimal TotalPaid { get; set; }
     }

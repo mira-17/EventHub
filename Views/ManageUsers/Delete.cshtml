@@ -7,7 +7,7 @@
 
 <section class="page-header">
     <div class="container">
-        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> @Html.ActionLink("Manage Users", "Index", "ManageUsers") <span class="me-crumb-sep">›</span> <span class="me-crumb-current">Delete</span></div>
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">&rsaquo;</span> @Html.ActionLink("Manage Users", "Index", "ManageUsers") <span class="me-crumb-sep">&rsaquo;</span> <span class="me-crumb-current">Delete</span></div>
         <h1>Delete User</h1>
         <p class="lead">Check the user below before you delete the account.</p>
     </div>
@@ -43,7 +43,6 @@
 
             @if (ViewBag.Error != null)
             {
-                @* Blocked: events or registrations, own account, or the only admin. No delete button. *@
                 <div class="me-alert me-alert-error">@ViewBag.Error</div>
                 <div class="me-form-buttons">
                     @Html.ActionLink("Edit this user", "Edit", "ManageUsers", new { id = Model.Id }, new { @class = "btn btn-secondary" })

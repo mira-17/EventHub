@@ -6,7 +6,7 @@
 
 <section class="page-header">
     <div class="container">
-        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">›</span> @Html.ActionLink("Manage Events", "Index", "ManageEvents") <span class="me-crumb-sep">›</span> <span class="me-crumb-current">Add New Event</span></div>
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">&rsaquo;</span> @Html.ActionLink("Manage Events", "Index", "ManageEvents") <span class="me-crumb-sep">&rsaquo;</span> <span class="me-crumb-current">Add New Event</span></div>
         <h1>Add New Event</h1>
         <p class="lead">Fill in the details below. The event appears on Browse Events as soon as it is saved.</p>
     </div>
@@ -21,13 +21,9 @@
             {
                 @Html.AntiForgeryToken()
 
-                <div class="error-msg">
-                    @Html.ValidationSummary(true)
-                </div>
+                @Html.ValidationSummary(false, "Please fix the fields marked in red:", new { @class = "form-errors" })
 
-                @* Two columns: Basic info on the left, Date and place + Tickets + Picture on the right *@
                 <div class="me-form-col me-form-col-left">
-                    @* ---------- Basic info ---------- *@
                     <div class="me-form-section">
                         <h3 class="me-section-title">Basic info</h3>
 
@@ -52,7 +48,6 @@
                 </div>
 
                 <div class="me-form-col me-form-col-right">
-                    @* ---------- Date and place ---------- *@
                     <div class="me-form-section">
                         <h3 class="me-section-title">Date and place</h3>
 
@@ -71,7 +66,6 @@
                         </div>
                     </div>
 
-                    @* ---------- Tickets ---------- *@
                     <div class="me-form-section">
                         <h3 class="me-section-title">Tickets</h3>
 
@@ -85,14 +79,13 @@
 
                             <div class="form-group form-half">
                                 @Html.LabelFor(m => m.capacity)
-                                @Html.TextBoxFor(m => m.capacity, new { type = "number", min = "1" })
+                                @Html.TextBoxFor(m => m.capacity, new { type = "number" })
                                 <span class="me-hint">Can't exceed the venue capacity</span>
                                 <div class="error-msg">@Html.ValidationMessageFor(m => m.capacity)</div>
                             </div>
                         </div>
                     </div>
 
-                    @* ---------- Picture ---------- *@
                     <div class="me-form-section me-form-section-last">
                         <h3 class="me-section-title">Picture</h3>
 

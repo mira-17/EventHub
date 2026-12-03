@@ -6,6 +6,10 @@ namespace EventHub.Models
 {
     public class ContactMessage
     {
+        public const string StatusNew = "New";
+        public const string StatusReplied = "Replied";
+        public const string StatusIgnored = "Ignored";
+
         [Key]
         public int message_id { get; set; }
 
@@ -20,7 +24,7 @@ namespace EventHub.Models
         [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
         public string email { get; set; }
 
-        [Display(Name = "Subject")]
+        [Display(Name = "Subject *")]
         [Required(ErrorMessage = "Please enter a subject.")]
         [StringLength(150)]
         public string subject { get; set; }
@@ -30,5 +34,10 @@ namespace EventHub.Models
         public string message { get; set; }
 
         public DateTime sent_at { get; set; }
+
+        [ScaffoldColumn(false)]
+        [StringLength(20)]
+        [Display(Name = "Status")]
+        public string status { get; set; } = StatusNew;
     }
 }

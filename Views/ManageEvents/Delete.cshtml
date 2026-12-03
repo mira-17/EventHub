@@ -51,7 +51,6 @@
 
             @if (ViewBag.Error != null)
             {
-                @* The event has registrations: block the delete and do not show the button *@
                 <div class="me-alert me-alert-error">@ViewBag.Error</div>
                 <div class="me-form-buttons">
                     @Html.ActionLink("← Back to details", "Details", "ManageEvents", new { id = Model.event_id }, new { @class = "btn btn-secondary" })

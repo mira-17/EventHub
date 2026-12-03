@@ -180,8 +180,7 @@
     <Compile Include="Models\ConfirmationViewModel.cs" />
     <Compile Include="Models\ContactMessage.cs" />
     <Compile Include="Models\DashboardViewModel.cs" />
- 
-    <Compile Include="Models\event.cs" />
+    <Compile Include="Models\Event.cs" />
     <Compile Include="Models\EventHubDB.cs" />
     <Compile Include="Models\IdentityModels.cs" />
     <Compile Include="Models\ManageUsersViewModels.cs" />
@@ -227,11 +226,11 @@
     <Content Include="Content\images\workshop.jpg" />
     <Content Include="Content\style.css" />
     <Content Include="Content\booking-styles.css" />
-    <Content Include="Content\admin.css" />
     <Content Include="Database\Eventmanagementdb.sql" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
+    <Content Include="Scripts\App\events-search.js" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -244,6 +243,8 @@
     <Content Include="Scripts\jquery-3.7.0.slim.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
     <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\jquery.validate.js" />
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
@@ -284,7 +285,6 @@
     <Content Include="Views\Booking\Confirmation.cshtml" />
     <Content Include="Views\Booking\SelectSeats.cshtml" />
     <Content Include="Views\Admin\Index.cshtml" />
-
     <Content Include="Views\ManageEvents\Index.cshtml" />
     <Content Include="Views\ManageUsers\Index.cshtml" />
     <Content Include="Views\ManageUsers\Create.cshtml" />
@@ -295,7 +295,7 @@
     <Content Include="Views\ManageEvents\Details.cshtml" />
     <Content Include="Views\ManageEvents\Delete.cshtml" />
     <Content Include="Views\Reports\Index.cshtml" />
-
+    <Content Include="Views\Events\_EventList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

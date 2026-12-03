@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EventHub.Models
 {
-    // Everything the Admin Dashboard shows (Lab 08: a View Model made for one view)
     public class DashboardViewModel
     {
         [Display(Name = "Total Events")]
@@ -22,13 +21,11 @@ namespace EventHub.Models
         [DisplayFormat(DataFormatString = "{0:0.00} TL")]
         public decimal TotalRevenue { get; set; }
 
-        [Display(Name = "Messages")]
-        public int MessageCount { get; set; }
+        [Display(Name = "New Messages")]
+        public int NewMessageCount { get; set; }
 
-        // The next 5 events by date
         public List<Event> NextEvents { get; set; }
 
-        // The 5 newest Contact messages
         public List<ContactMessage> LatestMessages { get; set; }
     }
 }

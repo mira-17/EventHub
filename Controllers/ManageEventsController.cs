@@ -11,23 +11,16 @@ using Microsoft.AspNet.Identity;
 
 namespace EventHub.Controllers
 {
-    // Task B: Manage Events + Add/Edit Event (pages 14 and 15).
-    // Started from the "MVC 5 Controller with views, using Entity Framework" scaffold (Lab 08),
-    // model Event, context EventHubDB, then extended below.
-    // Week 11: the whole controller is for the Admin role only.
-    // An Attendee or a guest who opens /ManageEvents is sent to the Login page.
     [Authorize(Roles = MyConstants.RoleAdmin)]
     public class ManageEventsController : Controller
     {
         private EventHubDB db = new EventHubDB();
         private ApplicationDbContext identityDb = new ApplicationDbContext();
 
-        // Uploaded event pictures are saved in this folder
         private const string PictureFolder = "~/Content/images/events/";
-        private const int MaxPictureBytes = 2 * 1024 * 1024;   // 2 MB
+        private const int MaxPictureBytes = 2 * 1024 * 1024;   
         private static readonly string[] PictureExtensions = { ".jpg", ".jpeg", ".png", ".gif", ".webp" };
 
-        // ---------- Index (Manage Events list) ----------
         // GET: /ManageEvents?searchString=jazz&categoryId=1&status=Upcoming&msg=created
         public ActionResult Index(string searchString, int? categoryId, string status, string msg)
         {
@@ -51,13 +44,11 @@ namespace EventHub.Controllers
             else
                 status = "All";
 
-            // Upcoming events first (soonest at the top), then past events (most recent first)
             List<Event> list = events.ToList();
             List<Event> sorted = list.Where(e => e.event_date >= now).OrderBy(e => e.event_date)
                                      .Concat(list.Where(e => e.event_date < now).OrderByDescending(e => e.event_date))
                                      .ToList();
 
-            // Registered seats per event (cancelled ones do not count)
             ViewBag.RegCounts = db.Registrations
                                   .Where(r => r.status != "Cancelled")
                                   .GroupBy(r => r.event_id)
@@ -68,7 +59,6 @@ namespace EventHub.Controllers
             ViewBag.CurrentFilter = searchString;
             ViewBag.Now = now;
 
-            // Success message after a redirect from Create, Edit or Delete (ViewBag, not TempData)
             if (msg == "created")
                 ViewBag.Success = "The event was created.";
             else if (msg == "updated")
@@ -79,7 +69,6 @@ namespace EventHub.Controllers
             return View(sorted);
         }
 
-        // ---------- Details ----------
         // GET: /ManageEvents/Details/5
         public ActionResult Details(int? id)
         {
@@ -98,11 +87,9 @@ namespace EventHub.Controllers
             return View(ev);
         }
 
-        // ---------- Create ----------
         // GET: /ManageEvents/Create
         public ActionResult Create()
         {
-            // Start the form one week from now at 19:00, so the date is already in the future
             var ev = new Event { event_date = DateTime.Today.AddDays(7).AddHours(19) };
 
             FillDropDowns(null, null);
@@ -110,8 +97,6 @@ namespace EventHub.Controllers
         }
 
         // POST: /ManageEvents/Create
-        // user_id and image_path are not in the Bind list: they never come from the form.
-        // picture is the optional uploaded file (the form uses multipart/form-data).
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create([Bind(Include = "title,description,event_date,price,capacity,category_id,venue_id")] Event ev,
@@ -121,8 +106,8 @@ namespace EventHub.Controllers
 
             if (ModelState.IsValid)
             {
-                ev.user_id = User.Identity.GetUserId();     // the admin who is logged in
-                ev.image_path = SavePicture(picture);       // null when no file = default picture
+                ev.user_id = User.Identity.GetUserId();     
+                ev.image_path = SavePicture(picture);     
                 db.Events.Add(ev);
                 db.SaveChanges();
 
@@ -133,7 +118,6 @@ namespace EventHub.Controllers
             return View(ev);
         }
 
-        // ---------- Edit ----------
         // GET: /ManageEvents/Edit/5
         public ActionResult Edit(int? id)
         {
@@ -152,37 +136,29 @@ namespace EventHub.Controllers
         // POST: /ManageEvents/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // removePicture: the "use the default picture" checkbox
         public ActionResult Edit([Bind(Include = "event_id,title,description,event_date,price,capacity,category_id,venue_id")] Event ev,
                                  HttpPostedFileBase picture, bool removePicture = false)
         {
-            // The event as it is in the database now (AsNoTracking: we only read it)
             Event original = db.Events.AsNoTracking().FirstOrDefault(e => e.event_id == ev.event_id);
             if (original == null)
                 return HttpNotFound();
 
-            // Keep the original creator and picture, the form cannot change them directly
             ev.user_id = original.user_id;
             ev.image_path = original.image_path;
 
             CheckPicture(picture);
 
-            // [FutureDate] would stop an admin from fixing the title or price of an event that
-            // has already happened. So the date only has to be in the future when it was changed.
             if (SameMinute(ev.event_date, original.event_date)
                 && ModelState.ContainsKey("event_date")
                 && ModelState["event_date"].Errors.Count > 0)
             {
                 ModelState["event_date"].Errors.Clear();
 
-                // MVC skips Validate() (capacity vs venue) while a field still has an error,
-                // so run it here now that the date error is gone
                 foreach (var result in ev.Validate(null))
                     foreach (string field in result.MemberNames)
                         ModelState.AddModelError(field, result.ErrorMessage);
             }
 
-            // Capacity cannot go below the seats people have already taken
             int registered = RegisteredCount(ev.event_id);
             if (ev.capacity < registered)
                 ModelState.AddModelError("capacity",
@@ -190,12 +166,8 @@ namespace EventHub.Controllers
 
             if (ModelState.IsValid)
             {
-                // The form was already checked above. EF would check [FutureDate] again on save
-                // and refuse an unchanged past date, so EF's own check is turned off for this save only.
                 db.Configuration.ValidateOnSaveEnabled = false;
 
-                // New picture uploaded: save it and remove the old one.
-                // Checkbox ticked: go back to the default category picture.
                 if (picture != null && picture.ContentLength > 0)
                 {
                     ev.image_path = SavePicture(picture);
@@ -218,7 +190,6 @@ namespace EventHub.Controllers
             return View(ev);
         }
 
-        // ---------- Delete ----------
         // GET: /ManageEvents/Delete/5
         public ActionResult Delete(int? id)
         {
@@ -233,7 +204,6 @@ namespace EventHub.Controllers
             return View(ev);
         }
 
-        // POST: /ManageEvents/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
@@ -242,8 +212,6 @@ namespace EventHub.Controllers
             if (ev == null)
                 return HttpNotFound();
 
-            // Registrations point to Events with a foreign key, so deleting an event that
-            // has registrations would crash. Check first and show a message instead.
             int allRegistrations = db.Registrations.Count(r => r.event_id == id);
             if (allRegistrations > 0)
             {
@@ -259,8 +227,6 @@ namespace EventHub.Controllers
             return RedirectToAction("Index", new { msg = "deleted" });
         }
 
-        // ---------- helpers ----------
-
         private Event LoadEvent(int id)
         {
             return db.Events
@@ -269,17 +235,13 @@ namespace EventHub.Controllers
                      .FirstOrDefault(e => e.event_id == id);
         }
 
-        // Seats taken by registrations that are not cancelled
         private int RegisteredCount(int eventId)
         {
             return db.Registrations.Count(r => r.event_id == eventId && r.status != "Cancelled");
         }
 
-        // Category and Venue drop-downs. The venue text shows its size, e.g. "Grand Hall (500 seats)".
         private void FillDropDowns(int? categoryId, int? venueId)
         {
-            // Not named category_id / venue_id: when the ViewBag key is the same as the
-            // property name, DropDownListFor ignores the selected value (so Edit showed "Choose a category")
             ViewBag.CategoryList = new SelectList(db.Categories.OrderBy(c => c.name), "category_id", "name", categoryId);
 
             var venues = db.Venues
@@ -289,11 +251,8 @@ namespace EventHub.Controllers
 
             ViewBag.VenueList = new SelectList(venues, "venue_id", "label", venueId);
         }
-
-        // "Created by Site Admin · 12 registrations" on the Edit page
         private void FillEditInfo(Event ev)
         {
-            // Needed for the current picture preview (the default picture depends on the category)
             if (ev.Category == null)
                 ev.Category = db.Categories.Find(ev.category_id);
 
@@ -326,9 +285,7 @@ namespace EventHub.Controllers
             return string.IsNullOrEmpty(user.FullName) ? user.Email : user.FullName;
         }
 
-        // ---------- picture upload ----------
 
-        // The picture is optional. If there is one, it must be an image file of at most 2 MB.
         private void CheckPicture(HttpPostedFileBase picture)
         {
             if (picture == null || picture.ContentLength == 0)
@@ -342,14 +299,13 @@ namespace EventHub.Controllers
                 ModelState.AddModelError("picture", "The picture can't be bigger than 2 MB");
         }
 
-        // Saves the file with a new unique name and returns its path, or null when there is no file
         private string SavePicture(HttpPostedFileBase picture)
         {
             if (picture == null || picture.ContentLength == 0)
                 return null;
 
             string folder = Server.MapPath(PictureFolder);
-            Directory.CreateDirectory(folder);      // does nothing if the folder is already there
+            Directory.CreateDirectory(folder);      
 
             string fileName = "event-" + Guid.NewGuid().ToString("N") + Path.GetExtension(picture.FileName).ToLower();
             picture.SaveAs(Path.Combine(folder, fileName));
@@ -357,7 +313,6 @@ namespace EventHub.Controllers
             return PictureFolder + fileName;
         }
 
-        // Deletes an uploaded picture. The default category pictures are never deleted.
         private void DeletePicture(string imagePath)
         {
             if (string.IsNullOrEmpty(imagePath) || !imagePath.StartsWith(PictureFolder))
@@ -368,7 +323,6 @@ namespace EventHub.Controllers
                 System.IO.File.Delete(file);
         }
 
-        // The form sends the date without seconds, so compare to the minute
         private static bool SameMinute(DateTime a, DateTime b)
         {
             return a.Date == b.Date && a.Hour == b.Hour && a.Minute == b.Minute;

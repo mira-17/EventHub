@@ -6,7 +6,7 @@
     var selected = new HashSet<string>(Model.SelectedSeats ?? new List<string>());
     int perRow = Model.SeatsPerRow;
     int rowCount = (Model.AllSeats.Count + perRow - 1) / perRow;
-    int aisleAfter = perRow / 2;   // gap in the middle of each row
+    int aisleAfter = perRow / 2;  
 }
 
 <div class="auth-wrapper seat-page">
@@ -66,8 +66,7 @@
                             }
                             else
                             {
-                                @* Raw checkbox on purpose: Html.CheckBox posts true/false,
-                                    but the seat name (A3) has to be posted. *@
+                               
                                 <label class="seat">
                                     <input type="checkbox" name="seats" value="@seat" checked="@selected.Contains(seat)" />
                                     <span class="seat-box">@seat</span>
@@ -91,8 +90,6 @@
 
 </div>
 
-@*  Live count and total (Lab 04-05 JavaScript). The form works without this:
-    every ticked box posts under the name "seats" on its own.  *@
 <script type="text/javascript">
     (function () {
         var form = document.getElementById("seatForm");
@@ -116,7 +113,6 @@
             }
         };
 
-        // Run once on load, so seats kept from Checkout show in the summary.
         form.onclick();
     })();
 </script>

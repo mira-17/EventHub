@@ -1,41 +1,86 @@
 @model EventHub.Models.ContactMessage
+
 @{
     ViewBag.Title = "Message";
 }
 
-<div class="page-header">
+<section class="page-header">
     <div class="container">
-        <p class="eyebrow">ADMIN</p>
+        <div class="me-breadcrumb">@Html.ActionLink("Admin Dashboard", "Index", "Admin") <span class="me-crumb-sep">&rsaquo;</span> @Html.ActionLink("Messages Inbox", "Index", "Messages") <span class="me-crumb-sep">&rsaquo;</span> <span class="me-crumb-current">Message</span></div>
         <h1>@Html.DisplayFor(m => m.subject)</h1>
+        <p class="lead">From @Html.DisplayFor(m => m.name), @Model.sent_at.ToString("dd MMM yyyy, HH:mm")</p>
     </div>
-</div>
+</section>
 
 <section class="section">
     <div class="container">
-        <div class="form-card admin-card">
+        <div class="form-card me-form-card">
 
-            <table class="details-table">
+            <table class="me-details-table">
                 <tr>
-                    <th>NAME</th>
+                    <th>Name</th>
                     <td>@Html.DisplayFor(m => m.name)</td>
                 </tr>
                 <tr>
-                    <th>EMAIL</th>
+                    <th>Email</th>
                     <td><a href="mailto:@Model.email">@Html.DisplayFor(m => m.email)</a></td>
                 </tr>
                 <tr>
-                    <th>DATE</th>
-                    <td>@Model.sent_at.ToString("dd MMMM yyyy, HH:mm")</td>
+                    <th>Subject</th>
+                    <td>@Html.DisplayFor(m => m.subject)</td>
+                </tr>
+                <tr>
+                    <th>Sent</th>
+                    <td class="me-num">@Model.sent_at.ToString("dd MMM yyyy, HH:mm")</td>
+                </tr>
+                <tr>
+                    <th>Status</th>
+                    <td><span class="me-badge msg-badge-@Model.status.ToLower()">@Model.status</span></td>
                 </tr>
             </table>
 
-            <h3>Message</h3>
+            <h3 class="me-section-title msg-title">Message</h3>
             <p class="admin-message">@Html.DisplayFor(m => m.message)</p>
 
-            <p>
-                @Html.ActionLink("Back to inbox", "Index", null, new { @class = "btn btn-primary" })
-                @Html.ActionLink("Delete", "Delete", new { id = Model.message_id }, new { @class = "btn btn-secondary btn-danger" })
-            </p>
+            <div class="me-form-buttons">
+                <a class="btn btn-primary" href="mailto:@Model.email?subject=Re: @Model.subject">Reply by email</a>
+
+                @if (Model.status != "Replied")
+                {
+                    using (Html.BeginForm("SetStatus", "Messages", new { id = Model.message_id }, FormMethod.Post, new { @class = "msg-inline-form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("status", "Replied")
+                        <input type="submit" value="Mark as replied" class="btn btn-secondary" />
+                    }
+                }
+
+                @if (Model.status != "Ignored")
+                {
+                    using (Html.BeginForm("SetStatus", "Messages", new { id = Model.message_id }, FormMethod.Post, new { @class = "msg-inline-form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("status", "Ignored")
+                        <input type="submit" value="Ignore" class="btn btn-secondary" />
+                    }
+                }
+
+                @if (Model.status != "New")
+                {
+                    using (Html.BeginForm("SetStatus", "Messages", new { id = Model.message_id }, FormMethod.Post, new { @class = "msg-inline-form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("status", "New")
+                        <input type="submit" value="Mark as new" class="btn btn-secondary" />
+                    }
+                }
+            </div>
+
+            <div class="me-page-nav">
+                <a href="@Url.Action("Index", "Messages")" class="me-back-link">&larr; Back to inbox</a>
+                <span class="me-crumb-sep">|</span>
+                @Html.ActionLink("Delete this message", "Delete", "Messages", new { id = Model.message_id }, new { @class = "me-back-link" })
+            </div>
         </div>
     </div>
 </section>

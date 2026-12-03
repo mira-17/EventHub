@@ -5,8 +5,6 @@ using EventHub.Models;
 
 namespace EventHub.Controllers
 {
-    // Week 11: only users in the Admin role can open any action in this controller.
-    // An Attendee or a guest who types /Admin is sent to the Login page.
     [Authorize(Roles = MyConstants.RoleAdmin)]
     public class AdminController : Controller
     {
@@ -18,7 +16,6 @@ namespace EventHub.Controllers
         {
             DateTime now = DateTime.Now;
 
-            // Ids of registrations that are not cancelled (used for the revenue)
             var activeRegistrationIds = db.Registrations
                 .Where(r => r.status != "Cancelled")
                 .Select(r => r.registration_id);
@@ -28,7 +25,6 @@ namespace EventHub.Controllers
             model.TotalEvents = db.Events.Count();
             model.UpcomingEvents = db.Events.Count(e => e.event_date >= now);
 
-            // Users in the Attendee role (AspNetUserRoles rows for that role)
             model.AttendeeCount = identityDb.Roles
                 .Where(r => r.Name == MyConstants.RoleAttendee)
                 .Select(r => r.Users.Count)
@@ -36,12 +32,11 @@ namespace EventHub.Controllers
 
             model.ActiveRegistrations = db.Registrations.Count(r => r.status != "Cancelled");
 
-            // Money from payments whose registration was not cancelled
             model.TotalRevenue = db.Payments
                 .Where(p => activeRegistrationIds.Contains(p.registration_id))
                 .Sum(p => (decimal?)p.amount) ?? 0;
 
-            model.MessageCount = db.ContactMessages.Count();
+            model.NewMessageCount = db.ContactMessages.Count(m => m.status == ContactMessage.StatusNew);
 
             model.NextEvents = db.Events
                 .Where(e => e.event_date >= now)

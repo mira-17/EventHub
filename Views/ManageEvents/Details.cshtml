@@ -75,7 +75,6 @@
                 <div class="me-details-buttons">
                     @Html.ActionLink("Edit", "Edit", "ManageEvents", new { id = Model.event_id }, new { @class = "btn btn-primary" })
                     @Html.ActionLink("Delete", "Delete", "ManageEvents", new { id = Model.event_id }, new { @class = "btn btn-secondary" })
-                    @* Alla's Attendance Reports page *@
                     @Html.ActionLink("View attendees", "Index", "Reports", new { id = Model.event_id }, new { @class = "btn btn-secondary" })
                 </div>
 
